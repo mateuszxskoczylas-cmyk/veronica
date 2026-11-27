@@ -131,6 +131,7 @@ window.PLAYSTATION_GAMES = [
   },
   {
     "name": "The Last of Us Part II Remastered",
+    "physical": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202312/0117/315718bce7eed62e3cf3fb02d61b81ff1782d6b6cf850fa4.png?w=600&thumb=false"
   },
   {
@@ -173,10 +174,6 @@ window.PLAYSTATION_WISHLIST = [
   {
     "name": "Grand Theft Auto V",
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202203/1409/oltI7Zc96usbdvhVVXcV1EAi.png?w=600&thumb=false"
-  },
-  {
-    "name": "The Last of Us Part II Remastered",
-    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202312/0117/315718bce7eed62e3cf3fb02d61b81ff1782d6b6cf850fa4.png?w=600&thumb=false"
   },
   {
     "name": "UNCHARTED: Kolekcja Dziedzictwo Złodziei",
