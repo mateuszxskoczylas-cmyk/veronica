@@ -63,6 +63,10 @@ window.PLAYSTATION_GAMES = [
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202408/1208/05a84ce968125d79fa36484c5a756a1c8d9b05622aae21c1.png?w=600&thumb=false"
   },
   {
+    "name": "LEGO Star Wars: The Skywalker Saga",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202112/2121/qrpfY71rsvMn6beyjgStw3cH.png?w=600&thumb=false"
+  },
+  {
     "name": "Marvel's Spider-Man 2",
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1219/1c7b75d8ed9271516546560d219ad0b22ee0a263b4537bd8.png?w=600&thumb=false"
   },
