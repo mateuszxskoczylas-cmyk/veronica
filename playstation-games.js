@@ -1,6 +1,11 @@
 /* Gry PlayStation - okladki kwadratowe z oficjalnego CDN PlayStation Store. */
 window.PLAYSTATION_GAMES = [
   {
+    "name": "007 First Light",
+    "physical": true,
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202507/0215/6f46c5453eed7810945ab46d64a15cb634cca0e867c4c0ff.png?w=600&thumb=false"
+  },
+  {
     "name": "Alan Wake 2",
     "physical": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202305/2420/c3daf3037feb797d9e71b81618e3b5ff3ff1f9609db5a4a2.png?w=600&thumb=false"
@@ -143,6 +148,11 @@ window.PLAYSTATION_GAMES = [
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202111/2000/FDEoSfzsxSpuAHyeBTjWBRdC.png?w=600&thumb=false"
   },
   {
+    "name": "Until Dawn",
+    "physical": true,
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202401/2910/d48262b72a5a2daa3ca3aed6c8f42c44f3fdaf2902265a13.png?w=600&thumb=false"
+  },
+  {
     "name": "Wiedźmin 3: Dziki Gon",
     "physical": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1711/2770dc7f7f267d5da7fe5b2704bf7586d9c2c461dadfd386.png?w=600&thumb=false"
@@ -151,10 +161,6 @@ window.PLAYSTATION_GAMES = [
 
 /* Planowane zakupy fizyczne PS5. Edytowane w repozytorium, nie w przegladarce. */
 window.PLAYSTATION_WISHLIST = [
-  {
-    "name": "007 First Light",
-    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202507/0215/6f46c5453eed7810945ab46d64a15cb634cca0e867c4c0ff.png?w=600&thumb=false"
-  },
   {
     "name": "Clair Obscur: Expedition 33",
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png?w=600&thumb=false"
