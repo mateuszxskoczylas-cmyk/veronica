@@ -189,6 +189,12 @@ window.PLAYSTATION_GAMES = [
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202401/2910/d48262b72a5a2daa3ca3aed6c8f42c44f3fdaf2902265a13.png?w=600&thumb=false"
   },
   {
+    "name": "Until Dawn 2",
+    "digital": true,
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2808/6779640b51ca4b98c8185f677cb10e13792de40fe06614fa.png?w=600&thumb=false",
+    "releaseDate": "2027-01-28"
+  },
+  {
     "name": "Wiedźmin 3: Dziki Gon",
     "physical": true,
     "digital": true,
@@ -206,10 +212,5 @@ window.PLAYSTATION_WISHLIST = [
     "name": "God of War Laufey",
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1800/e1e187126032636435888915f17e26c3645661746a38362d.png?w=600&thumb=false",
     "releaseDate": "2027-05-20"
-  },
-  {
-    "name": "Until Dawn 2",
-    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2808/6779640b51ca4b98c8185f677cb10e13792de40fe06614fa.png?w=600&thumb=false",
-    "releaseDate": "2027-01-28"
   }
 ];
