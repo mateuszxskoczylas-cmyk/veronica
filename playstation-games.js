@@ -173,7 +173,7 @@ window.PLAYSTATION_GAMES = [
   },
   {
     "name": "The Last of Us Part II Remastered",
-    "physical": true,
+    "physical": false,
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202312/0117/315718bce7eed62e3cf3fb02d61b81ff1782d6b6cf850fa4.png?w=600&thumb=false"
   },
@@ -196,7 +196,7 @@ window.PLAYSTATION_GAMES = [
   },
   {
     "name": "Wiedźmin 3: Dziki Gon",
-    "physical": true,
+    "physical": false,
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1711/2770dc7f7f267d5da7fe5b2704bf7586d9c2c461dadfd386.png?w=600&thumb=false"
   }
