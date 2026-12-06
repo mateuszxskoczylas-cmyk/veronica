@@ -150,12 +150,6 @@ window.PLAYSTATION_GAMES = [
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202101/0812/FkzwjnJknkrFlozkTdeQBMub.png?w=600&thumb=false"
   },
   {
-    "name": "Silent Hill 2",
-    "physical": true,
-    "digital": false,
-    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202210/2000/IgwsFz9BiBrFvyV7pIWpoVgd.png?w=600&thumb=false"
-  },
-  {
     "name": "STAR WARS Jedi: Ocalały",
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202304/1016/47becbe467e18575f71429abbaec9af707865744b825f34d.png?w=600&thumb=false"
@@ -184,8 +178,8 @@ window.PLAYSTATION_GAMES = [
   },
   {
     "name": "Until Dawn",
-    "physical": true,
-    "digital": false,
+    "physical": false,
+    "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202401/2910/d48262b72a5a2daa3ca3aed6c8f42c44f3fdaf2902265a13.png?w=600&thumb=false"
   },
   {
