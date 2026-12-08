@@ -9,7 +9,7 @@ window.PLAYSTATION_GAMES = [
   },
   {
     "name": "Alan Wake 2",
-    "physical": true,
+    "physical": false,
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202305/2420/c3daf3037feb797d9e71b81618e3b5ff3ff1f9609db5a4a2.png?w=600&thumb=false"
   },
