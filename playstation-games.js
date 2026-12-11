@@ -3,8 +3,8 @@
 window.PLAYSTATION_GAMES = [
   {
     "name": "007 First Light",
-    "physical": true,
-    "digital": false,
+    "physical": false,
+    "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202507/0215/6f46c5453eed7810945ab46d64a15cb634cca0e867c4c0ff.png?w=600&thumb=false"
   },
   {
