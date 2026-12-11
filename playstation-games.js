@@ -140,7 +140,7 @@ window.PLAYSTATION_GAMES = [
   {
     "name": "Resident Evil Requiem",
     "physical": true,
-    "digital": false,
+    "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202512/1205/79661d7a2bdb9784749b4e57e1456ca89f7ac7bed8615aee.png?w=600&thumb=false"
   },
   {
