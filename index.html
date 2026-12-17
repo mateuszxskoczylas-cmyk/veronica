@@ -49,6 +49,69 @@
 
 /* PSN trophy badges: cosmetic, PlayStation owned cards only. */
 .ps-game .ps-trophy{position:absolute;z-index:6;left:-4%;bottom:-5%;width:29%;max-width:72px;height:auto;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(0,0,0,.8)) drop-shadow(0 1px 2px rgba(0,0,0,.65));pointer-events:none;transition:transform .27s var(--ease)}.ps-game:hover .ps-trophy,.ps-game:focus-visible .ps-trophy{transform:scale(1.05)}
+html:has(body.console),body.console{background:#030408;color:#eeeef1}
+.console .shell{display:none}
+#pslib{font:300 1.28vw/1.26 "Segoe UI Light","Segoe UI",system-ui,sans-serif;position:relative;min-height:100vh;padding:1vw 8.96vw 7vw;isolation:isolate;--gap:1.25vw;--cols:5;--motion:cubic-bezier(.2,.72,.24,1)}
+#pslib button{background:none;border:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+#pslib button:focus-visible{outline:2px solid white;outline-offset:3px}
+#pslib svg{display:block;width:100%;height:100%}
+#pslib canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#pslib header,.psnav,.psmeta,.pstools,.psdetail{display:flex;align-items:center}
+#pslib header{height:4.16vw;font-size:1.58vw}
+#pslib #backSteam{position:absolute;left:2.5vw;width:4.16vw;height:4.16vw;padding:.78vw;background:linear-gradient(140deg,#090a0d,#111217);border-radius:.6vw}
+#backSteam:hover{filter:brightness(1.6)}
+#pslib .return{margin-left:auto;font-size:1.1vw;color:#aaaab1;opacity:.72}
+.psnav{margin-top:.62vw;gap:3.3vw;height:2.35vw;font-size:1.56vw;color:#74747d}
+#pslib .psnav button{transition:color .22s}
+#pslib button:is([aria-pressed=true],:hover,:focus-visible){color:#fff}
+.psmeta{margin:3.75vw 0 1.3vw;justify-content:space-between;color:#c5c5ce;height:1.6vw}
+.pstools{position:absolute;top:14.78vw;left:2.68vw;flex-direction:column;gap:1.62vw}
+#pslib .pstools button{background:#111216;border-radius:50%;width:3.78vw;height:3.78vw;padding:.82vw;transition:background .16s,transform .16s}
+#pslib .pstools button:is(:hover,:focus-visible,[aria-pressed=true]){background:#e8e8ed;color:#111;transform:scale(1.05)}
+.pslist{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);animation:psin .32s var(--motion)}
+@keyframes psin{from{opacity:0;transform:translateY(.6vw)}}
+#pslib .psbox{position:relative;aspect-ratio:1;text-align:left;background:linear-gradient(145deg,#2c303b,#0d1017);outline:none;scroll-margin:5vh;min-width:0}
+.psposter{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pscaption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:6%;gap:.42vw;background:linear-gradient(transparent 24%,#03040855 48%,#030408ed 100%);opacity:0;transition:opacity .15s}
+.pscaption>*{transform:translateY(.5vw);transition:transform .23s var(--motion)}
+.pscaption b{font-size:.85em;font-weight:500;letter-spacing:.08em;border:1px solid #ffffff59;padding:.08em .48em;background:#0007}
+.pscaption span{font-size:.91em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pscaption small{font-size:.75em;color:#d0d0d4}
+.psbox::after{content:"";position:absolute;inset:-.32vw;border-radius:.32vw;padding:max(2px,.15vw);background:linear-gradient(125deg,#999aaa,#42444e 42%,#eee1ce 73%,#83848c);-webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transform:scale(1.035);transition:opacity .12s,transform .19s var(--motion)}
+.psbox.selected::after,.selected .pscaption{opacity:1;transform:none}
+.selected .pscaption>*{transform:none}
+.psbox.selected{z-index:2}
+#pslib .ps-trophy{width:20%;bottom:-3%;left:-3%}
+.psbox:has(.ps-trophy) .pscaption{padding-bottom:18%}
+#pslib dialog{margin:auto;background:#18191ff7;color:white;border:1px solid #ffffff20;border-radius:12px;padding:1.5em;width:min(90vw,28em);font-size:max(16px,1.3vw);box-shadow:0 20px 70px #0009;animation:psin .2s var(--motion)}
+#pslib dialog::backdrop{background:#0009;backdrop-filter:blur(8px)}
+#pslib dialog button,#pslib input{display:block;width:100%;padding:.65em;text-align:left;border-radius:5px}
+#pslib dialog button:hover,#pslib dialog button:focus{background:#ffffff21}
+#pslib input{background:#090a0e;border:1px solid #888;color:white}
+.psdetail{gap:1em;margin-bottom:1em}
+.psdetail img{width:36%}
+.psdetail small{display:block;color:#bbc1cc;margin-top:.7em}
+@media(max-width:850px){
+#pslib{--cols:4;font-size:1.8vw}
+}
+@media(max-width:650px){
+#pslib{--cols:2;--gap:3vw;padding:4vw 4vw 10vw;font-size:14px}
+#pslib header{font-size:19px;height:40px;gap:12px}
+#pslib #backSteam{position:static;width:38px;height:38px;padding:7px}
+#pslib .return{font-size:14px}
+.psnav{font-size:15px;height:auto;margin:18px 0;overflow:auto;white-space:nowrap;gap:20px;padding:5px}
+.pstools{position:static;flex-direction:row;gap:12px}
+#pslib .pstools button{width:36px;height:36px;padding:8px}
+.psmeta{height:auto;margin:16px 0}
+.pscaption{gap:4px}
+.psbox::after{inset:-4px;border-radius:4px}
+}
+@media(prefers-reduced-motion:reduce){#pslib *,#pslib *::after{animation:none!important;transition:none!important}}
+#pslib .ps-trophy{aspect-ratio:1;font-size:0}
+#pslib .psbox.selected .ps-trophy{transform:scale(1.05)}
+#pslib .psbox:has(.ps-trophy) .pscaption{padding-bottom:18%}
+.psmissing{position:absolute;inset:8%;display:grid;place-items:center;text-align:center;overflow:hidden}
+.selected .psmissing{opacity:0}
 </style></head><body><div class="shell"><header class="topbar"><label class="search"><b>⌕</b><input id="search" type="search" placeholder="Szukaj gier..." autocomplete="off"></label><nav class="tabs" id="tabs"></nav><div class="user"><div class="completion-summary" id="completion-summary" aria-label="Postęp ukończenia biblioteki" title="Postęp ukończenia biblioteki"><div class="completion-heading"><span id="completion-count">—</span><strong id="completion-percent">0%</strong></div><div class="completion-track" id="completion-track" role="progressbar" aria-label="Ukończone gry" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="completion-fill" id="completion-fill"></div></div></div><span class="dot">●</span><span class="clock" id="clock">--:--</span><a href="https://steamcommunity.com/id/jonthekinginthenorth/" target="_blank" rel="noopener"><div class="profile"><img id="avatar" alt="Avatar Steam" hidden><span id="avatarFallback">J</span></div></a></div></header><div class="line"><div><h1 id="section">STEAM</h1><p id="sub">Domyślne sortowanie: nazwa A–Z.</p></div><div class="controls"><label class="green-switch"><span>ZIELONE OKŁADKI</span><input id="greenCovers" type="checkbox" aria-label="Pokaż zielone nakładki ukończonych gier"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></label></div></div><main class="grid" id="grid"></main></div><script src="games.js"></script><script src="library-data.js"></script><script src="playstation-games.js"></script><script src="library-config.js"></script><script>
 (()=>{const hidden=new Set((window.STEAM_HIDDEN_APPIDS||[]).map(Number)),games=(Array.isArray(window.STEAM_GAMES)?window.STEAM_GAMES:[]).filter(g=>!hidden.has(g.appid)),grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),search=document.getElementById('search'),greenCovers=document.getElementById('greenCovers'),section=document.getElementById('section'),sub=document.getElementById('sub');let active='all';const playstationGames=(Array.isArray(window.PLAYSTATION_GAMES)?window.PLAYSTATION_GAMES:[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'pl',{sensitivity:'base'}));const playstationWishlist=(Array.isArray(window.PLAYSTATION_WISHLIST)?window.PLAYSTATION_WISHLIST:[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'pl',{sensitivity:'base'}));const name=g=>g.name;const status=g=>{if(Number(g.appid)===2638890||Number(g.appid)===1636440||Number(g.appid)===1817190)return 'done';const d=window.STEAM_RELEASE_DATES&&window.STEAM_RELEASE_DATES[g.appid];if(d&&Date.now()<Date.parse(d))return 'up';return(window.STEAM_STATUSES&&window.STEAM_STATUSES[g.appid])||(g.status==='done'?'done':g.status==='upcoming'?'up':'todo')};const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const covers=g=>(window.STEAM_COVERS&&window.STEAM_COVERS[g.appid])?[window.STEAM_COVERS[g.appid]]:[];function img(g){const a=covers(g),f=a.shift();return `<img class="cover" src="${f}" alt="${esc(name(g))}" loading="lazy" data-f='${esc(JSON.stringify(a))}'>`}function tint(g){return greenCovers.checked&&status(g)==='done'?'<span class="status-tint done" aria-hidden="true"></span>':''}
 function card(g){const glow=covers(g)[0];return `<article class="game" aria-label="${esc(name(g))}"><div class="wrap"><div class="glow" style="background-image:url('${glow}')"></div><div class="clip">${img(g)}${tint(g)}</div></div></article>`}
@@ -59,8 +122,149 @@ function playstationCard(g){const url=esc(g.cover||""),label=esc(g.name+(trophyK
 function playstationWishlistCard(g){const url=esc(g.cover||""),date=g.releaseDate?new Date(g.releaseDate+"T12:00:00").toLocaleDateString("pl-PL"):"",label=esc(g.name+" — lista życzeń"+(date?" — premiera "+date:""));return `<article class="game ps-wishlist-game" aria-label="${label}" title="${label}"><div class="wrap"><div class="glow" style="background-image:url(&quot;${url}&quot;)"></div><div class="clip"><img class="cover" src="${url}" alt="${esc(g.name)}" loading="lazy" data-f="[]"></div></div></article>`}
 const isUpcoming=g=>{const d=window.STEAM_RELEASE_DATES&&window.STEAM_RELEASE_DATES[g.appid];return d?Date.now()<Date.parse(d):g.status==='upcoming'};const alphabetical=a=>[...a].sort((a,b)=>name(a).localeCompare(name(b),'pl',{sensitivity:'base'}))
 function list(){const q=search.value.trim().toLocaleLowerCase('pl');return alphabetical(q?games.filter(g=>name(g).toLocaleLowerCase('pl').includes(q)):games)}
-function renderTabs(){const steamCount=games.length;const items=[['all','STEAM',steamCount,'https://www.svgrepo.com/show/473800/steam.svg'],['playstation','PLAYSTATION',playstationGames.length,'https://www.svgrepo.com/show/473754/playstation.svg']];tabs.innerHTML=items.map(d=>`<button class="tab${active===d[0]?' active':''}" data-t="${d[0]}" aria-pressed="${active===d[0]}"><img src="${d[3]}" alt="" aria-hidden="true" loading="lazy">${d[1]}<span>${d[2]}</span></button>`).join('');tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{active=b.dataset.t;render()})}function wire(){grid.querySelectorAll('img[data-f]').forEach(i=>i.onerror=()=>{let a=[];try{a=JSON.parse(i.dataset.f||'[]')}catch{}if(a.length){i.src=a.shift();i.dataset.f=JSON.stringify(a)}else{const d=document.createElement('div');d.className='fallback';d.textContent=i.alt;i.replaceWith(d)}})}function renderCompletionProgress(){const released=games.filter(g=>!isUpcoming(g));const total=released.length;const done=released.filter(g=>status(g)==='done').length;const remaining=total-done;const pct=total?100*done/total:0;const rounded=Math.round(pct);document.getElementById('completion-count').textContent=done+' / '+total;document.getElementById('completion-percent').textContent=rounded+'%';document.getElementById('completion-summary').title=done+' z '+total+' wydanych gier ukończonych; pozostało '+remaining;document.getElementById('completion-fill').style.width=pct.toFixed(2)+'%';const track=document.getElementById('completion-track');track.setAttribute('aria-valuenow',String(rounded));track.setAttribute('aria-valuetext',done+' z '+total+' gier ukończonych')}function resizePlaystation(){if(!grid.classList.contains('playstation-mode'))return;const columns=String(Math.max(2,Math.floor((grid.clientWidth+20)/225)+1));if(grid.style.getPropertyValue('--ps-columns')!==columns)grid.style.setProperty('--ps-columns',columns)}
-if(typeof ResizeObserver==='function'){new ResizeObserver(resizePlaystation).observe(grid)}else{window.addEventListener('resize',resizePlaystation)}
-function renderPlaystation(){const q=search.value.trim().toLocaleLowerCase('pl');const found=playstationGames.filter(g=>!q||g.name.toLocaleLowerCase('pl').includes(q));const physical=found.filter(g=>g.physical),digital=found.filter(g=>g.digital??!g.physical),wishlist=playstationWishlist.filter(g=>!q||g.name.toLocaleLowerCase('pl').includes(q));grid.classList.add('playstation-mode');resizePlaystation();section.textContent='PLAYSTATION';sub.textContent=physical.length+' fizycznych • '+digital.length+' cyfrowych • '+wishlist.length+' na liście życzeń';const group=(title,items,makeCard)=>items.length?'<div class="ps-section-heading"><strong>'+title+'</strong><span>'+items.length+' gier</span></div>'+items.map(makeCard).join(''):'';const content=group('WYDANIA FIZYCZNE',physical,playstationCard)+group('WYDANIA CYFROWE',digital,playstationCard)+group('LISTA ŻYCZEŃ',wishlist,playstationWishlistCard);grid.innerHTML=content||'<div class="empty">Brak gier PlayStation pasujących do wyszukiwania.</div>';wire()}
-function render(){renderTabs();renderCompletionProgress();const isPlaystation=active==='playstation';grid.classList.toggle('playstation-mode',isPlaystation);document.querySelector('.controls').style.display=isPlaystation?'none':'flex';search.placeholder=isPlaystation?'Szukaj gier PlayStation...':'Szukaj gier Steam...';if(isPlaystation){renderPlaystation();return;}section.textContent='STEAM';const all=list(),released=all.filter(g=>!isUpcoming(g)),upcoming=all.filter(isUpcoming);sub.textContent=released.length+' wydanych • '+upcoming.length+' przed premierą • nazwa A–Z';const upcomingCards=upcoming.length?'<div class="steam-section-heading"><strong>PRZED PREMIERĄ</strong><span>'+upcoming.length+' gier</span></div>'+upcoming.map(card).join(''):'';const html=released.map(card).join('')+upcomingCards;grid.innerHTML=html||'<div class="empty">Brak gier pasujących do wyszukiwania.</div>';wire()}search.oninput=render;greenCovers.onchange=render;function tick(){clock.textContent=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);async function avatar(){const im=document.getElementById('avatar'),fb=document.getElementById('avatarFallback'),url='https://steamcommunity.com/id/jonthekinginthenorth/?xml=1',set=t=>{const x=new DOMParser().parseFromString(t,'text/xml').querySelector('avatarFull')?.textContent?.trim();if(x){im.src=x;im.hidden=false;fb.hidden=true;im.onerror=()=>{im.hidden=true;fb.hidden=false};return true}};try{const r=await fetch(url);if(r.ok&&set(await r.text()))return}catch{}try{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url));if(r.ok)set(await r.text())}catch{}}avatar();render()})();
+function renderTabs(){const steamCount=games.length;const items=[['all','STEAM',steamCount,'https://www.svgrepo.com/show/473800/steam.svg'],['playstation','PLAYSTATION',playstationGames.length,'https://www.svgrepo.com/show/473754/playstation.svg']];tabs.innerHTML=items.map(d=>`<button class="tab${active===d[0]?' active':''}" data-t="${d[0]}" aria-pressed="${active===d[0]}"><img src="${d[3]}" alt="" aria-hidden="true" loading="lazy">${d[1]}<span>${d[2]}</span></button>`).join('');tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{active=b.dataset.t;render()})}function wire(){grid.querySelectorAll('img[data-f]').forEach(i=>i.onerror=()=>{let a=[];try{a=JSON.parse(i.dataset.f||'[]')}catch{}if(a.length){i.src=a.shift();i.dataset.f=JSON.stringify(a)}else{const d=document.createElement('div');d.className='fallback';d.textContent=i.alt;i.replaceWith(d)}})}function renderCompletionProgress(){const released=games.filter(g=>!isUpcoming(g));const total=released.length;const done=released.filter(g=>status(g)==='done').length;const remaining=total-done;const pct=total?100*done/total:0;const rounded=Math.round(pct);document.getElementById('completion-count').textContent=done+' / '+total;document.getElementById('completion-percent').textContent=rounded+'%';document.getElementById('completion-summary').title=done+' z '+total+' wydanych gier ukończonych; pozostało '+remaining;document.getElementById('completion-fill').style.width=pct.toFixed(2)+'%';const track=document.getElementById('completion-track');track.setAttribute('aria-valuenow',String(rounded));track.setAttribute('aria-valuetext',done+' z '+total+' gier ukończonych')}const ps=document.createElement('main')
+ps.id='pslib'
+ps.hidden=true
+document.body.append(ps)
+const glyph=d=>'<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">'+d+'</svg>'
+const libraryIcon=glyph('<path d="M3 4h6v6H3zm8 0h6v6h-6zm8 0h6v6h-6zM3 12h6v6H3zm8 0h6v4h-4l-2 2zm8 0h6v4h-6zm-5 6q-3 0-4 9 0 5 5-1h9q6 6 5 0-1-8-4-8l-5 2z"/>')
+ps.innerHTML=`<canvas aria-hidden="true" width="1920" height="1080"></canvas>
+<header><button id="backSteam" aria-label="Wróć do Steam" title="Wróć do Steam">${libraryIcon}</button>Biblioteka gier<button class="return">‹ Steam</button></header>
+<nav class="psnav" aria-label="Kolekcja PlayStation"></nav>
+<aside class="pstools">
+<button title="Szukaj" aria-label="Szukaj">${glyph('<g fill="none" stroke="currentColor" stroke-width="3.3"><circle cx="13" cy="13" r="9"/><path d="M20 20l9 9"/></g>')}</button>
+<button title="Sortuj" aria-label="Sortuj">${glyph('<path d="M6 4h4v15h5L8 30 1 19h5zm8 1h16v3H14zm0 7h16v3H14zm3 7h12v3H17z"/>')}</button>
+<button title="Filtruj według trofeum" aria-label="Filtruj według trofeum">${glyph('<path d="M8 3h16v3h6q0 12-9 12l-3 3v5h5v3H9v-3h5v-5l-3-3Q2 18 2 6h6zm0 6H5q0 4 4 6zm16 0-1 6q4-2 4-6z"/>')}</button>
+</aside>
+<div class="psmeta"><button id="pscount" aria-live="polite"></button><button id="pssort"></button></div>
+<section class="pslist" aria-label="Gry"></section><dialog aria-label="Opcje biblioteki"></dialog>`
+const findPS=s=>ps.querySelector(s), shelf=findPS('.pslist'), panel=findPS('dialog'), tools=ps.querySelectorAll('aside button')
+const ctx=findPS('canvas').getContext('2d')
+let seed=17
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let j=0;j<175;j++){
+ const t=j/175
+ ctx.fillStyle=j%3?'#d8d0eb13':'#d99c7320'
+ for(let i=0;i<1500;i++){
+  const u=i/1500,y=28+1050*u+145*t+145*Math.sin(8*u-1.6*t)+rand()*8
+  const x=1330+470*u+230*Math.sin(7*u+t*2)*Math.sin(3*u)+100*t+rand()*12
+  ctx.fillRect(x,y,rand()*1.5,1)
+ }
+}
+let group=1,order=0,filter=0,query='',chosen='',current=[]
+const groups=['Fizyczne','Twoja kolekcja','Cyfrowe','Lista życzeń'],orders=['Nazwa A–Z','Nazwa Z–A','Trofea'],filters=['Wszystkie','Platyna','Ukończona fabuła','Bez trofeum']
+const nav=findPS('.psnav')
+nav.innerHTML=groups.map(s=>'<button>'+s+'</button>').join('')
+function choose(el,focus=false){
+ if(!el)return
+ const prev=shelf.querySelector('.selected')
+ if(prev!==el){
+  if(prev){prev.classList.remove('selected');prev.tabIndex=-1}
+  el.classList.add('selected');el.tabIndex=0;chosen=current[+el.dataset.i].name
+ }
+ if(focus){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+}
+function edition(g){return group===3?'Lista życzeń'+(g.releaseDate?' · '+new Date(g.releaseDate+'T12:00:00').toLocaleDateString('pl-PL'):''):[g.physical&&'Fizyczna',(g.digital??!g.physical)&&'Cyfrowa'].filter(Boolean).join(' · ')}
+function renderPlaystation(){
+ const rank=g=>({platinum:1,gold:2}[trophyKind(g)]||3)
+ current=(group===3?playstationWishlist:playstationGames).filter(g=>
+ (group!==0||g.physical)&&(group!==2||(g.digital??!g.physical))&&
+ (!filter||rank(g)===filter)&&g.name.toLocaleLowerCase('pl').includes(query.trim().toLocaleLowerCase('pl')))
+ if(order===1)current.reverse()
+ if(order===2)current.sort((a,b)=>rank(a)-rank(b))
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
+ tools[0].setAttribute('aria-pressed',!!query)
+ tools[2].setAttribute('aria-pressed',!!filter)
+ findPS('#pscount').textContent=filters[filter]+': '+current.length+(query?' · „'+query.slice(0,18)+'” ×':'')
+ findPS('#pssort').textContent='Sortuj: '+orders[order]
+ shelf.innerHTML=current.map((g,i)=>`<button class="psbox ps-game" data-i="${i}" tabindex="-1" aria-label="${esc(g.name+' · '+edition(g)+(trophyKind(g)?' · '+filters[rank(g)] :''))}">
+ <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i<10?'eager':'lazy'}">
+ <span class="pscaption"><b>${g.name==='Red Dead Redemption 2'?'PS4':'PS5'}</b><span>${esc(g.name)}</span><small>${edition(g)}</small></span>${group===3?'':psTrophy(g)}</button>`).join('')||'<button id="clearPS" style="grid-column:1/-1">Brak wyników · Wyczyść filtry</button>'
+ if(!current.length){findPS('#clearPS').onclick=resetPS;return}
+ choose(shelf.children[Math.max(0,current.findIndex(g=>g.name===chosen))])
+}
+function resetPS(){query='';filter=0;renderPlaystation()}
+function back(){if(panel.open)panel.close();active='all';render();scrollTo(0,0);tabs.querySelector('button').focus()}
+findPS('#backSteam').onclick=findPS('.return').onclick=back
+Array.from(nav.children).forEach((b,i)=>b.onclick=()=>{group=i;chosen='';resetPS()})
+function modal(html){
+ panel.innerHTML=html+'<button id="psclose">Wróć</button>'
+ findPS('#psclose').onclick=()=>panel.close()
+ panel.showModal()
+}
+panel.onclick=e=>{if(e.target===panel)panel.close()}
+function menu(items,value,apply){
+ modal(items.map((s,i)=>'<button data-opt="'+i+'">'+(value===i?'✓ ':'')+s+'</button>').join(''))
+ panel.querySelectorAll('[data-opt]').forEach((b,i)=>b.onclick=()=>{panel.close();apply(i);renderPlaystation()})
+ panel.children[value].focus()
+}
+tools[1].onclick=findPS('#pssort').onclick=()=>menu(orders,order,i=>order=i)
+tools[2].onclick=()=>menu(filters,filter,i=>filter=i)
+findPS('#pscount').onclick=resetPS
+tools[0].onclick=()=>{
+ modal('<form><input type="search" maxlength="70" placeholder="Szukaj gier…" aria-label="Szukaj gier"><button>Gotowe</button></form>')
+ const input=findPS('input')
+ input.value=query;input.select()
+ input.oninput=()=>{query=input.value;renderPlaystation()}
+ findPS('form').onsubmit=e=>{e.preventDefault();panel.close();choose(findPS('.selected'),true)}
+}
+shelf.onpointermove=e=>{if(e.pointerType==='mouse')choose(e.target.closest('.psbox'))}
+shelf.onfocusin=e=>choose(e.target.closest('.psbox'))
+shelf.onclick=e=>{
+ const b=e.target.closest('.psbox');if(!b)return
+ choose(b)
+ const g=current[+b.dataset.i],award=trophyKind(g)
+ modal(`<div class="psdetail"><img alt="" src="${esc(g.cover)}"><div>${esc(g.name)}<small>${edition(g)}</small><small>${award==='platinum'?'Platyna':award?'Ukończona fabuła':''}</small></div></div>`)
+}
+document.addEventListener('keydown',e=>{
+ if(ps.hidden||e.altKey||e.ctrlKey||e.metaKey)return
+ const k=e.key
+ if(panel.open){
+  if(['ArrowUp','ArrowDown'].includes(k)&&e.target.tagName==='BUTTON'){
+   e.preventDefault();const opts=[...panel.querySelectorAll('button')]
+   opts[(opts.indexOf(e.target)+(k==='ArrowUp'?-1:1)+opts.length)%opts.length].focus()
+  }
+  return
+ }
+ if(k==='Escape'){if(filter||query)resetPS();else back();return}
+ if(k==='/'){e.preventDefault();tools[0].click();return}
+ if(!k.startsWith('Arrow'))return
+ e.preventDefault()
+ const delta=k==='ArrowLeft'||k==='ArrowUp'?-1:1
+ if(nav.contains(e.target)){
+  if(k==='ArrowDown')choose(findPS('.selected'),true)
+  else if(k==='ArrowUp')findPS('.return').focus()
+  else nav.children[([...nav.children].indexOf(e.target)+delta+4)%4].focus()
+  return
+ }
+ if([...tools].includes(e.target)){
+  if(k==='ArrowRight')choose(findPS('.selected'),true)
+  else if(k==='ArrowUp'&&e.target===tools[0])nav.children[group].focus()
+  else tools[Math.max(0,Math.min(2,[...tools].indexOf(e.target)+delta))].focus()
+  return
+ }
+ if(!shelf.contains(e.target)){nav.children[group].focus();return}
+ const cols=+getComputedStyle(shelf).getPropertyValue('--cols'),i=+findPS('.selected')?.dataset.i||0
+ if(k==='ArrowUp'&&i<cols)return nav.children[group].focus()
+ if(k==='ArrowLeft'&&i%cols===0)return tools[0].focus()
+ if(k==='ArrowRight'&&i%cols===cols-1)return
+ choose(shelf.children[Math.min(current.length-1,i+delta*(k==='ArrowUp'||k==='ArrowDown'?cols:1))],true)
+})
+shelf.addEventListener('error',e=>{
+ const img=e.target
+ if(img.classList.contains('psposter')){
+  const name=document.createElement('span')
+  name.className='psmissing'
+  name.textContent=img.alt
+  img.replaceWith(name)
+ }else if(img.classList.contains('ps-trophy')&&!img.onerror){
+  const badge=document.createElement('span')
+  badge.className='ps-trophy'
+  badge.style.color=img.alt==='Platyna'?'#9ddfff':'#ffd072'
+  badge.innerHTML=tools[2].innerHTML
+  img.replaceWith(badge)
+ }
+},true)
+function render(){renderTabs();renderCompletionProgress();const isPlaystation=active==='playstation';grid.classList.toggle('playstation-mode',isPlaystation);document.querySelector('.controls').style.display=isPlaystation?'none':'flex';search.placeholder=isPlaystation?'Szukaj gier PlayStation...':'Szukaj gier Steam...';ps.hidden=!isPlaystation;document.body.classList.toggle("console",isPlaystation);
+if(isPlaystation){renderPlaystation();window.scrollTo(0,0);findPS('.selected')?.focus({preventScroll:true});return;}section.textContent='STEAM';const all=list(),released=all.filter(g=>!isUpcoming(g)),upcoming=all.filter(isUpcoming);sub.textContent=released.length+' wydanych • '+upcoming.length+' przed premierą • nazwa A–Z';const upcomingCards=upcoming.length?'<div class="steam-section-heading"><strong>PRZED PREMIERĄ</strong><span>'+upcoming.length+' gier</span></div>'+upcoming.map(card).join(''):'';const html=released.map(card).join('')+upcomingCards;grid.innerHTML=html||'<div class="empty">Brak gier pasujących do wyszukiwania.</div>';wire()}search.oninput=render;greenCovers.onchange=render;function tick(){clock.textContent=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);async function avatar(){const im=document.getElementById('avatar'),fb=document.getElementById('avatarFallback'),url='https://steamcommunity.com/id/jonthekinginthenorth/?xml=1',set=t=>{const x=new DOMParser().parseFromString(t,'text/xml').querySelector('avatarFull')?.textContent?.trim();if(x){im.src=x;im.hidden=false;fb.hidden=true;im.onerror=()=>{im.hidden=true;fb.hidden=false};return true}};try{const r=await fetch(url);if(r.ok&&set(await r.text()))return}catch{}try{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url));if(r.ok)set(await r.text())}catch{}}avatar();render()})();
 </script></body></html>
