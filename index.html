@@ -318,7 +318,9 @@ async function refreshAvatar(){
    if(doc.querySelector('steamID64')?.textContent.trim()!=='76561198132808696')continue;
    const src=doc.querySelector('avatarFull')?.textContent.trim();
    if(/^https:\/\/avatars(?:\.[a-z0-9-]+)?\.steamstatic\.com\/[a-f0-9]{40}_full\.jpg$/i.test(src)){
-    if(new URL(src).pathname!==new URL(portrait.src).pathname)showAvatar(src);
+    const path=new URL(src).pathname;
+    if(path==='/695c832b5e2b02942a76eff9c17af8d607d51879_full.jpg')continue;
+    if(path!==new URL(portrait.src).pathname)showAvatar(src);
     return;
    }
   }catch{}
