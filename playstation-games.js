@@ -25,6 +25,12 @@ window.PLAYSTATION_GAMES = [
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202302/2321/ba706e54d68d10a0eb6ab7c36cdad9178c58b7fb7bb03d28.png?w=600&thumb=false"
   },
   {
+    "name": "Clair Obscur: Expedition 33",
+    "physical": false,
+    "digital": true,
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png?w=600&thumb=false"
+  },
+  {
     "name": "Cyberpunk 2077",
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/cKZ4tKNFj9C00giTzYtH8PF1.png?w=600&thumb=false"
@@ -192,10 +198,6 @@ window.PLAYSTATION_GAMES = [
 
 /* Lista zyczen PlayStation, niezalezna od formatu wydania. Edytowana w repozytorium. */
 window.PLAYSTATION_WISHLIST = [
-  {
-    "name": "Clair Obscur: Expedition 33",
-    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png?w=600&thumb=false"
-  },
   {
     "name": "God of War Laufey",
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1800/e1e187126032636435888915f17e26c3645661746a38362d.png?w=600&thumb=false",
