@@ -866,5 +866,23 @@ window.STEAM_GAMES = [
     "status": "done",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/aef06490c9a4ad912142fe3b766ee08a2b38ef80/capsule_231x87.jpg"
+  },
+  {
+    "appid": 289650,
+    "name": "Assassin's Creed Unity",
+    "playtime": "37.7h",
+    "rating": "76.84%",
+    "status": "todo",
+    "favorite": false,
+    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289650/capsule_231x87.jpg?t=1788256105"
+  },
+  {
+    "appid": 368500,
+    "name": "Assassin's Creed Syndicate",
+    "playtime": "18.8h",
+    "rating": "78.78%",
+    "status": "todo",
+    "favorite": false,
+    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368500/capsule_231x87.jpg?t=1788256105"
   }
 ];
