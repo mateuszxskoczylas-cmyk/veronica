@@ -4,15 +4,6 @@
 // Strona NIE zapisuje statusu do localStorage ani cache przeglądarki.
 window.STEAM_GAMES = [
   {
-    "appid": 271590,
-    "name": "Grand Theft Auto V Legacy",
-    "playtime": "2,094.4h",
-    "rating": "87.21%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/capsule_231x87.jpg?t=1788771544"
-  },
-  {
     "appid": 2767030,
     "name": "Marvel Rivals",
     "playtime": "764.6h",
@@ -27,7 +18,7 @@ window.STEAM_GAMES = [
     "playtime": "639.2h",
     "rating": "91.80%",
     "status": "todo",
-    "favorite": false,
+    "favorite": true,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_231x87.jpg?t=1788771513"
   },
   {
@@ -36,7 +27,7 @@ window.STEAM_GAMES = [
     "playtime": "384.2h",
     "rating": "85.88%",
     "status": "todo",
-    "favorite": false,
+    "favorite": true,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/590e0988a2fb79f44d3e31e41fd4949eb76abc41/capsule_231x87.jpg"
   },
   {
@@ -56,15 +47,6 @@ window.STEAM_GAMES = [
     "status": "todo",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/381210/capsule_231x87.jpg?t=1789084892"
-  },
-  {
-    "appid": 750920,
-    "name": "Shadow of the Tomb Raider",
-    "playtime": "170.3h",
-    "rating": "82.72%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/750920/capsule_231x87.jpg?t=1788909351"
   },
   {
     "appid": 1086940,
@@ -108,7 +90,7 @@ window.STEAM_GAMES = [
     "playtime": "101.7h",
     "rating": "88.94%",
     "status": "todo",
-    "favorite": false,
+    "favorite": true,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1659420/capsule_231x87.jpg?t=1787958683"
   },
   {
@@ -139,21 +121,12 @@ window.STEAM_GAMES = [
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/capsule_231x87.jpg?t=1784716318"
   },
   {
-    "appid": 812140,
-    "name": "Assassin's Creed Odyssey",
-    "playtime": "76.6h",
-    "rating": "87.72%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/812140/capsule_231x87.jpg?t=1788256105"
-  },
-  {
     "appid": 1888930,
     "name": "The Last of Us™ Part I",
     "playtime": "76.4h",
     "rating": "83.40%",
     "status": "done",
-    "favorite": false,
+    "favorite": true,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/capsule_231x87.jpg?t=1788822318"
   },
   {
@@ -171,7 +144,7 @@ window.STEAM_GAMES = [
     "playtime": "70.9h",
     "rating": "93.12%",
     "status": "todo",
-    "favorite": false,
+    "favorite": true,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3280350/6e07f61e2585bae97d2406d45666a7ee70543792/capsule_231x87.jpg"
   },
   {
@@ -234,7 +207,7 @@ window.STEAM_GAMES = [
     "playtime": "50.9h",
     "rating": "87.40%",
     "status": "todo",
-    "favorite": false,
+    "favorite": true,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/capsule_231x87.jpg?t=1789110445"
   },
   {
@@ -324,17 +297,8 @@ window.STEAM_GAMES = [
     "playtime": "39.1h",
     "rating": "94.76%",
     "status": "todo",
-    "favorite": false,
+    "favorite": true,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/64f506b9b6210df6055136e7017f2082957e5b22/capsule_231x87.jpg"
-  },
-  {
-    "appid": 289650,
-    "name": "Assassin's Creed Unity",
-    "playtime": "37.7h",
-    "rating": "76.84%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289650/capsule_231x87.jpg?t=1788256105"
   },
   {
     "appid": 1808500,
@@ -481,15 +445,6 @@ window.STEAM_GAMES = [
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3768760/244e00f17e6d0b5d1e88320dfbb5a12b483be700/capsule_231x87.jpg"
   },
   {
-    "appid": 2668510,
-    "name": "Red Dead Redemption",
-    "playtime": "26.8h",
-    "rating": "90.32%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2668510/c9c0dd50da5b3543c74beb11b6c806fb9fd88a8c/capsule_231x87.jpg"
-  },
-  {
     "appid": 2651280,
     "name": "Marvel's Spider-Man 2",
     "playtime": "26.5h",
@@ -515,15 +470,6 @@ window.STEAM_GAMES = [
     "status": "todo",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3595230/054c163a183d9958c4d9eb9a08517ee2b4992ff3/capsule_231x87.jpg"
-  },
-  {
-    "appid": 1144200,
-    "name": "Ready or Not",
-    "playtime": "24.5h",
-    "rating": "78.16%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1144200/2f6ca7ad511531beb421122efb376141f068ebbb/capsule_231x87.jpg"
   },
   {
     "appid": 2677660,
@@ -587,15 +533,6 @@ window.STEAM_GAMES = [
     "status": "todo",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552520/49aaa75a53de446d83429fe94920a8a9348ecf62/capsule_231x87.jpg"
-  },
-  {
-    "appid": 368500,
-    "name": "Assassin's Creed Syndicate",
-    "playtime": "18.8h",
-    "rating": "78.78%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368500/capsule_231x87.jpg?t=1788256105"
   },
   {
     "appid": 934700,
@@ -688,15 +625,6 @@ window.STEAM_GAMES = [
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1941540/4cba4ed7de77ea84d94e22eef5cd8c9b284e5b25/capsule_231x87.jpg"
   },
   {
-    "appid": 21690,
-    "name": "Resident Evil 5",
-    "playtime": "14.4h",
-    "rating": "85.69%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21690/capsule_231x87.jpg?t=1789008753"
-  },
-  {
     "appid": 3357650,
     "name": "PRAGMATA",
     "playtime": "14.2h",
@@ -722,24 +650,6 @@ window.STEAM_GAMES = [
     "status": "todo",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2713000/0d06636f2a2c3dcf0b473c91212f36a0b3e2e1a8/capsule_231x87.jpg"
-  },
-  {
-    "appid": 222480,
-    "name": "Resident Evil Revelations",
-    "playtime": "12.1h",
-    "rating": "79.65%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/222480/capsule_231x87.jpg?t=1785144750"
-  },
-  {
-    "appid": 939960,
-    "name": "Far Cry New Dawn",
-    "playtime": "11.7h",
-    "rating": "74.02%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/939960/capsule_231x87.jpg?t=1788886047"
   },
   {
     "appid": 42680,
@@ -841,15 +751,6 @@ window.STEAM_GAMES = [
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3595270/05b8f73493348dfa9b6662dc13a6740929ea195b/capsule_231x87.jpg"
   },
   {
-    "appid": 221040,
-    "name": "Resident Evil 6",
-    "playtime": "7.2h",
-    "rating": "76.24%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/221040/capsule_231x87.jpg?t=1787193447"
-  },
-  {
     "appid": 1985810,
     "name": "Call of Duty®: Black Ops Cold War",
     "playtime": "6.7h",
@@ -877,33 +778,6 @@ window.STEAM_GAMES = [
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2638890/4aa8bcfcb20173a0250f03ee15473abece15f6b0/capsule_231x87.jpg"
   },
   {
-    "appid": 2101960,
-    "name": "Cronos: The New Dawn",
-    "playtime": "5.3h",
-    "rating": "85.65%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2101960/a9c0e9e0e5ed7b191b8efc25d496003c4296bc76/capsule_231x87.jpg"
-  },
-  {
-    "appid": 2208920,
-    "name": "Assassin's Creed Valhalla",
-    "playtime": "2.8h",
-    "rating": "68.70%",
-    "status": "done",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/capsule_231x87.jpg?t=1789229314"
-  },
-  {
-    "appid": 1259420,
-    "name": "Days Gone",
-    "playtime": "1.1h",
-    "rating": "91.45%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1259420/capsule_231x87.jpg?t=1784719922"
-  },
-  {
     "appid": 4384550,
     "name": "Call of Duty®: Black Ops 6",
     "playtime": "24m",
@@ -911,24 +785,6 @@ window.STEAM_GAMES = [
     "status": "todo",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4384550/f65d6195189112684daed47b0811dc68382f0132/capsule_231x87.jpg"
-  },
-  {
-    "appid": 377160,
-    "name": "Fallout 4",
-    "playtime": "9m",
-    "rating": "80.54%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/377160/capsule_231x87.jpg?t=1787061632"
-  },
-  {
-    "appid": 582160,
-    "name": "Assassin's Creed Origins",
-    "playtime": "1m",
-    "rating": "84.83%",
-    "status": "done",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582160/capsule_231x87.jpg?t=1788256105"
   },
   {
     "appid": 4354570,
