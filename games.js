@@ -904,15 +904,6 @@ window.STEAM_GAMES = [
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2101960/a9c0e9e0e5ed7b191b8efc25d496003c4296bc76/capsule_231x87.jpg"
   },
   {
-    "appid": 1313140,
-    "name": "Cult of the Lamb",
-    "playtime": "3.2h",
-    "rating": "94.57%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1313140/1ac7c83bd1ce239a12d8e67b8ebc45765bb60319/capsule_231x87.jpg"
-  },
-  {
     "appid": 2208920,
     "name": "Assassin's Creed Valhalla",
     "playtime": "2.8h",
@@ -1028,15 +1019,6 @@ window.STEAM_GAMES = [
     "status": "done",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2288340/a1fb5685d2c140309d5549af1ddc725a7114d889/library_capsule.jpg"
-  },
-  {
-    "appid": 1422450,
-    "name": "Deadlock",
-    "playtime": "-",
-    "rating": "-",
-    "status": "done",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1422450/88b400eca727f0547232b49b3e62827f07900c77/capsule_231x87.jpg"
   },
   {
     "appid": 4115450,
