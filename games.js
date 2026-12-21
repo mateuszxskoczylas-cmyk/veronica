@@ -373,15 +373,6 @@ window.STEAM_GAMES = [
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2909400/1ce0ea95381832e0bf3eab83f67ca5ac409e15f4/capsule_231x87.jpg"
   },
   {
-    "appid": 739630,
-    "name": "Phasmophobia",
-    "playtime": "36.4h",
-    "rating": "93.64%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/0268c77668d5643d3f2c19e67e92e252fdfe6c7f/capsule_231x87.jpg"
-  },
-  {
     "appid": 2369390,
     "name": "Far Cry 6",
     "playtime": "36.3h",
@@ -821,15 +812,6 @@ window.STEAM_GAMES = [
     "status": "todo",
     "favorite": false,
     "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1985820/capsule_231x87.jpg?t=1789058920"
-  },
-  {
-    "appid": 2658450,
-    "name": "LOLLIPOP CHAINSAW RePOP",
-    "playtime": "8.1h",
-    "rating": "85.29%",
-    "status": "todo",
-    "favorite": false,
-    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2658450/capsule_231x87.jpg?t=1789087998"
   },
   {
     "appid": 202970,
