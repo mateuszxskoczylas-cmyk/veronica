@@ -80,6 +80,11 @@ window.PLAYSTATION_GAMES = [
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202208/0921/dR9KJAKDW2izPbptHQbh3rnj.png?w=600&thumb=false"
   },
   {
+    "name": "Kingdom Come: Deliverance II Royal Edition",
+    "edition": "Royal Edition",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202510/3014/c96aee35e1406022d1f4473f1372fbe1d89c691cbaf4ac13.jpg?w=600&thumb=false"
+  },
+  {
     "name": "LEGO Star Wars: The Skywalker Saga",
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202112/2121/qrpfY71rsvMn6beyjgStw3cH.png?w=600&thumb=false"
