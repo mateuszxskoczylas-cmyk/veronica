@@ -300,32 +300,5 @@ shelf.addEventListener('error',e=>{
  }
 },true)
 function render(){renderTabs();renderCompletionProgress();const isPlaystation=active==='playstation';grid.classList.toggle('playstation-mode',isPlaystation);document.querySelector('.controls').style.display=isPlaystation?'none':'flex';search.placeholder=isPlaystation?'Szukaj gier PlayStation...':unfinishedOnly?'Szukaj w nieukończonych…':'Szukaj gier…';ps.hidden=!isPlaystation;document.body.classList.toggle("console",isPlaystation);
-if(isPlaystation){renderPlaystation();window.scrollTo(0,0);findPS('.selected')?.focus({preventScroll:true});return;}section.textContent='STEAM';const all=list();grid.innerHTML=all.map(card).join('')||'<div class="empty">Brak gier pasujących do wyszukiwania.</div>';wire();markSteam([...grid.querySelectorAll('.game')].find(b=>b.getAttribute('aria-label')===lastSteam)||grid.querySelector('.game'))}search.oninput=render;greenCovers.onchange=render;function tick(){clock.textContent=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);const portrait=document.getElementById('avatar'),initial=document.getElementById('avatarFallback');
-function showAvatar(src){
- const probe=new Image();
- probe.onload=()=>{portrait.src=src;portrait.hidden=false;initial.hidden=true};
- probe.src=src;
-}
-
-async function refreshAvatar(){
- if(document.hidden)return;
- const url='https://steamcommunity.com/profiles/76561198132808696/?xml=1&t='+Date.now();
- for(const endpoint of [url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url)]){
-  try{
-   const res=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(7000)});
-   if(!res.ok)continue;
-   const doc=new DOMParser().parseFromString(await res.text(),'text/xml');
-   if(doc.querySelector('steamID64')?.textContent.trim()!=='76561198132808696')continue;
-   const src=doc.querySelector('avatarFull')?.textContent.trim();
-   if(/^https:\/\/avatars(?:\.[a-z0-9-]+)?\.steamstatic\.com\/[a-f0-9]{40}_full\.jpg$/i.test(src)){
-    const path=new URL(src).pathname;
-    if(path==='/695c832b5e2b02942a76eff9c17af8d607d51879_full.jpg')continue;
-    if(path!==new URL(portrait.src).pathname)showAvatar(src);
-    return;
-   }
-  }catch{}
- }
-}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAvatar()});
-refreshAvatar();setInterval(refreshAvatar,600000);render()})();
+if(isPlaystation){renderPlaystation();window.scrollTo(0,0);findPS('.selected')?.focus({preventScroll:true});return;}section.textContent='STEAM';const all=list();grid.innerHTML=all.map(card).join('')||'<div class="empty">Brak gier pasujących do wyszukiwania.</div>';wire();markSteam([...grid.querySelectorAll('.game')].find(b=>b.getAttribute('aria-label')===lastSteam)||grid.querySelector('.game'))}search.oninput=render;greenCovers.onchange=render;function tick(){clock.textContent=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);render()})();
 </script></body></html>
