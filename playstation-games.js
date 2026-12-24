@@ -56,6 +56,12 @@ window.PLAYSTATION_GAMES = [
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202502/2711/cbc6c3135660ec68eacc766959a766b36d7ce3fa6010ca88.png?w=600&thumb=false"
   },
   {
+    "name": "Dispatch",
+    "physical": false,
+    "digital": true,
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202508/0621/4fb935ea5e75490740d6726da42d05d953cb50a693188174.png?w=600&thumb=false"
+  },
+  {
     "name": "Elden Ring",
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202108/0410/0Jz6uJLxOK7JOMMfcfHFBi1D.png?w=600&thumb=false"
@@ -154,6 +160,12 @@ window.PLAYSTATION_GAMES = [
     "physical": true,
     "digital": true,
     "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202101/0812/FkzwjnJknkrFlozkTdeQBMub.png?w=600&thumb=false"
+  },
+  {
+    "name": "Silent Hill 2",
+    "physical": false,
+    "digital": true,
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202210/2000/IgwsFz9BiBrFvyV7pIWpoVgd.png?w=600&thumb=false"
   },
   {
     "name": "STAR WARS Jedi: Ocalały",
