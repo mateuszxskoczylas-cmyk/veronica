@@ -80,131 +80,83 @@ window.STEAM_COVERS[393080] = "https://cdn2.steamgriddb.com/grid/a3116fcb0ff7858
 (() => {
   const PIN = "4444";
 
-  const style = document.createElement("style");
+  const style = document.createElement('style')
   style.textContent = `
-    #pinGate {
-      position: fixed;
-      inset: 0;
-      z-index: 2147483647;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(760px 480px at 50% 54%, rgba(31, 54, 76, .46), transparent 64%),
-        #0b1117;
-      transition: opacity .22s ease, visibility .22s ease;
-    }
-    #pinGate.pin-ok {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .pin-digits {
-      display: flex;
-      gap: 12px;
-    }
-    .pin-digit {
-      width: 58px;
-      height: 68px;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 4px;
-      outline: none;
-      background: #182432;
-      color: #fff;
-      text-align: center;
-      font: 700 27px/1 "Segoe UI", Arial, sans-serif;
-      caret-color: transparent;
-      box-shadow: 0 12px 26px rgba(0,0,0,.24);
-      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
-    }
-    .pin-digit:focus {
-      border-color: #66c0f4;
-      box-shadow: 0 0 0 2px rgba(102,192,244,.16), 0 12px 26px rgba(0,0,0,.28);
-      transform: translateY(-1px);
-    }
-    #pinGate.pin-error .pin-digit {
-      border-color: #ff5f5f;
-      animation: pinShake .24s linear;
-    }
-    @keyframes pinShake {
-      0%,100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-    @media (max-width: 520px) {
-      .pin-digits { gap: 9px; }
-      .pin-digit { width: 52px; height: 62px; font-size: 24px; }
-    }
-  `;
-  document.head.appendChild(style);
-
-  const gate = document.createElement("div");
-  gate.id = "pinGate";
-  gate.setAttribute("role", "dialog");
-  gate.setAttribute("aria-modal", "true");
-  gate.setAttribute("aria-label", "Wpisz 4-cyfrowy PIN");
-  gate.innerHTML = `
-    <div class="pin-digits" aria-label="PIN">
-      <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Cyfra 1">
-      <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Cyfra 2">
-      <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Cyfra 3">
-      <input class="pin-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Cyfra 4">
+    html:has(#pinGate[open]){overflow:hidden}
+    #pinGate{position:fixed;inset:0;margin:0;padding:0;border:none;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;color:#f6faff;background:radial-gradient(ellipse at 50% 115%,#186eae 0%,#103561 29%,transparent 62%),radial-gradient(ellipse at 75% 0%,#162842,transparent 58%),#040913;font:400 16px "Segoe UI",system-ui,sans-serif;transition:opacity .32s ease}
+    #pinGate::backdrop{background:transparent}
+    #pinGate .stage{position:relative;min-height:100%;display:grid;place-items:center;overflow:hidden;padding:32px 0;isolation:isolate}
+    #pinGate .stage:before,#pinGate .stage:after{content:"";position:absolute;z-index:-1;width:165%;height:84%;top:78%;left:-24%;border-radius:50%;border-top:1px solid #a6eaff55;box-shadow:0 -8px 55px #39aaff22,inset 0 16px 70px #74cbff22;transform:rotate(-9deg)}
+    #pinGate .stage:after{transform:rotate(11deg);left:-47%;top:76%;border-color:#dbeaff38}
+    #pinGate .entry{text-align:center;animation:pinIn .45s ease-out;transition:transform .32s ease}
+    #pinGate .brand{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.24em;font-size:clamp(12px,1vw,20px);font-weight:700}
+    #pinGate svg{width:2.6em;filter:drop-shadow(0 0 14px #72cfff50)}
+    #pinGate h1{font-size:clamp(26px,2.4vw,48px);font-weight:400;letter-spacing:-.03em;margin:clamp(24px,5vh,64px) 0 26px}
+    #pinGate .code{position:relative;display:flex;gap:clamp(8px,1vw,18px)}
+    #pinGate input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:20px;z-index:1}
+    #pinGate i{width:min(17vw,clamp(58px,4.7vw,100px));aspect-ratio: .88;border-radius:20%;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff18,#ffffff06);box-shadow:inset 0 0 0 1px #ffffff30;transition:transform .2s,box-shadow .2s,background .2s}
+    #pinGate .code:focus-within i.next{transform:translateY(-3px);background:#69baff23;box-shadow:inset 0 0 0 2px #adf1ff,0 0 24px #48baff40}
+    #pinGate i:before{content:"";width:10%;aspect-ratio:1;border-radius:50%;background:#c2d6fa55;transition:transform .18s ease-out,background .18s}
+    #pinGate i.filled:before{transform:scale(2.5);background:white;box-shadow:0 0 6px #93e8ff77}
+    #pinGate .notice{height:24px;margin-top:20px;color:#ffb6bf;font-size:15px}
+    #pinGate.invalid i{box-shadow:inset 0 0 0 2px #ff9aab}
+    #pinGate.invalid .code{animation:pinShake .28s ease}
+    #pinGate.done{opacity:0}
+    #pinGate.done .entry{transform:scale(1.05)}
+    @keyframes pinIn{from{transform:translateY(12px);opacity:0}}
+    @keyframes pinShake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+    @media(prefers-reduced-motion:reduce){#pinGate,#pinGate *,#pinGate i:before{animation:none!important;transition:none!important}}
+  `
+  document.head.append(style)
+  const gate=document.createElement('dialog')
+  gate.id='pinGate'
+  gate.setAttribute('aria-labelledby','pinTitle')
+  gate.innerHTML=`<div class="stage"><div class="entry">
+    <div class="brand"><svg viewBox="0 0 48 40" aria-hidden="true"><path fill="#f3faff" d="M0 2h13l11 20L35 2h13L27 39h-6Z"/><path fill="#69dcff" d="M17 2h14l-7 12Z"/></svg>VERONICA</div>
+    <h1 id="pinTitle">Wpisz PIN</h1>
+    <div class="code">
+      <input type="password" inputmode="numeric" autocomplete="off" aria-label="Czterocyfrowy PIN" autofocus>
+      <i aria-hidden="true" class="next"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
     </div>
-  `;
-  document.body.appendChild(gate);
-
-  const inputs = [...gate.querySelectorAll(".pin-digit")];
-  let checking = false;
-
-  function enteredPin() {
-    return inputs.map(input => input.value).join("");
+    <div class="notice" role="status"></div>
+  </div></div>`
+  document.body.append(gate)
+  const input=gate.querySelector('input'), notice=gate.querySelector('.notice')
+  const slots=[...gate.querySelectorAll('i')]
+  function paint(){
+    slots.forEach((slot,i)=>{
+      slot.classList.toggle('filled',i<input.value.length)
+      slot.classList.toggle('next',i===input.value.length)
+    })
   }
-
-  function unlockIfReady() {
-    if (checking || inputs.some(input => input.value.length !== 1)) return;
-    checking = true;
-
-    if (enteredPin() === PIN) {
-      gate.classList.add("pin-ok");
-      setTimeout(() => gate.remove(), 240);
-      return;
+  gate.oncancel=e=>e.preventDefault()
+  gate.onkeydown=e=>e.stopPropagation()
+  gate.onclick=()=>{input.focus();input.setSelectionRange(input.value.length,input.value.length)}
+  input.oninput=()=>{
+    input.value=input.value.replace(/\D/g,'').slice(0,4)
+    paint()
+    notice.textContent=''
+    if(input.value.length<4)return
+    input.readOnly=true
+    const ok=input.value===PIN
+    input.value=''
+    if(ok){
+      gate.classList.add('done')
+      setTimeout(()=>{
+        gate.close()
+        gate.remove()
+        document.querySelector('#pslib:not([hidden]) .selected, #grid .chosen')?.focus({preventScroll:true})
+      },matchMedia('(prefers-reduced-motion: reduce)').matches?0:330)
+    }else{
+      gate.classList.add('invalid')
+      notice.textContent='Błędny PIN. Spróbuj ponownie.'
+      setTimeout(()=>{
+        gate.classList.remove('invalid')
+        input.readOnly=false
+        paint()
+        input.focus()
+      },310)
     }
-
-    gate.classList.add("pin-error");
-    setTimeout(() => {
-      inputs.forEach(input => { input.value = ""; });
-      gate.classList.remove("pin-error");
-      checking = false;
-      inputs[0].focus();
-    }, 330);
   }
-
-  inputs.forEach((input, index) => {
-    input.addEventListener("input", () => {
-      input.value = input.value.replace(/\D/g, "").slice(-1);
-      if (input.value && index < inputs.length - 1) inputs[index + 1].focus();
-      unlockIfReady();
-    });
-
-    input.addEventListener("keydown", event => {
-      if (event.key === "Backspace" && !input.value && index > 0) {
-        inputs[index - 1].focus();
-      }
-      if (event.key.length === 1 && !/\d/.test(event.key)) event.preventDefault();
-    });
-
-    input.addEventListener("paste", event => {
-      const digits = (event.clipboardData?.getData("text") || "").replace(/\D/g, "").slice(0, 4);
-      if (!digits) return;
-      event.preventDefault();
-      digits.split("").forEach((digit, i) => {
-        if (inputs[i]) inputs[i].value = digit;
-      });
-      inputs[Math.min(digits.length, 4) - 1]?.focus();
-      unlockIfReady();
-    });
-  });
-
-  requestAnimationFrame(() => inputs[0].focus());
-})();
-
-// Podglad pelnoekranowy wylaczony. Karty gier pozostaja statyczne z efektem hover CSS.
+  gate.showModal()
+})()
