@@ -194,7 +194,8 @@ body:not(.console) #tabs:before{transform:translateX(40px)}
  #grid .game{scroll-margin-top:calc(130px + var(--top))}
 }
 @media(max-width:510px){
- #pslib{--cols:2}
+ #pslib{--cols:3;--gap:10px;--edge:12px}
+ .pscaption span{font-size:clamp(11px,3vw,14px);line-height:1.2}
  #grid.grid{--n:3}
  #pslib .psnav{font-size:15px;gap:20px}
  #pssort{display:none}
