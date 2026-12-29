@@ -1,455 +1,1553 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SHINHATI // Steam &amp; PlayStation</title><meta name="theme-color" content="#101820"><style>
-:root{--bg:#101820;--panel:#182432;--text:#edf4fb;--muted:#90a4b8;--done:#58c33d;--todo:#d3a126;--up:#7756d5;--ease:cubic-bezier(.22,.61,.36,1)}*{box-sizing:border-box}html{background:#0b1117}body{margin:0;min-height:100vh;background:radial-gradient(1000px 520px at 20% 100%,#172b42 0,transparent 60%),linear-gradient(#0d141c,#111b25);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;overflow-x:hidden}button,input,select{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}.shell{min-height:100vh;padding:0 50px 35px}.topbar{position:sticky;top:0;z-index:120;display:grid;grid-template-columns:minmax(250px,1fr) auto minmax(180px,1fr);align-items:center;gap:22px;min-height:82px;padding:16px 0 10px;background:linear-gradient(180deg,rgba(12,19,27,.99) 0%,rgba(12,19,27,.98) 72%,rgba(12,19,27,.96) 100%);box-shadow:0 8px 18px rgba(6,12,18,.2);backdrop-filter:blur(10px)}.search{display:flex;gap:10px;align-items:center}.search b{font-size:22px;transform:rotate(-14deg)}.search input{width:100%;height:42px;border:0;outline:0;background:transparent;color:#fff;font-size:17px;font-weight:600;font-style:italic}.search input::placeholder{color:#8fa3b7}.tabs{display:flex;gap:8px;white-space:nowrap}.tab{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;padding:10px 15px;border-radius:999px;cursor:pointer;color:#b5c3d1;font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;transition:.2s}.tab img{display:block;width:15px;height:15px;flex-shrink:0;object-fit:contain;filter:brightness(0) invert(.75)}.tab:hover img,.tab.active img{filter:brightness(0) invert(1)}.tab span{margin-left:2px;color:#748ba0}.tab:hover{background:#26384a;color:#fff}.tab.active{background:linear-gradient(#465f79,#304357);color:#fff}.tab.active span{color:#dce8f3}.user{display:flex;align-items:center;justify-content:flex-end;gap:13px}.clock{font-size:15px;font-weight:900}.dot{font-size:15px;color:#b9cede}.profile{width:40px;height:40px;overflow:hidden;border:1px solid #6e879f;background:#24364a;display:grid;place-items:center}.profile img{width:100%;height:100%;object-fit:cover;display:block}.profile span{font:900 17px Georgia,serif}.line{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:5px 0 18px}.line h1{margin:0;font-size:15px;letter-spacing:.05em}.line p{margin:5px 0 0;color:#8297ab;font-size:11px}.controls{display:flex;gap:14px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:32px 18px;align-items:start;padding:10px 0 24px;position:relative}.game{position:relative;outline:0;cursor:default;transform-origin:50% 58%;transition:transform .27s var(--ease);z-index:1}.wrap{position:relative;aspect-ratio:2/3;overflow:visible}.glow{position:absolute;inset:-5% -4% -8%;z-index:0;background:center/cover no-repeat;filter:blur(13px) saturate(1.15) brightness(.86);opacity:0;transform:scale(.97);transition:.27s var(--ease);pointer-events:none}.clip{position:absolute;inset:0;overflow:hidden;border-radius:1px;background:#0b0f13;box-shadow:0 8px 22px rgba(0,0,0,.34);z-index:2;transition:box-shadow .27s var(--ease)}.cover{width:100%;height:100%;object-fit:cover;display:block;transition:transform .27s var(--ease),filter .27s var(--ease)}.game:hover,.game:focus-visible{z-index:60;transform:translateY(-4px) scale(1.055)}.game:hover .glow,.game:focus-visible .glow{opacity:.38;transform:scale(1.01)}.game:hover .clip,.game:focus-visible .clip{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 16px 30px rgba(0,0,0,.58)}.game:hover .cover,.game:focus-visible .cover{transform:scale(1.018);filter:saturate(1.04)}.game:hover .status-tint,.game:focus-visible .status-tint{filter:brightness(1.02);opacity:.96}.status-tint{position:absolute;inset:0;z-index:3;pointer-events:none;border:4px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:opacity .27s var(--ease),filter .27s var(--ease),transform .27s var(--ease),border-color .27s var(--ease),background-color .27s var(--ease)}.status-tint.done{background:rgba(46,194,84,.68);border-color:#2cd45b}.fallback{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:12px;background:linear-gradient(145deg,#29333d,#0d1116);font-size:12px;font-weight:900}.empty{grid-column:1/-1;padding:100px 20px;text-align:center;color:#94a7ba}@media(max-width:1050px){.shell{padding-left:26px;padding-right:26px}.topbar{grid-template-columns:minmax(220px,1fr) auto}.tabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow:auto}.user{grid-column:2}.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:28px 12px}}@media(max-width:680px){.shell{padding:0 12px 25px}.topbar{grid-template-columns:1fr auto}.clock,.dot{display:none}.line p{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 9px}}@media(max-width:430px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+		<title>SHINHATI // Steam &amp; PlayStation</title>
+		<meta name="theme-color" content="#101820" />
+		<style>
+			:root {
+				--text: #edf4fb;
+				--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				background: #0b1117;
+			}
+			body {
+				margin: 0;
+				min-height: 100vh;
+				color: var(--text);
+				font-family: "Segoe UI", Arial, sans-serif;
+				overflow-x: hidden;
+			}
+			button,
+			input,
+			select {
+				font: inherit;
+			}
+			button {
+				color: inherit;
+			}
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+			.search input {
+				width: 100%;
+				height: 42px;
+				border: 0;
+				outline: 0;
+				background: transparent;
+				color: #fff;
+				font-size: 17px;
+				font-weight: 600;
+				font-style: italic;
+			}
+			.search input::placeholder {
+				color: #8fa3b7;
+			}
+			.user {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				gap: 13px;
+			}
+			.profile img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+			.profile span {
+				font:
+					900 17px Georgia,
+					serif;
+			}
+			.wrap {
+				position: relative;
+				aspect-ratio: 2/3;
+				overflow: visible;
+			}
+			.fallback {
+				width: 100%;
+				height: 100%;
+				display: grid;
+				place-items: center;
+				text-align: center;
+				padding: 12px;
+				background: linear-gradient(145deg, #29333d, #0d1116);
+				font-size: 12px;
+				font-weight: 900;
+			}
+			.empty {
+				grid-column: 1/-1;
+				padding: 100px 20px;
+				text-align: center;
+				color: #94a7ba;
+			}
+			.shell {
+				min-height: 100vh;
+			}
+			.topbar {
+				position: sticky;
+				top: 0;
+				z-index: 120;
+				align-items: center;
+				backdrop-filter: blur(10px);
+			}
+			.profile {
+				overflow: hidden;
+				background: #24364a;
+				display: grid;
+				place-items: center;
+			}
+			.grid {
+				display: grid;
+				align-items: start;
+				position: relative;
+			}
+			.game {
+				position: relative;
+				outline: 0;
+				cursor: default;
+			}
+			.glow {
+				position: absolute;
+				inset: -5% -4% -8%;
+				background: center/cover no-repeat;
+				transform: scale(0.97);
+			}
+			.game:is(:hover, :focus-visible) .glow {
+				transform: scale(1.01);
+			}
+			.clip {
+				position: absolute;
+				inset: 0;
+				overflow: hidden;
+				background: #0b0f13;
+				z-index: 2;
+				transition: box-shadow 0.27s var(--ease);
+			}
+			.game:is(:hover, :focus-visible) .clip {
+				box-shadow:
+					0 0 0 1px #ffffff29,
+					0 16px 30px #0009;
+			}
+			.cover {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
 
-/* Przelacznik zielonych nakladek Steam - domyslnie wylaczony; bez zapisu w przegladarce. */
-.green-switch{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;color:#b5c7d8;font-size:11px;font-weight:800;letter-spacing:.055em;user-select:none;cursor:pointer}
-.green-switch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.green-switch .switch-track{position:relative;display:inline-flex;align-items:center;width:45px;height:25px;flex:none;border:1px solid #405569;border-radius:999px;background:#1c2d3b;box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:background .2s,border-color .2s,box-shadow .2s}
-.green-switch .switch-knob{position:absolute;left:3px;width:17px;height:17px;border-radius:50%;background:#d1dce6;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:transform .2s,background .2s}
-.green-switch input:checked+.switch-track{background:#225c43;border-color:#37a870;box-shadow:0 0 0 1px rgba(51,175,108,.17),inset 0 1px 3px rgba(0,0,0,.2)}
-.green-switch input:checked+.switch-track .switch-knob{transform:translateX(20px);background:#aaf0bd}
-.green-switch input:focus-visible+.switch-track{outline:2px solid #b8dcff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.green-switch .switch-knob,.green-switch .switch-track{transition:none}}
-/* Czytelne, wieksze kafelki Steam; PlayStation ma wlasna siatke ponizej. */
-@media(min-width:1601px){.grid:not(.playstation-mode){grid-template-columns:repeat(15,minmax(0,1fr));gap:22px 10px}}
-@media(min-width:1051px) and (max-width:1600px){.grid:not(.playstation-mode){grid-template-columns:repeat(10,minmax(0,1fr));gap:24px 12px}}
-@media(min-width:681px) and (max-width:1050px){.grid:not(.playstation-mode){grid-template-columns:repeat(7,minmax(0,1fr));gap:22px 10px}}
-/* Sekcja zapowiedzianych gier Steam zawsze pod wydanymi. */
-.steam-section-heading{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin-top:28px;padding:25px 0 4px;border-top:1px solid rgba(177,204,226,.18)}
-.steam-section-heading strong{font-size:15px;letter-spacing:.07em;font-weight:900;color:#e5effa}
-.steam-section-heading span{font-size:12px;font-weight:800;color:#8aa6be}
-@media(max-width:680px){.green-switch{font-size:10px;gap:8px}.steam-section-heading{margin-top:16px;padding-top:20px}.steam-section-heading strong{font-size:12px}}
+			#pslib #psClock {
+				margin-left: auto;
+				color: #a7eaff;
+				font:
+					500 clamp(15px, 1.35vw, 32px)/1.4 "Segoe UI",
+					sans-serif;
+				font-variant-numeric: tabular-nums;
+				padding: 6px 0;
+			}
+			.psbox[data-award="platinum"] {
+				--rim: linear-gradient(130deg, #5b9aff, #cdfbff 22%, #318afb 49%, #74edff 74%, #3775ef);
+				--halo: #349aff66;
+			}
+			.psbox[data-award="gold"] {
+				--rim: linear-gradient(130deg, #bc7522, #fff2ae 22%, #cf8425 49%, #ffda79 74%, #b86a18);
+				--halo: #ffae303d;
+			}
+			.psrim,
+			.psmedal {
+				position: absolute;
+				pointer-events: none;
+			}
+			.psrim {
+				inset: 0;
+				box-shadow: 0 0 0.65vw var(--halo);
+			}
+			.psrim::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				padding: clamp(2px, 0.17vw, 5px);
+				background: var(--rim);
+				mask:
+					linear-gradient(#fff 0 0) content-box,
+					linear-gradient(#fff 0 0);
+				mask-composite: exclude;
+			}
+			.psmedal {
+				height: 25%;
+				left: -2%;
+				bottom: -3%;
+				width: auto;
+				z-index: 1;
+				filter: drop-shadow(0 2px 2px #000b) drop-shadow(0 0 4px var(--halo));
+			}
+			[data-award] .pscaption {
+				padding-left: 24%;
+			}
+			html:has(body.console),
+			body.console {
+				background: #030408;
+				color: #eeeef1;
+			}
+			.console .shell {
+				display: none;
+			}
+			#pslib {
+				font:
+					300 1.28vw/1.26 "Segoe UI Light",
+					"Segoe UI",
+					system-ui,
+					sans-serif;
+				position: relative;
+				min-height: 100vh;
+				padding: 1vw 8.15vw 7vw;
+				isolation: isolate;
+				--gap: 1.12vw;
+				--cols: 6;
+				--motion: cubic-bezier(0.2, 0.72, 0.24, 1);
+			}
+			#pslib button {
+				background: none;
+				border: none;
+				padding: 0;
+				cursor: pointer;
+				font: inherit;
+				color: inherit;
+			}
+			#pslib button:focus-visible {
+				outline: 2px solid white;
+				outline-offset: 3px;
+			}
+			#pslib svg {
+				display: block;
+				width: 100%;
+				height: 100%;
+			}
+			#pslib canvas {
+				position: fixed;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				z-index: -1;
+				pointer-events: none;
+			}
+			#pslib header,
+			.psnav,
+			.psmeta,
+			.pstools {
+				display: flex;
+				align-items: center;
+			}
+			#pslib header {
+				height: 4.16vw;
+				font-size: 1.58vw;
+			}
+			.psnav {
+				margin-top: 0.62vw;
+				gap: 3.3vw;
+				height: 2.35vw;
+				font-size: 1.56vw;
+				color: #74747d;
+			}
+			#pslib .psnav button {
+				transition: color 0.22s;
+			}
+			#pslib button:is([aria-pressed="true"], :hover, :focus-visible) {
+				color: #fff;
+			}
+			.psmeta {
+				margin: 3.75vw 0 1.3vw;
+				justify-content: space-between;
+				color: #c5c5ce;
+				height: 1.6vw;
+			}
+			.pstools {
+				position: absolute;
+				top: 14.78vw;
+				left: 2.68vw;
+				flex-direction: column;
+				gap: 1.62vw;
+			}
+			#pslib .pstools button {
+				background: #111216;
+				border-radius: 50%;
+				width: 3.78vw;
+				height: 3.78vw;
+				padding: 0.82vw;
+				transition:
+					background 0.16s,
+					transform 0.16s;
+			}
+			#pslib .pstools button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+				background: #e8e8ed;
+				color: #111;
+				transform: scale(1.05);
+			}
+			.pslist {
+				display: grid;
+				grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+				gap: var(--gap);
+				animation: psin 0.32s var(--motion);
+			}
+			@keyframes psin {
+				from {
+					opacity: 0;
+					transform: translateY(0.6vw);
+				}
+			}
+			#pslib .psbox {
+				cursor: default;
+				position: relative;
+				aspect-ratio: 1;
+				text-align: left;
+				background: linear-gradient(145deg, #2c303b, #0d1017);
+				outline: none;
+				scroll-margin: 5vh;
+				min-width: 0;
+			}
+			.psposter {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				position: absolute;
+				inset: 0;
+			}
+			.pscaption {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-end;
+				align-items: flex-start;
+				padding: 6%;
+				gap: 0.42vw;
+				background: linear-gradient(transparent 24%, #03040855 48%, #030408ed 100%);
+				opacity: 0;
+				transition: opacity 0.15s;
+			}
+			.pscaption > * {
+				transform: translateY(0.5vw);
+				transition: transform 0.23s var(--motion);
+			}
+			.pscaption span {
+				font-size: 0.91em;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+			}
+			.psbox::after {
+				content: "";
+				position: absolute;
+				inset: -0.27vw;
+				border-radius: clamp(2px, 0.2vw, 5px);
+				padding: max(2px, 0.15vw);
+				background: linear-gradient(125deg, #999aaa, #42444e 42%, #eee1ce 73%, #83848c);
+				-webkit-mask:
+					linear-gradient(white 0 0) content-box,
+					linear-gradient(white 0 0);
+				-webkit-mask-composite: xor;
+				mask-composite: exclude;
+				opacity: 0;
+				transform: scale(1.035);
+				transition:
+					opacity 0.12s,
+					transform 0.19s var(--motion);
+			}
+			.psbox.selected::after,
+			.selected .pscaption {
+				opacity: 1;
+				transform: none;
+			}
+			.selected .pscaption > * {
+				transform: none;
+			}
+			.psbox.selected {
+				z-index: 2;
+			}
+			#pslib dialog {
+				margin: auto;
+				background: #18191ff7;
+				color: white;
+				border: 1px solid #ffffff20;
+				border-radius: 12px;
+				padding: 1.5em;
+				width: min(90vw, 28em);
+				font-size: max(16px, 1.3vw);
+				box-shadow: 0 20px 70px #0009;
+				animation: psin 0.2s var(--motion);
+			}
+			#pslib dialog::backdrop {
+				background: #0009;
+				backdrop-filter: blur(8px);
+			}
+			#pslib dialog button,
+			#pslib input {
+				display: block;
+				width: 100%;
+				padding: 0.65em;
+				text-align: left;
+				border-radius: 5px;
+			}
+			#pslib dialog button:hover,
+			#pslib dialog button:focus {
+				background: #ffffff21;
+			}
+			#pslib input {
+				background: #090a0e;
+				border: 1px solid #888;
+				color: white;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#pslib *,
+				#pslib *::after {
+					animation: none !important;
+					transition: none !important;
+				}
+			}
+			.psmissing {
+				position: absolute;
+				inset: 8%;
+				display: grid;
+				place-items: center;
+				text-align: center;
+				overflow: hidden;
+			}
+			.selected .psmissing {
+				opacity: 0;
+			}
+			body:not(.console) {
+				background: linear-gradient(165deg, #070b0f, #0e141b) fixed;
+			}
+			.shell {
+				padding: 0 3.08vw 3vw;
+			}
+			.shell .topbar {
+				margin: 0 -3.08vw;
+				display: flex;
+				justify-content: space-between;
+				padding: 0 1.15vw 0 116px;
+				height: max(54px, 3.8vw);
+				min-height: 0;
+				background: #080d12f5;
+				box-shadow: none;
+				gap: 12px;
+			}
+			.shell .search {
+				display: flex;
+				min-width: 0;
+				flex: 1;
+				align-items: center;
+				gap: 9px;
+			}
+			.shell .search input {
+				font:
+					italic 500 clamp(13px, 1vw, 19px) "Segoe UI",
+					sans-serif;
+				min-width: 0;
+			}
+			.shell .search svg {
+				width: 16px;
+				flex: none;
+			}
+			.shell .user {
+				display: flex;
+				gap: 16px;
+			}
+			.shell .clock {
+				display: block;
+				color: white;
+				font:
+					700 clamp(13px, 1vw, 19px) "Segoe UI",
+					sans-serif;
+			}
+			.shell .profile {
+				width: clamp(30px, 2.2vw, 45px);
+				height: auto;
+				aspect-ratio: 1;
+				border: 0;
+				border-radius: 0;
+			}
+			#tabs {
+				display: flex;
+				position: absolute;
+				z-index: 140;
+				left: 14px;
+				top: max(27px, 1.9vw);
+				transform: translateY(-50%);
+				border-radius: 24px;
+				padding: 3px;
+				background: #ffffff0b;
+				box-shadow: inset 0 0 0 1px #ffffff18;
+				gap: 0;
+			}
+			#tabs:before {
+				content: "";
+				position: absolute;
+				left: 3px;
+				top: 3px;
+				width: 40px;
+				height: 31px;
+				background: #39434e;
+				border-radius: 20px;
+				transition: transform 0.21s ease;
+			}
+			body:not(.console) #tabs:before {
+				transform: translateX(40px);
+			}
+			#tabs button {
+				background: none;
+				position: relative;
+				cursor: pointer;
+				border: none;
+				padding: 5px;
+				width: 40px;
+				height: 31px;
+				display: grid;
+				place-items: center;
+				opacity: 0.5;
+				border-radius: 22px;
+			}
+			#tabs button:hover,
+			#tabs [aria-pressed="true"] {
+				opacity: 1;
+			}
+			#tabs svg {
+				width: 22px;
+				height: 21px;
+				fill: white;
+			}
+			#pslib header {
+				padding-left: max(0px, 112px - 8.15vw);
+			}
+			#grid.grid {
+				--n: 9;
+				grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+				gap: 1.55vw 1vw;
+				padding: 1.75vw 0 3vw;
+			}
+			#grid .game {
+				transform-origin: center;
+				transform: none;
+				transition: transform 0.16s cubic-bezier(0.22, 0.75, 0.22, 1);
+				z-index: 1;
+				scroll-margin: calc(65px + 2vw) 0 4vw;
+			}
 
-/* Kompaktowy pasek ukonczenia, obok zegara w naglowku. */
-.completion-summary{flex:0 0 128px;width:128px;padding:6px 8px;border:1px solid rgba(151,186,204,.13);border-radius:7px;background:rgba(24,37,49,.67);color:#d7e7f1}
-.completion-heading{display:flex;align-items:baseline;justify-content:space-between;gap:7px;white-space:nowrap}
-.completion-heading span{font-size:10px;font-weight:700;letter-spacing:.01em;color:#9eb2c2;font-variant-numeric:tabular-nums}
-.completion-heading strong{font-size:12px;font-weight:900;color:#a3eeb4;font-variant-numeric:tabular-nums}
-.completion-track{height:4px;margin-top:5px;border-radius:99px;overflow:hidden;background:rgba(4,11,16,.8)}
-.completion-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3dbb6d,#8de9a4);transition:width .6s var(--ease)}
-@media(max-width:680px){.topbar{gap:10px}.user{gap:8px}.completion-summary{flex-basis:100px;width:100px;padding:6px}.completion-heading span{font-size:9px}.completion-heading strong{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.completion-fill{transition:none}}
-/* Oddzielna galeria PlayStation: okladki 1:1, jedna dodatkowa kolumna na desktopie. */
-.grid.playstation-mode{grid-template-columns:repeat(var(--ps-columns,5),minmax(0,1fr));gap:28px 20px}
-.grid.playstation-mode .wrap{aspect-ratio:1/1}
-.grid.playstation-mode .clip{border-radius:7px}
-.grid.playstation-mode .game{cursor:default}
-
-@media(max-width:680px){.grid.playstation-mode{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
-
-/* Trzy stale sekcje PlayStation: fizyczne, cyfrowe (moga sie pokrywac) i lista zyczen. */
-.ps-section-heading{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin-top:26px;padding:26px 0 3px;border-top:1px solid rgba(177,204,226,.18)}
-.ps-section-heading:first-child{margin-top:0;padding-top:5px;border-top:0}
-.ps-section-heading strong{font-size:15px;letter-spacing:.075em;font-weight:900;color:#e5effa}
-.ps-section-heading span{font-size:12px;font-weight:800;color:#8aa6be;font-variant-numeric:tabular-nums}
-.grid.playstation-mode .ps-wishlist-game{cursor:default}
-.grid.playstation-mode .ps-wishlist-game .clip{box-shadow:0 8px 22px rgba(0,0,0,.34),0 0 0 1px rgba(146,182,218,.34)}
-.grid.playstation-mode .ps-wishlist-game:hover .clip{box-shadow:0 0 0 1px rgba(190,218,245,.65),0 16px 30px rgba(0,0,0,.58)}
-@media(max-width:680px){.ps-section-heading{margin-top:12px;padding-top:20px}.ps-section-heading:first-child{padding-top:5px}.ps-section-heading strong{font-size:12px}.ps-section-heading span{font-size:11px}}
-
-#pslib #psClock{margin-left:auto;position:relative;font:500 clamp(15px,1.35vw,32px)/1.4 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:6px 0;transition:color .22s}
-#pslib #psClock[aria-pressed=true]{color:#a7eaff}
-#psClock[aria-pressed=true]::after{content:"";position:absolute;bottom:1px;left:30%;width:40%;height:2px;background:#67d3ff;border-radius:4px;box-shadow:0 0 7px #67d3ff}
-.psbox[data-award=platinum]{--rim:linear-gradient(130deg,#5b9aff,#cdfbff 22%,#318afb 49%,#74edff 74%,#3775ef);--halo:#349aff66}
-.psbox[data-award=gold]{--rim:linear-gradient(130deg,#bc7522,#fff2ae 22%,#cf8425 49%,#ffda79 74%,#b86a18);--halo:#ffae303d}
-.psrim,.psmedal{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s,transform .28s var(--motion)}
-.psrim{inset:0;box-shadow:0 0 .65vw var(--halo)}
-.psrim::before{content:"";position:absolute;inset:0;padding:clamp(2px,.17vw,5px);background:var(--rim);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
-.psmedal{height:25%;left:-2%;bottom:-3%;width:auto;z-index:1;transform:translateY(5%) scale(.78);filter:drop-shadow(0 2px 2px #000b) drop-shadow(0 0 4px var(--halo))}
-.awards .psrim,.awards .psmedal{opacity:1;transform:none}
-.awards [data-award] .pscaption{padding-left:24%}
-@media(max-width:850px){#pslib header{min-height:44px;font-size:clamp(14px,2.4vw,18px)}}
-@media(max-width:420px){#pslib header{gap:4px;font-size:14px;padding-left:92px}}
-html:has(body.console),body.console{background:#030408;color:#eeeef1}
-.console .shell{display:none}
-#pslib{font:300 1.28vw/1.26 "Segoe UI Light","Segoe UI",system-ui,sans-serif;position:relative;min-height:100vh;padding:1vw 8.15vw 7vw;isolation:isolate;--gap:1.12vw;--cols:6;--motion:cubic-bezier(.2,.72,.24,1)}
-#pslib button{background:none;border:none;padding:0;cursor:pointer;font:inherit;color:inherit}
-#pslib button:focus-visible{outline:2px solid white;outline-offset:3px}
-#pslib svg{display:block;width:100%;height:100%}
-#pslib canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-#pslib header,.psnav,.psmeta,.pstools{display:flex;align-items:center}
-#pslib header{height:4.16vw;font-size:1.58vw}
-#pslib #backSteam{position:absolute;left:2.5vw;width:4.16vw;height:4.16vw;padding:.78vw;background:linear-gradient(140deg,#090a0d,#111217);border-radius:.6vw}
-#backSteam:hover{filter:brightness(1.6)}
-#pslib .return{margin-left:auto;font-size:1.1vw;color:#aaaab1;opacity:.72}
-.psnav{margin-top:.62vw;gap:3.3vw;height:2.35vw;font-size:1.56vw;color:#74747d}
-#pslib .psnav button{transition:color .22s}
-#pslib button:is([aria-pressed=true],:hover,:focus-visible){color:#fff}
-.psmeta{margin:3.75vw 0 1.3vw;justify-content:space-between;color:#c5c5ce;height:1.6vw}
-.pstools{position:absolute;top:14.78vw;left:2.68vw;flex-direction:column;gap:1.62vw}
-#pslib .pstools button{background:#111216;border-radius:50%;width:3.78vw;height:3.78vw;padding:.82vw;transition:background .16s,transform .16s}
-#pslib .pstools button:is(:hover,:focus-visible,[aria-pressed=true]){background:#e8e8ed;color:#111;transform:scale(1.05)}
-.pslist{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);animation:psin .32s var(--motion)}
-@keyframes psin{from{opacity:0;transform:translateY(.6vw)}}
-#pslib .psbox{cursor:default;position:relative;aspect-ratio:1;text-align:left;background:linear-gradient(145deg,#2c303b,#0d1017);outline:none;scroll-margin:5vh;min-width:0}
-.psposter{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.pscaption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:6%;gap:.42vw;background:linear-gradient(transparent 24%,#03040855 48%,#030408ed 100%);opacity:0;transition:opacity .15s}
-.pscaption>*{transform:translateY(.5vw);transition:transform .23s var(--motion)}
-.pscaption span{font-size:.91em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.psbox::after{content:"";position:absolute;inset:-.27vw;border-radius:clamp(2px,.2vw,5px);padding:max(2px,.15vw);background:linear-gradient(125deg,#999aaa,#42444e 42%,#eee1ce 73%,#83848c);-webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transform:scale(1.035);transition:opacity .12s,transform .19s var(--motion)}
-.psbox.selected::after,.selected .pscaption{opacity:1;transform:none}
-.selected .pscaption>*{transform:none}
-.psbox.selected{z-index:2}
-#pslib dialog{margin:auto;background:#18191ff7;color:white;border:1px solid #ffffff20;border-radius:12px;padding:1.5em;width:min(90vw,28em);font-size:max(16px,1.3vw);box-shadow:0 20px 70px #0009;animation:psin .2s var(--motion)}
-#pslib dialog::backdrop{background:#0009;backdrop-filter:blur(8px)}
-#pslib dialog button,#pslib input{display:block;width:100%;padding:.65em;text-align:left;border-radius:5px}
-#pslib dialog button:hover,#pslib dialog button:focus{background:#ffffff21}
-#pslib input{background:#090a0e;border:1px solid #888;color:white}
-@media(max-width:850px){
-#pslib{--cols:4;font-size:1.8vw}
-}
-@media(max-width:650px){
-#pslib{--cols:2;--gap:3vw;padding:4vw 4vw 10vw;font-size:14px}
-#pslib header{font-size:19px;height:40px;gap:12px}
-#pslib #backSteam{position:static;width:38px;height:38px;padding:7px}
-#pslib .return{font-size:14px}
-.psnav{font-size:15px;height:auto;margin:18px 0;overflow:auto;white-space:nowrap;gap:20px;padding:5px}
-.pstools{position:static;flex-direction:row;gap:12px}
-#pslib .pstools button{width:36px;height:36px;padding:8px}
-.psmeta{height:auto;margin:16px 0}
-.pscaption{gap:4px}
-.psbox::after{inset:-4px;border-radius:4px}
-}
-@media(prefers-reduced-motion:reduce){#pslib *,#pslib *::after{animation:none!important;transition:none!important}}
-.psmissing{position:absolute;inset:8%;display:grid;place-items:center;text-align:center;overflow:hidden}
-.selected .psmissing{opacity:0}
-body:not(.console){background:linear-gradient(165deg,#070b0f,#0e141b) fixed}
-.shell{padding:0 3.08vw 3vw}
-.shell .topbar{margin:0 -3.08vw;display:flex;justify-content:space-between;padding:0 1.15vw 0 116px;height:max(54px,3.8vw);min-height:0;background:#080d12f5;box-shadow:none;gap:12px}
-.shell .search{display:flex;min-width:0;flex:1;align-items:center;gap:9px}
-.shell .search input{font:italic 500 clamp(13px,1vw,19px) "Segoe UI",sans-serif;min-width:0}
-.shell .search svg{width:16px;flex:none}
-.shell .user{display:flex;gap:16px}.shell .clock{display:block;color:white;font:700 clamp(13px,1vw,19px) "Segoe UI",sans-serif}
-.shell .profile{width:clamp(30px,2.2vw,45px);height:auto;aspect-ratio:1;border:0;border-radius:0}
-.shell .line,.shell .completion-summary,.shell .dot{display:none!important}
-#tabs{display:flex;position:absolute;z-index:140;left:14px;top:max(27px,1.9vw);transform:translateY(-50%);border-radius:24px;padding:3px;background:#ffffff0b;box-shadow:inset 0 0 0 1px #ffffff18;gap:0}
-#tabs:before{content:"";position:absolute;left:3px;top:3px;width:40px;height:31px;background:#39434e;border-radius:20px;transition:transform .21s ease}
-body:not(.console) #tabs:before{transform:translateX(40px)}
-#tabs button{background:none;position:relative;cursor:pointer;border:none;padding:5px;width:40px;height:31px;display:grid;place-items:center;opacity:.5;border-radius:22px}
-#tabs button:hover,#tabs [aria-pressed=true]{opacity:1}#tabs svg{width:22px;height:21px;fill:white}
-#pslib #backSteam,#pslib .return{display:none}
-#pslib header{padding-left:max(0px,112px - 8.15vw)}
-#grid.grid{--n:9;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.55vw 1vw;padding:1.75vw 0 3vw}
-#grid .game{transform-origin:center;transform:none;transition:transform .16s cubic-bezier(.22,.75,.22,1);z-index:1;scroll-margin:calc(65px + 2vw) 0 4vw}
-#grid .clip{border-radius:0;box-shadow:none}
-#grid .cover{transform:none;filter:none}
-#grid .glow{opacity:0;filter:blur(1.75vw) saturate(1.35);transition:opacity .24s;pointer-events:none}
-#grid .game.chosen{transform:scale(1.055);z-index:5}
-#grid .chosen .glow{opacity:.42}
-#grid .wrap:after{content:"";position:absolute;inset:-.2vw;border:clamp(1.5px,.14vw,3px) solid #ffffff99;opacity:0;transition:opacity .12s;z-index:6;pointer-events:none}
-#grid .chosen .wrap:after{opacity:1;animation:pulseB 2.3s ease-in-out infinite alternate}
-@keyframes pulseB{to{border-color:#ffffffda}}
-@media(max-width:1050px){#grid.grid{--n:6;row-gap:3.3vw}}
-@media(max-width:720px){#grid.grid{--n:4;gap:5vw 2.4vw;padding-top:4vw}.shell .user{gap:7px}.shell .topbar{padding-left:107px}#tabs{left:8px}#pslib header{padding-left:100px}}
-@media(max-width:480px){#grid.grid{--n:3}.shell .search input::placeholder{color:transparent}}
-@media(prefers-reduced-motion:reduce){#grid *,#grid *:after,#tabs:before{transition:none!important;animation:none!important}}
-#clock{background:none;border:0;padding:7px 0;cursor:pointer;position:relative}
-#clock[aria-pressed=true]::after{content:"";position:absolute;bottom:1px;left:35%;width:30%;height:2px;background:#67d3ff;border-radius:4px;box-shadow:0 0 7px #67d3ff}
-@media(max-width:1024px){
- body{--edge:clamp(14px,4vw,30px);--left:max(var(--edge),env(safe-area-inset-left));--right:max(var(--edge),env(safe-area-inset-right));--top:env(safe-area-inset-top,0px);--bottom:calc(30px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
- button,.game,.psbox{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
- #tabs{position:fixed;left:var(--left);top:calc(var(--top) + 32px);background:#171c25;overflow:visible}
- #tabs button,#tabs:before{width:45px;height:40px}
- body:not(.console) #tabs:before{transform:translateX(45px)}
- #pslib,.shell{padding:0 var(--right) var(--bottom) var(--left)}
- #pslib{--cols:5;--gap:16px;font:400 15px/1.3 "Segoe UI",system-ui,sans-serif;min-height:100dvh}
- #pslib header,.shell .topbar{position:sticky;top:0;z-index:110;background:#06090ff7;margin:0 calc(-1 * var(--right)) 0 calc(-1 * var(--left));height:calc(64px + var(--top));padding:var(--top) var(--right) 0 calc(var(--left) + 112px);gap:6px;font:500 clamp(15px,3.8vw,20px)/1.2 system-ui,sans-serif}
- #pslib #psClock,.shell #clock{font:500 17px/1.2 system-ui,sans-serif;min-width:52px;min-height:44px;font-variant-numeric:tabular-nums}
- #pslib .psnav{height:48px;margin:0;gap:24px;padding:0;overflow:visible;font-size:16px;color:#a1a5b2;border-bottom:1px solid #ffffff1a}
- #pslib .psnav button{height:100%;position:relative}
- .psnav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#a0dbff;border-radius:4px}
- #pslib .pstools{position:static;float:right;flex-direction:row;gap:6px;margin:6px 0}
- #pslib .pstools button{height:44px;width:44px;padding:11px;background:#141922}
- #pslib .psmeta{margin:0 100px 0 0;height:56px;gap:12px;font-size:14px;color:#c3cad6}
- #pscount{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left;height:44px}
- #pssort{flex:none;height:44px}
- .pslist{clear:both}
- #pslib .psbox{scroll-margin:calc(76px + var(--top)) 0 18px}
- .psbox:after{inset:-4px}
- .pscaption span{overflow-wrap:anywhere}
- #pslib dialog{padding:16px;width:min(92vw,400px);background:#121822}
- #pslib dialog button,#pslib dialog input{min-height:48px;font-size:16px}
- #pslib dialog #psclose{border-top:1px solid #ffffff20;color:#aedcff}
- .shell .topbar{display:flex;flex-wrap:nowrap}
- .shell .search input{font:400 16px system-ui}
- .shell .search input::placeholder{color:#a7b6c8}
- .shell .user{gap:12px}
- .shell .profile{width:36px;border-radius:50%}
- .shell .user a{display:grid;place-items:center;min-height:44px;min-width:44px}
- #grid.grid{--n:6;gap:16px 12px;padding:16px 0 0}
- #grid .game{scroll-margin:calc(72px + var(--top)) 0 18px}
- #grid .game.chosen{transform:scale(1.025)}
- #grid .chosen .wrap:after{inset:-3px;animation:none;border-color:#b9e2ff}
-}
-@media(max-width:800px){#pslib{--cols:4}#grid.grid{--n:5}}
-@media(max-width:650px){
- #pslib{--cols:3;--gap:14px}
- #pslib header{padding-left:calc(var(--left) + 108px)}
- #pslib .psmeta{justify-content:flex-start}
- .shell .topbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:64px 44px;height:calc(118px + var(--top));gap:0;padding-left:var(--left);padding-bottom:10px}
- .shell .user{grid-area:1/2}
- .shell .search{grid-area:2/1/3/3;border-radius:12px;background:#ffffff0e;padding:0 14px;border:1px solid #ffffff12}
- .shell .search:focus-within{border-color:#85ceff}
- #grid.grid{--n:4;gap:14px 10px;padding-top:10px}
- #grid .game{scroll-margin-top:calc(130px + var(--top))}
-}
-@media(max-width:510px){
- #pslib{--cols:3;--gap:10px;--edge:12px}
- .pscaption span{font-size:clamp(11px,3vw,14px);line-height:1.2}
- #grid.grid{--n:3}
- #pslib .psnav{font-size:15px;gap:20px}
- #pssort{display:none}
-}
-@media(max-width:355px){#pslib header{font-size:13px;padding-left:calc(var(--left) + 101px)}#pslib #psClock{font-size:15px;min-width:44px}}
-@media(max-height:500px) and (orientation:landscape) and (max-width:1024px){
- #pslib header,.shell .topbar{position:relative}
- #tabs{position:absolute}
-}
-/* Portrait browsers can report a wide layout viewport at reduced page zoom. */
-@media (orientation:portrait) and (max-width:1024px), (orientation:portrait) and (pointer:coarse) and (max-aspect-ratio:2/3){
- #pslib{--cols:3;--gap:clamp(10px,2.4vw,24px)}
-}
-@media (min-width:651px) and (max-width:1024px) and (max-aspect-ratio:2/3){
- #pslib{font-size:2.9vw}
- #pslib header{height:calc(13vw + var(--top));font-size:3.6vw;padding-left:28vw}
- .console #tabs{top:calc(6.5vw + var(--top));transform:translateY(-50%) scale(1.55);transform-origin:left center}
- #pslib #psClock{font-size:3.5vw;height:9vw}
- #pslib .psnav{font-size:3.3vw;height:10vw;gap:5vw}
- #pslib .psmeta{font-size:3vw;height:12vw;margin-right:22vw}
- #pslib .pstools{gap:1vw;margin:1.5vw 0}
- #pslib .pstools button{height:9vw;width:9vw;padding:2.25vw}
- #pslib #pssort{display:none}
- #pslib .psbox{scroll-margin-top:calc(15vw + var(--top))}
- #pslib dialog{width:85vw;font-size:3.5vw}
- #pslib dialog button,#pslib dialog input{font-size:inherit}
-}
-.psfoil{display:none}
-.psface{position:absolute;inset:0;pointer-events:none;isolation:isolate}
-@media (any-hover:hover) and (prefers-reduced-motion:no-preference){
- .psface{transition:transform .34s var(--motion),box-shadow .3s ease}
- .awards .psbox[data-award="platinum"]:hover{z-index:4;background:transparent}
- .awards .psbox[data-award="platinum"]:hover::after{opacity:0}
- .awards .psbox:hover .psface{
-  transform:perspective(740px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg)) scale(1.055);
-  transition-duration:.16s,.22s;
-  box-shadow:0 2px 0 #b6dcff,0 4px 0 #496ec2,0 16px 27px #000b,0 0 19px #4baaff77;
-  --rim:linear-gradient(125deg,#759bff,#faffff 15%,#4eeaff 32%,#aa86ff 53%,#fff 70%,#55cfff 85%,#afacff)}
- .psfoil{display:block;position:absolute;inset:1px;overflow:hidden;mix-blend-mode:screen;opacity:0;transition:opacity .28s ease}
- .awards .psbox:hover .psfoil{opacity:.48;transition-duration:.18s}
- .psfoil::before,.psfoil::after{content:"";position:absolute;inset:-50%;transition:transform .16s ease-out}
- .psfoil::before{
-  background:radial-gradient(ellipse 18% 24% at center,#ecfcff91,transparent),
-   linear-gradient(119deg,transparent 23%,#3262ff60 31%,#9284ff93 36%,#2efbffb5 42%,#c7ffff99 46%,#fff 48%,#94baff88 50%,#bd8bffbd 54%,#5384ff69 60%,transparent 68%);
-  transform:translate3d(var(--fx,0%),var(--fy,0%),0)}
- .psfoil::after{
-  background:repeating-linear-gradient(124deg,#fff3 0 1px,transparent 1px 5px),
-   linear-gradient(55deg,transparent 31%,#3ad9ff75 46%,#dae5ff88 50%,#af63ff66 55%,transparent 66%);
-  mask-image:radial-gradient(ellipse 31% 30%,#000,transparent);
-  transform:translate3d(calc(-.65 * var(--fx,0%)),calc(-.65 * var(--fy,0%)),0)}
- .psface .psmedal{transition:transform .22s var(--motion),opacity .2s,filter .2s}
- .awards .psbox:hover .psmedal{transform:translate(-3%,-4%) scale(1.13);filter:drop-shadow(0 4px 3px #000b) drop-shadow(0 0 5px #8dfaff)}
-}
-</style></head><body><div class="shell"><header class="topbar"><label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2.6"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg><input id="search" aria-label="Szukaj gier Steam" type="search" placeholder="Szukaj gier..." autocomplete="off"></label><nav class="tabs" id="tabs"></nav><div class="user"><div class="completion-summary" id="completion-summary" aria-label="Postęp ukończenia biblioteki" title="Postęp ukończenia biblioteki"><div class="completion-heading"><span id="completion-count">—</span><strong id="completion-percent">0%</strong></div><div class="completion-track" id="completion-track" role="progressbar" aria-label="Ukończone gry" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="completion-fill" id="completion-fill"></div></div></div><span class="dot">●</span><button type="button" class="clock" id="clock" aria-pressed="false" aria-label="Tylko nieukończone gry Steam">--:--</button><a href="https://steamcommunity.com/profiles/76561198132808696/" target="_blank" rel="noopener"><div class="profile"><img id="avatar" alt="Avatar Steam" src="https://avatars.fastly.steamstatic.com/35e183cf98925fabbd610f1e014c60219f359641_full.jpg"><span id="avatarFallback" hidden>S</span></div></a></div></header><div class="line"><div><h1 id="section">STEAM</h1><p id="sub">Domyślne sortowanie: nazwa A–Z.</p></div><div class="controls"><label class="green-switch"><span>ZIELONE OKŁADKI</span><input id="greenCovers" type="checkbox" aria-label="Pokaż zielone nakładki ukończonych gier"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></label></div></div><main class="grid" id="grid"></main></div><script src="games.js"></script><script src="library-data.js"></script><script src="playstation-games.js"></script><script src="library-config.js?v=psfirst1"></script><script>
-(()=>{const hidden=new Set((window.STEAM_HIDDEN_APPIDS||[]).map(Number)),games=(Array.isArray(window.STEAM_GAMES)?window.STEAM_GAMES:[]).filter(g=>!hidden.has(g.appid)),grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),search=document.getElementById('search'),greenCovers=document.getElementById('greenCovers'),section=document.getElementById('section'),sub=document.getElementById('sub');let active='playstation';const playstationGames=(Array.isArray(window.PLAYSTATION_GAMES)?window.PLAYSTATION_GAMES:[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'pl',{sensitivity:'base'}));const playstationWishlist=(Array.isArray(window.PLAYSTATION_WISHLIST)?window.PLAYSTATION_WISHLIST:[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'pl',{sensitivity:'base'}));const name=g=>g.name;const status=g=>{if(Number(g.appid)===2638890||Number(g.appid)===1636440||Number(g.appid)===1817190)return 'done';const d=window.STEAM_RELEASE_DATES&&window.STEAM_RELEASE_DATES[g.appid];if(d&&Date.now()<Date.parse(d))return 'up';return(window.STEAM_STATUSES&&window.STEAM_STATUSES[g.appid])||(g.status==='done'?'done':g.status==='upcoming'?'up':'todo')};const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const covers=g=>(window.STEAM_COVERS&&window.STEAM_COVERS[g.appid])?[window.STEAM_COVERS[g.appid]]:[];function img(g){const a=covers(g),f=a.shift();return `<img class="cover" src="${f}" alt="${esc(name(g))}" loading="lazy" data-f='${esc(JSON.stringify(a))}'>`}function tint(g){return greenCovers.checked&&status(g)==='done'?'<span class="status-tint done" aria-hidden="true"></span>':''}
-function card(g){const glow=covers(g)[0];return `<article class="game" tabindex="-1" aria-label="${esc(name(g))}"><div class="wrap"><div class="glow" style="background-image:url('${glow}')"></div><div class="clip">${img(g)}</div></div></article>`}
-
-// PSNProfiles h_uxtable, snapshot 2026-12-25. Gold = verified story completion, not gold trophy count.
-const psPlatinum=new Set(["007 First Light","Alan Wake 2","Assassin's Creed Mirage","Cyberpunk 2077","Dispatch","Elden Ring","Ghost of Yōtei","God of War Ragnarök","Grand Theft Auto V","Hogwarts Legacy","LEGO Star Wars: The Skywalker Saga","Marvel's Spider-Man 2","Marvel's Spider-Man Remastered","Resident Evil 2 Remake","Resident Evil 3 Remake","Resident Evil 4 Remake","Resident Evil Village","The Last of Us Part I","The Last of Us Part II Remastered","UNCHARTED: Kolekcja Dziedzictwo Złodziei","Until Dawn"]),psStoryDone=new Set(["Grand Theft Auto VI","Silent Hill 2","Baldur's Gate 3","Dead Island 2","Dead Space","Death Stranding 2: On the Beach","Marvel's Wolverine","Mortal Kombat 1","Red Dead Redemption 2","Resident Evil 7: Biohazard Gold Edition","Resident Evil Requiem","Stellar Blade","Wiedźmin 3: Dziki Gon"]);const trophyKind=g=>psPlatinum.has(g.name)?'platinum':psStoryDone.has(g.name)?'gold':'';
-const awardImages={platinum:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE8AAACACAMAAAB9VMTVAAACYVBMVEX///+VmpiI5eWC3d+v7/OusrGA0dqf+PmY9/6J+v53+P5n9/5Y9P6U1uNo6f5X2P5HyP5KtfxL2PxS6P121vxoyftWt/lJp/o4l/tJmPg1p/06tv48yf6C9vmXyPl3tfhGifQ5hvcujPmA7/Q3ePEqcvWo9v5p1v1YxvsqY+opW+M1aOU6c+lXmfVz7PN3yPRptvWJ2PqH5/545/4yXuBEdeo2WdiHuPeY1vmm5vu4+PorTtB3qvTH+fvX+Pzm+f1FePBmke9opvZ1memJyPnz/f46Y90kOreIpudXiPBTiedVeutLa9N5o+k1SLIjNKnX6/rH6fq36PiX5v2PsvJCWsleZWW32PlrlOxwkNen2Pmmy/d90eKYs+iTreeuyu1keMZHVqy15+/Ay8xZrMMmMo7E2vc5R44eKIRPb6yp2upMc+xMVo0dJGyy2OGI0uttlK8sOHSp6u+X1OdSqe+SqeA2OGstNG255u3Gz9F4wto6ltpffe9QZpMiKFdluta32+eOs8xrdZ5astGTrbaJl6eGyuRIT3Cx09vK0tTF3ONPi9I4QXSoy9lyudDG6vG0zNWXx9iCiousvsi509xZjq6Y5OjM5evI1ttYpbvR3eDW2dZam7NvpLWsrarg4d6UmJe4xcmqt7q6vbp0h4/Q0c5aZGZPU1K3ubdLTk08Rkk2ODfJy8hxcWxERELt8PDo6ecuMC9oaWVFR0WoqaYmKCd4eXaZmpaIiYXOz82foJy+4ubAwb6Sko5YWFWwsa6hoZ2BgX3Bwr5hYV0VFxYODw8eIB8JCQmPkpCWl5N3eHWh1+PvAAAAAXRSTlMAQObYZgAAEhpJREFUaN7t2flbk9e2AGCIoAwyz9omkTIPB4ECSSAJYw2DmAQ1EA6oVVBQiwqtlNYSFGmBYsPQI5o6QI35JOEImfE0g5CU3v5Vd639JSF4Wgntc3+76xFsxbystdfa+9vBoKD/j//bCGYwDoRghDIYwX8XYxwMORQWFhZOIizsUEgI429kdiAkLDwiIhLi8GH8FRkRGREedfCvkcEHDoUDFBkdExMbGxsHH7Hx8QkJhw9HhP+VJBlR4ZGHE+JjEpOSU1JT01IhUlKOHDl69IP4hMgPD+5zJRkhYRGgxR5NYbLYx3yRnpaWCmZsfORH+0qRgaUmxB49ks5mszMyMzMg6M/HjrHT01JSj8ZHHwicO5AVERGdnROXeuwYOLm5ebn5BQX5+QUZmQWoZmZmpqd+EH0wYC4sIjI6Oym5MI2dAU5uPkQB/akglwSIqUcT/hEoFxkdnVjEYh0/npyWgU5engfMz4dc8/IImXIkPqAMGeGYXBGrqLikpDQxBZyP8/LKaK28HLA8/AZ5uRnpR2ICABmHIhOyk1gVHC6Px8sKT2IDQ2uY4cco5X9cWVmZl5uZfiR+z6YER0UejjleVcXJ4guEAl5YYmEGu7qmLL+gDFayHAPEShJ5CO41NgcjgKutq88SCBsahHxeUSEbo7q6uqAMvU/KPvmEaCcIeHSPnjDCD8fHFdaJuHzgGgR8LpNVy4IobGxqai5rKS+v4ZxsAa219RQBU2PfX3FIZMJRdnNTPY94EEKxRCqVSFiFNQC2tLRUtJ0+09raeuLUKQDzcqHis+9P7+ixlpYmDg/LbRAKxWKJTCqRSljtdXU1HR1NIq6ceab1ROsp9E5gxbEH35tefGr+mRZYPr6gQSjtPC2qq2ksrK3nVbWLRHUdHR1yqZTT0YpBEqzMzfyTBIP/iemFRcYVlJ8508QqyeI3iJmnTwLXyGYzBaI6UVe3qO6cQNbNYZ5vbb3gAb0r+OnFd7yoS9jc0pi0T8rLz7TUFBXLGyQn69rb0StkCrpFoq4uUbdY0H2+Uy66gF4PgK2VeelxH8ErD0h3cxeLcRmiYiA9yO9MS1PtaWEvJtd4ur2mplOIXrdIJuztOC+SQ4KXL/f09Fzp6SvPyzwSDQUzeCG7vP5iGExGUWxqfjkOw5mW5jqxrKax+Wpze027qLehS3QSREivo+N8F7P7wjXwrly/0nOqMjc9AQuWSv0n+7OBNjhwDyR/kFGOXmV5y9V2SWdzc3NjTWN7HXjnurq7u3uFMmjJ+fOdzBuXb2L0XO85kZceizN9S9rvNyaDA1xcvqGjZEtVVpaXVdfImM2NKLbXtZ8Twtp1nRMKu+o6zvdd+JzZde2LL764efP29SunKjOPfAQFh0iHQ33elyPFqP/zqyO5eeUwtOX56HU2Nn799dc1Ne3gdUN/xQ0yUUdH34ULd7qYN8C7ff2bb272VGYOJTCI50sweHCUA8sZ/OFXqXAWfwwZll2trpF0fv11M4CN6IlEonNCMXAdLRcuXLvB7LxzG8Bvvrl+pTI3Fb1QqaLfOzOhIyPcT6Hq6K/SMzML8HQqg/x6e7tOk+jq6hWK6rrFQnFvb6/s3Lmuz8eYnWPAoXf9BHjQEIa0v/+cx1OMjnAhP0bkUHrmsYzcgjKMxl6JWAI7DXavQACeTEhCIBHL5HKOXH4X6r19/fr11nyPN9zfTz9EGf336Pwiv8pIZ8MzrLqsuqygWURnJxJVQIp17V3nIDOIzz8fv3//xt27dzDBm+Dl0R4PEqQ7Ejpxb5T24gpSU9nHUKwG9OrVxmp2Rm51NbsQetJ+8uTJOjIud69dg/Z+ix4keOqTlISDmB943xFvchQ8Um9OWVpKGh6gBGysvtpcDTibXVtbWFgD3sluTHIcwG+//Ra527evnGjKiST1cgcH6Q5PgYf9ZZTGTIOXloYpstlVxVXNjY0AZ9RyOLWFtVVVp2UCAR8OQ8UYeNe+R/BmT+tXsYfpfoCHeyR4anR0BL2zpdFDTSkphYVp+BivZhVzqmD/NhYWFrfJIcHaColQDBM4NsOVjH37xfc4gTd7esqPxB8G5qJ0cGKCTMxFBXqQ6tkPo3OmU44PQYJs9jE4VSSS0zU1tRXckuLawrTCKplQchr3x50b/dwbYEF2Ny+3lsXFR4L3mXRgZGLwU+I9eDBSjPvto+ikoaa4FFhCKLqwtrZTImFWVUgEkgrIubCCL6moqqrr6ANQ2n/t+5vff3/58uVWdk5MBMzJD9yJkZEJPGRCaQ++x8HI7OQmVjKUTDgCyiTAVLBqa1kcHqu2ouIk7Li7d5X8MWjyNfBa4nKi8Sge5o6Ahw3+UjE2NjtYDKUzImJyaqeTIcOUFORqWXKBQCBhVlRUMJmdAmktC/6rbhq8MaGy7w5yfU05MZE4LvzBUfAUOC6KWYgBSHXuw4TYuOkh9IaQq6piigVCWQV6HKlQygKP1d7RceP+mFABZV+7dmF6KCc7grRjYnR0lHg/0B7OzkeRMbFDAMbFJR+vh6cuE9ITIljPZMqFEuLBCnbcnxcu9AHY1zeUHBN9KBiPl5F7Hi9kamZ2ZmaQA9/lQERMTFzadAp68GKmQCiWSwAEjsmR8OuJVwVnzUJD148/9vX9OBQH6f0Lj2cuDPHoLHqhUzMzM8r+gc9gFAeiY2IBTE5OTjrOQq6TyZQ0CGXg1cv5XEwQdnM3nDWfT0//OD2UnJMTHU5P3z2IWezHxYcLSuWCYuAWub3AtTR56F5yTlIRB4qVQx8QlDI59UU8gZwFLpMJJ2uvqGOacNnhUXA6/yAduXQJPJwXxsMFjP4B7PCh0uwkBHOSkqQCCYfD6ezkdIobhHLw5A1CiVwmk8vEDeIueLrXspISs0l6DMngvUsAkgMmeIp4CtKRg+EETL6Xk50o5WCAJ5f0yjvr62Ep8Q4CH7AMFSdZRfWJiaUkvc8wvUuXHiyQy9EigItTUyTBs1HhpYkojuYkJRYXF3M48k65HLLqrGfCb2Ii9sqZE6NFRfXFiYklhyC9YEn/PeIpyIH63dTCFMYEJsjIQjA7KSnpeBFkJ4cPGQanvhN/65XJpHA+T0wglw3V4jXgS+kEcpdmF+jzdGqRRP8EbueQ8AjMEKJogBQMhzssGodwJOSdzPqiosRiTmJpBFYLqwfYo0ePZujzdI7mFqfIDJ6F94CliShmFw8M0CnKeuUyf46TmJQNXkkEVhv0Xf8D4j1Qep7AC7T3eGogCiuOCispLQUyEZePTlHmF7CcUGliSVtY2C3kPh2eeERibGGO9j4loOrxY0URfgfGIQKWAMclCygvHhjs7++Xy0ln0EssAS4rC9vJkM4++gnj0YzSe91YWFSpVIuPH6sGBxh0hmHhJW1tbSVtXC6nWC7ncjiDHg670YaRRXNBt/ovEe6nJ8qn3guCUgkcMScm8LY5F5IVFsYlLyspKeFKuW2YK5cLMv4PBDeLN0wuVFH9D2jupzHlnNd7qkQMY2oElxCaAu9lstposq0Nq4dU4RdGG6xcFn+KcCHDY7T24xNPd0mHlV7wsQc8yOOjmMXN4nJLSiFJzAkpLhf+NIvH539Hc7NPngAGMabcuV8FzSsnPd5jBQHH+BAAwqJnlZRi2VijJ3g8voCvIK2dGXvy5AZ6T2aUfvdyhi9B1TMCzvJpELwwjPCwMK+FmoAvkMxBdgvz4+BhevPK5/733SVvgqQpDw4OosbDonlh3kCL7wtJSIhCsbQ8Pv7kBoDjS8pdP1HwS1D1bHFi5Bbt+SJrN4YxrFhQLs3T3o35pdCgXfHz0rgPVKlmEdzR8OVwuvJ5fuiwYnFycmmeTnB8fumdH3jMLb8Y3/FUMw8GeTsg38PseFLFlEqlnlyiExwfH38nvaCgly/vLvuBi1ETt/7cG1Y8Vnm85fH74+MvXvhToT/jPUajeUk98xNnIUVfvTghnhbB52EF+RtqT8HjL+7gsfV03lNz8BK1HBr8akX7UucPKh9M7Cwfzoin5aTWHW/5/urLfwddhFR9+21Op3q9FrqyrtWr/cHFsRGpzxN6PG9yHm+JeqE3aEKXJueX5/y6Mal6/dqoNWnNKn9QNfbglje9BgR3cejplp6/XNE+n9TNU7t+kjA3OanSWdZN61bVrpgF0OM1kBV8OLXzRbV6Y+MNcNbJpeX5/7wzLxuTul8skKHtHXBM6vWEWPXa7i8b7Staywa1TP3XvFzc2NDpjAaTwbL7FTMKnweXo9eQlN8XHfaVFadu+Q84mJoNEJ2G9XczVEh2PLFKt+EHOjQrGgdyz4OC/hg0Wg3r62adv7eo8HnixzqdH2jUrNgpNXDGoD+Mp5jgW4PJpKdUflUtDnu9h7pNP9CoMWxRaoqijH/2w8qfPaDLDuBOXQoe7YkXKcoHqp0rK1ubKuAcf/qzz2AdDboAVO+AmCDOy0PKQYM6+JpRu27ffAYcNRf0p3EWQYtZ63LpN/0S9HiLRiOAvyCoM2pdBmpN934Od96GWmfTm9wus24HhBbD/hAvWwiIKVIa17qRcKFB742LCL7VuNwmy66CwXtosVmcRNzcXHX9aguEI1OjpvRat9tA7epwg2DSarXZ6BRtJpd5DXvxfC8Op0YNo0Aq3plpHk8gXjabQUTQYXAZVKr3TcquJkOdNq3LrTX6vAXwHlpWzea3ADodZpfJqNqESZnbm8OK1Sq1ft3tWvUlqJTyhVMvVr2gFnLXUQ6HNRAOxhoSdBhM2+u+BJeG+cIFsx5Bs9Wy6tI6NimHMZBqydDgBrBCS8zeBi8p+MIlPQSKtnWXlXC/BcZBS8Cj7KZtrbfFugW+YFm/RcC3ZrcWOmE0OgPlguZws9kMbrf36Jqc4YvBI6DVsP12E7ILPD1yMGxQW6btLfWOZ7RvQYDnMjkwPUvgHGw7CEhk3VPwxnd88Rs7xNbWqn5bTxmdTuf/7MMLIlve7nJbfN5D4tntZoPbQlkg9vUvNKHgba6ats073n3ae2tap4yw7wKcvV0Fa7c19EhvzOzk59ZQNoh9dAMDTzmLYVu7SQ5qnc/T67fNFB4M+/wHqaebm/D0dJsc6KnBk4zTnsZtM8Kms+2PCwrd3Nx0aFwuJ9wBNtRL4C0Tb9XgsqC3v+WDBcQHjd3lshBveYbPW9KT/NZdRid4+1y+oGA83WBgbBvYmfFbfN6CmXgm8KDcl3/Fg2PfpvN6UzaP54RxsWn27TkcPm9+HC9qRo9nwfEL6CT193CHwoPYgt7yGHoU2XDr6Fn+kmfTun81knKJt0QarHXbKPD23Q/Y8tZ19zqFtwHwYP2WPZ5102Jx7tcLhRPEbIL9ht7yONyIpugNbHCbdZY3zuf75IxOi1P/6/Yq3H7gAT8Od8CpF8TTuPUq+F5G3b44m9nidNpd2zYdjrN6foonWNDTBwI8emEtbJR6H94vdgOAGreLAg3324JETO9fu920rnLAFrGr9nEiUAaXxmpZ2dZukONAvTHz0FOufUvr0lFOq8lgDHxkgnVWk0tvXd+2028LoGDFPF3uFhwwxk2r1vR2H96czqF3retN21bP+wy1Tnnfw+m3YGAMLr3RsefVaqcdOodty2RwuY2+Ny5LL8jTCB+YLvsvJrvVaXwesPdU53Ba4M5m8l1g1POrtAYP9HWtTr9lhptgwB482+Cv292mnSsgpadjdXVV69Jv2VctAV9f4K0SenBrNNt9NyJqdZXW9BqDQQPntM1oDHQBn+oouNjCzt1wrJo9KTpW6YCi6ecIeAEWHExtGi1GB9y6Yd0septux9PD880z1m8DvsGEwkllw/Tg8rK2prOuGr0e3LC2PBxZwIASDLVYbFYL7T1bW3u95jBbKbJ+W97cSMEwMZanF/fSLurURqcNb6Egorem2nQ4bUYnDIuddEKDAbNohpsvRe0FqqAXcPzCuODbjA3V2jP4E7jSW8xmLHXLc0kgYYae6N4Pwk6Dgwo4B0WW7/XrNZUarmdvnG/wTmWx2axmMjlkFs17Dk2oDh82byA57Cpw4OnIdc+JaaP31rzq7cqW2bJHT57q6GrhPRr09jV6zzYoI8kN1gAuzRZI0Ntk9Bzv9X6mvN6G18P8iGf5Lw93ieO9uy74t9/xLRVZPT/P6Zefzc/T//7bq70n8Oyrud9CQ5/CAMK4PNvJz0k46+96jcbw71evXp09u7f1R7xf/CXg78T/AtYtvxOy1Dx3AAAAAElFTkSuQmCC',gold:'data:image/png;base64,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'}
-function awardMarkup(kind){
- return kind ? '<span aria-hidden="true" class="psrim"></span><img class="psmedal" alt="" src="'+awardImages[kind]+'">' : ''
-}
-const isUpcoming=g=>{const d=window.STEAM_RELEASE_DATES&&window.STEAM_RELEASE_DATES[g.appid];return d?Date.now()<Date.parse(d):g.status==='upcoming'};const alphabetical=a=>[...a].sort((a,b)=>name(a).localeCompare(name(b),'pl',{sensitivity:'base'}))
-let unfinishedOnly=false
-clock.onclick=()=>{unfinishedOnly=!unfinishedOnly;clock.setAttribute('aria-pressed',String(unfinishedOnly));render();scrollTo(0,0)}
-function list(){const q=search.value.trim().toLocaleLowerCase('pl');return alphabetical(games.filter(g=>(!unfinishedOnly||(!isUpcoming(g)&&status(g)==='todo'))&&name(g).toLocaleLowerCase('pl').includes(q)))}
-document.body.prepend(tabs)
-tabs.setAttribute('aria-label','Platforma')
-const steamGlyph='<circle cx="12" cy="12" r="11"/><g fill="#313942"><circle cx="15.8" cy="8" r="4.3"/><path d="M12 6 8 13 0 10v3l8 4 10-6Z"/><circle cx="8" cy="16" r="3.3" stroke="white"/></g><circle cx="15.8" cy="8" r="2.8" fill="none" stroke="white"/><path stroke="#313942" stroke-width="2.8" d="M1 13 8 16"/>'
-const psGlyph=' <path d="M9 2v18l4 1.4V6c0-1.6 1.6-1.2 1.6.2v6.2c2.8 1.4 5.2.1 5.2-3.1C19.8 5.1 17.4 4 9 2ZM8 12l-6 2.2c-4.8 1.9 1.2 4.2 6 4v-2l-3-.3L8 14.7zm6 2.8v2l4.6-1.6c1.8-.4 2 .3.8.7l-5.4 2v2.2l8.4-3.2c4.5-2.2-2.8-4.4-8.4-2.1Z"/>'
-tabs.innerHTML=[psGlyph,steamGlyph].map((s,i)=>'<button aria-label="'+(i?'Steam':'PlayStation')+'"><svg viewBox="0 0 24 24">'+s+'</svg></button>').join('')
-Array.from(tabs.children).forEach((b,i)=>b.onclick=()=>{active=i?'all':'playstation';render();scrollTo(0,0);if(i)grid.querySelector('.chosen')?.focus({preventScroll:true})})
-function renderTabs(){Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(active==='all')))}
-let lastSteam=''
-function markSteam(b,focus=false){
- if(!b)return
- const old=grid.querySelector('.chosen')
- if(old!==b){if(old){old.classList.remove('chosen');old.tabIndex=-1}
- b.classList.add('chosen');b.tabIndex=0;lastSteam=b.getAttribute('aria-label')}
- if(focus){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
-}
-grid.onpointermove=e=>{if(e.pointerType==='mouse')markSteam(e.target.closest('.game'))}
-grid.onfocusin=e=>markSteam(e.target.closest('.game'))
-document.addEventListener('keydown',e=>{
- if(active!=='all'||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input:not(#search)'))return
- if(e.target===search){if(e.key==='Escape'){search.value='';render()}else if(!['ArrowDown','Enter'].includes(e.key))return;e.preventDefault();markSteam(grid.querySelector('.chosen'),true);return}
- if(e.key==='/'){e.preventDefault();search.focus();return}
- if(!e.key.startsWith('Arrow'))return
- e.preventDefault()
- const n=+getComputedStyle(grid).getPropertyValue('--n'),arr=[...grid.querySelectorAll('.game')],i=arr.indexOf(grid.querySelector('.chosen'))
- if(i<0)return
- if(e.key==='ArrowUp'&&i<n){search.focus();return}
- const d={ArrowLeft:-1,ArrowRight:1,ArrowDown:n,ArrowUp:-n}[e.key]
- markSteam(arr[Math.min(arr.length-1,i+d)],true)
-})
-function wire(){grid.querySelectorAll('img[data-f]').forEach(i=>i.onerror=()=>{let a=[];try{a=JSON.parse(i.dataset.f||'[]')}catch{}if(a.length){i.src=a.shift();i.dataset.f=JSON.stringify(a)}else{const d=document.createElement('div');d.className='fallback';d.textContent=i.alt;i.replaceWith(d)}})}function renderCompletionProgress(){const released=games.filter(g=>!isUpcoming(g));const total=released.length;const done=released.filter(g=>status(g)==='done').length;const remaining=total-done;const pct=total?100*done/total:0;const rounded=Math.round(pct);document.getElementById('completion-count').textContent=done+' / '+total;document.getElementById('completion-percent').textContent=rounded+'%';document.getElementById('completion-summary').title=done+' z '+total+' wydanych gier ukończonych; pozostało '+remaining;document.getElementById('completion-fill').style.width=pct.toFixed(2)+'%';const track=document.getElementById('completion-track');track.setAttribute('aria-valuenow',String(rounded));track.setAttribute('aria-valuetext',done+' z '+total+' gier ukończonych')}const ps=document.createElement('main')
-ps.id='pslib'
-ps.hidden=true
-document.body.append(ps)
-const glyph=d=>'<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">'+d+'</svg>'
-const libraryIcon=glyph('<path d="M3 4h6v6H3zm8 0h6v6h-6zm8 0h6v6h-6zM3 12h6v6H3zm8 0h6v4h-4l-2 2zm8 0h6v4h-6zm-5 6q-3 0-4 9 0 5 5-1h9q6 6 5 0-1-8-4-8l-5 2z"/>')
-ps.innerHTML=`<canvas aria-hidden="true" width="1920" height="1080"></canvas>
-<header><button id="backSteam" aria-label="Wróć do Steam" title="Wróć do Steam">${libraryIcon}</button>Biblioteka gier<button class="return">‹ Steam</button><button id="psClock" aria-label="Tryb trofeów PlayStation" title="Tryb trofeów" aria-pressed="false"></button></header>
+			#grid .glow {
+				opacity: 0;
+				filter: blur(1.75vw) saturate(1.35);
+				transition: opacity 0.24s;
+				pointer-events: none;
+			}
+			#grid .game.chosen {
+				transform: scale(1.055);
+				z-index: 5;
+			}
+			#grid .chosen .glow {
+				opacity: 0.42;
+			}
+			#grid .wrap:after {
+				content: "";
+				position: absolute;
+				inset: -0.2vw;
+				border: clamp(1.5px, 0.14vw, 3px) solid #ffffff99;
+				opacity: 0;
+				transition: opacity 0.12s;
+				z-index: 6;
+				pointer-events: none;
+			}
+			#grid .chosen .wrap:after {
+				opacity: 1;
+				animation: pulseB 2.3s ease-in-out infinite alternate;
+			}
+			@keyframes pulseB {
+				to {
+					border-color: #ffffffda;
+				}
+			}
+			@media (max-width: 1050px) {
+				#grid.grid {
+					--n: 6;
+					row-gap: 3.3vw;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#grid *,
+				#grid *:after,
+				#tabs:before {
+					transition: none !important;
+					animation: none !important;
+				}
+			}
+			#clock {
+				background: none;
+				border: 0;
+				padding: 7px 0;
+				cursor: pointer;
+				position: relative;
+			}
+			#clock[aria-pressed="true"]::after {
+				content: "";
+				position: absolute;
+				bottom: 1px;
+				left: 35%;
+				width: 30%;
+				height: 2px;
+				background: #67d3ff;
+				border-radius: 4px;
+				box-shadow: 0 0 7px #67d3ff;
+			}
+			@media (max-width: 1024px) {
+				body {
+					--edge: clamp(14px, 4vw, 30px);
+					--left: max(var(--edge), env(safe-area-inset-left));
+					--right: max(var(--edge), env(safe-area-inset-right));
+					--top: env(safe-area-inset-top, 0px);
+					--bottom: calc(30px + env(safe-area-inset-bottom));
+					-webkit-text-size-adjust: 100%;
+				}
+				button,
+				.game,
+				.psbox {
+					touch-action: manipulation;
+					-webkit-tap-highlight-color: transparent;
+				}
+				#tabs {
+					position: fixed;
+					left: var(--left);
+					top: calc(var(--top) + 32px);
+					background: #171c25;
+					overflow: visible;
+				}
+				#tabs button,
+				#tabs:before {
+					width: 45px;
+					height: 40px;
+				}
+				body:not(.console) #tabs:before {
+					transform: translateX(45px);
+				}
+				#pslib,
+				.shell {
+					padding: 0 var(--right) var(--bottom) var(--left);
+				}
+				#pslib {
+					--cols: 5;
+					--gap: 16px;
+					font:
+						400 15px/1.3 "Segoe UI",
+						system-ui,
+						sans-serif;
+					min-height: 100dvh;
+				}
+				#pslib header,
+				.shell .topbar {
+					position: sticky;
+					top: 0;
+					z-index: 110;
+					background: #06090ff7;
+					margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left));
+					height: calc(64px + var(--top));
+					padding: var(--top) var(--right) 0 calc(var(--left) + 112px);
+					gap: 6px;
+					font:
+						500 clamp(15px, 3.8vw, 20px)/1.2 system-ui,
+						sans-serif;
+				}
+				#pslib #psClock,
+				.shell #clock {
+					font:
+						500 17px/1.2 system-ui,
+						sans-serif;
+					min-width: 52px;
+					min-height: 44px;
+					font-variant-numeric: tabular-nums;
+				}
+				#pslib .psnav {
+					height: 48px;
+					margin: 0;
+					gap: 24px;
+					padding: 0;
+					overflow: visible;
+					font-size: 16px;
+					color: #a1a5b2;
+					border-bottom: 1px solid #ffffff1a;
+				}
+				#pslib .psnav button {
+					height: 100%;
+					position: relative;
+				}
+				.psnav button[aria-pressed="true"]:after {
+					content: "";
+					position: absolute;
+					inset: auto 0 -1px;
+					height: 2px;
+					background: #a0dbff;
+					border-radius: 4px;
+				}
+				#pslib .pstools {
+					position: static;
+					float: right;
+					flex-direction: row;
+					gap: 6px;
+					margin: 6px 0;
+				}
+				#pslib .pstools button {
+					height: 44px;
+					width: 44px;
+					padding: 11px;
+					background: #141922;
+				}
+				#pslib .psmeta {
+					margin: 0 100px 0 0;
+					height: 56px;
+					gap: 12px;
+					font-size: 14px;
+					color: #c3cad6;
+				}
+				#pscount {
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					min-width: 0;
+					text-align: left;
+					height: 44px;
+				}
+				#pssort {
+					flex: none;
+					height: 44px;
+				}
+				.pslist {
+					clear: both;
+				}
+				#pslib .psbox {
+					scroll-margin: calc(76px + var(--top)) 0 18px;
+				}
+				.psbox:after {
+					inset: -4px;
+					border-radius: 4px;
+				}
+				.pscaption span {
+					overflow-wrap: anywhere;
+				}
+				#pslib dialog {
+					padding: 16px;
+					width: min(92vw, 400px);
+					background: #121822;
+				}
+				#pslib dialog button,
+				#pslib dialog input {
+					min-height: 48px;
+					font-size: 16px;
+				}
+				#pslib dialog #psclose {
+					border-top: 1px solid #ffffff20;
+					color: #aedcff;
+				}
+				.shell .topbar {
+					display: flex;
+					flex-wrap: nowrap;
+				}
+				.shell .search input {
+					font: 400 16px system-ui;
+				}
+				.shell .search input::placeholder {
+					color: #a7b6c8;
+				}
+				.shell .user {
+					gap: 12px;
+				}
+				.shell .profile {
+					width: 36px;
+					border-radius: 50%;
+				}
+				.shell .user a {
+					display: grid;
+					place-items: center;
+					min-height: 44px;
+					min-width: 44px;
+				}
+				#grid.grid {
+					--n: 6;
+					gap: 16px 12px;
+					padding: 16px 0 0;
+				}
+				#grid .game {
+					scroll-margin: calc(72px + var(--top)) 0 18px;
+				}
+				#grid .game.chosen {
+					transform: scale(1.025);
+				}
+				#grid .chosen .wrap:after {
+					inset: -3px;
+					animation: none;
+					border-color: #b9e2ff;
+				}
+			}
+			@media (max-width: 800px) {
+				#pslib {
+					--cols: 4;
+				}
+				#grid.grid {
+					--n: 5;
+				}
+			}
+			@media (max-width: 650px) {
+				#pslib {
+					--cols: 3;
+					--gap: 14px;
+				}
+				#pslib header {
+					padding-left: calc(var(--left) + 108px);
+				}
+				#pslib .psmeta {
+					justify-content: flex-start;
+				}
+				.shell .topbar {
+					display: grid;
+					grid-template-columns: 1fr auto;
+					grid-template-rows: 64px 44px;
+					height: calc(118px + var(--top));
+					gap: 0;
+					padding-left: var(--left);
+					padding-bottom: 10px;
+				}
+				.shell .user {
+					grid-area: 1/2;
+				}
+				.shell .search {
+					grid-area: 2/1/3/3;
+					border-radius: 12px;
+					background: #ffffff0e;
+					padding: 0 14px;
+					border: 1px solid #ffffff12;
+				}
+				.shell .search:focus-within {
+					border-color: #85ceff;
+				}
+				#grid.grid {
+					--n: 4;
+					gap: 14px 10px;
+					padding-top: 10px;
+				}
+				#grid .game {
+					scroll-margin-top: calc(130px + var(--top));
+				}
+			}
+			@media (max-width: 510px) {
+				#pslib {
+					--cols: 3;
+					--gap: 10px;
+					--edge: 12px;
+				}
+				.pscaption span {
+					font-size: clamp(11px, 3vw, 14px);
+					line-height: 1.2;
+				}
+				#grid.grid {
+					--n: 3;
+				}
+				#pslib .psnav {
+					font-size: 15px;
+					gap: 20px;
+				}
+				#pssort {
+					display: none;
+				}
+			}
+			@media (max-width: 355px) {
+				#pslib header {
+					font-size: 13px;
+					padding-left: calc(var(--left) + 101px);
+				}
+				#pslib #psClock {
+					font-size: 15px;
+					min-width: 44px;
+				}
+			}
+			@media (max-height: 500px) and (orientation: landscape) and (max-width: 1024px) {
+				#pslib header,
+				.shell .topbar {
+					position: relative;
+				}
+				#tabs {
+					position: absolute;
+				}
+			}
+			/* Portrait browsers can report a wide layout viewport at reduced page zoom. */
+			@media (orientation: portrait) and (max-width: 1024px),
+				(orientation: portrait) and (pointer: coarse) and (max-aspect-ratio: 2/3) {
+				#pslib {
+					--cols: 3;
+					--gap: clamp(10px, 2.4vw, 24px);
+				}
+			}
+			@media (min-width: 651px) and (max-width: 1024px) and (max-aspect-ratio: 2/3) {
+				#pslib {
+					font-size: 2.9vw;
+				}
+				#pslib header {
+					height: calc(13vw + var(--top));
+					font-size: 3.6vw;
+					padding-left: 28vw;
+				}
+				.console #tabs {
+					top: calc(6.5vw + var(--top));
+					transform: translateY(-50%) scale(1.55);
+					transform-origin: left center;
+				}
+				#pslib #psClock {
+					font-size: 3.5vw;
+					height: 9vw;
+				}
+				#pslib .psnav {
+					font-size: 3.3vw;
+					height: 10vw;
+					gap: 5vw;
+				}
+				#pslib .psmeta {
+					font-size: 3vw;
+					height: 12vw;
+					margin-right: 22vw;
+				}
+				#pslib .pstools {
+					gap: 1vw;
+					margin: 1.5vw 0;
+				}
+				#pslib .pstools button {
+					height: 9vw;
+					width: 9vw;
+					padding: 2.25vw;
+				}
+				#pslib #pssort {
+					display: none;
+				}
+				#pslib .psbox {
+					scroll-margin-top: calc(15vw + var(--top));
+				}
+				#pslib dialog {
+					width: 85vw;
+					font-size: 3.5vw;
+				}
+				#pslib dialog button,
+				#pslib dialog input {
+					font-size: inherit;
+				}
+			}
+			.psfoil {
+				display: none;
+			}
+			.psface {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				isolation: isolate;
+			}
+			@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+				.psface {
+					transition:
+						transform 0.34s var(--motion),
+						box-shadow 0.3s ease;
+				}
+				.psbox[data-award="platinum"]:hover {
+					z-index: 4;
+					background: transparent;
+				}
+				.psbox[data-award="platinum"]:hover::after {
+					opacity: 0;
+				}
+				.psbox:hover .psface {
+					transform: perspective(740px) rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg)) scale(1.055);
+					transition-duration: 0.16s, 0.22s;
+					box-shadow:
+						0 2px 0 #b6dcff,
+						0 4px 0 #496ec2,
+						0 16px 27px #000b,
+						0 0 19px #4baaff77;
+					--rim: linear-gradient(
+						125deg,
+						#759bff,
+						#faffff 15%,
+						#4eeaff 32%,
+						#aa86ff 53%,
+						#fff 70%,
+						#55cfff 85%,
+						#afacff
+					);
+				}
+				.psfoil {
+					display: block;
+					position: absolute;
+					inset: 1px;
+					overflow: hidden;
+					mix-blend-mode: screen;
+					opacity: 0;
+					transition: opacity 0.28s ease;
+				}
+				.psbox:hover .psfoil {
+					opacity: 0.48;
+					transition-duration: 0.18s;
+				}
+				.psfoil::before,
+				.psfoil::after {
+					content: "";
+					position: absolute;
+					inset: -50%;
+					transition: transform 0.16s ease-out;
+				}
+				.psfoil::before {
+					background:
+						radial-gradient(ellipse 18% 24% at center, #ecfcff91, transparent),
+						linear-gradient(
+							119deg,
+							transparent 23%,
+							#3262ff60 31%,
+							#9284ff93 36%,
+							#2efbffb5 42%,
+							#c7ffff99 46%,
+							#fff 48%,
+							#94baff88 50%,
+							#bd8bffbd 54%,
+							#5384ff69 60%,
+							transparent 68%
+						);
+					transform: translate3d(var(--fx, 0%), var(--fy, 0%), 0);
+				}
+				.psfoil::after {
+					background:
+						repeating-linear-gradient(124deg, #fff3 0 1px, transparent 1px 5px),
+						linear-gradient(55deg, transparent 31%, #3ad9ff75 46%, #dae5ff88 50%, #af63ff66 55%, transparent 66%);
+					mask-image: radial-gradient(ellipse 31% 30%, #000, transparent);
+					transform: translate3d(calc(-0.65 * var(--fx, 0%)), calc(-0.65 * var(--fy, 0%)), 0);
+				}
+				.psface .psmedal {
+					transition:
+						transform 0.22s var(--motion),
+						filter 0.2s;
+				}
+				.psbox:hover .psface .psmedal {
+					transform: translate(-3%, -4%) scale(1.13);
+					filter: drop-shadow(0 4px 3px #000b) drop-shadow(0 0 5px #8dfaff);
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<nav id="tabs" aria-label="Platforma"></nav>
+		<div class="shell">
+			<header class="topbar">
+				<label class="search"
+					><svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2.6">
+						<circle cx="8" cy="8" r="6" />
+						<path d="M13 13L19 19" /></svg
+					><input
+						id="search"
+						aria-label="Szukaj gier Steam"
+						type="search"
+						placeholder="Szukaj gier..."
+						autocomplete="off"
+				/></label>
+				<div class="user">
+					<button
+						type="button"
+						class="clock"
+						id="clock"
+						aria-pressed="false"
+						aria-label="Tylko nieukończone gry Steam"
+					>
+						--:--</button
+					><a target="_blank" rel="noopener"
+						><div class="profile">
+							<img id="avatar" alt="Avatar Steam" /><span id="avatarFallback" hidden>S</span>
+						</div></a
+					>
+				</div>
+			</header>
+			<main class="grid" id="grid"></main>
+		</div>
+		<script src="games.js"></script>
+		<script src="library-data.js"></script>
+		<script src="playstation-games.js"></script>
+		<script src="library-config.js?v=always-awards"></script>
+		<script>
+			(() => {
+				const grid = document.getElementById("grid"),
+					tabs = document.getElementById("tabs"),
+					search = document.getElementById("search"),
+					clock = document.getElementById("clock");
+				let active = "playstation";
+				const hidden = new Set(window.STEAM_HIDDEN_APPIDS.map(Number));
+				const byName = (a, b) => a.name.localeCompare(b.name, "pl", { sensitivity: "base" });
+				const games = window.STEAM_GAMES.filter((g) => !hidden.has(g.appid)).sort(byName);
+				const playstationGames = window.PLAYSTATION_GAMES.slice().sort(byName);
+				const playstationWishlist = window.PLAYSTATION_WISHLIST.slice().sort(byName);
+				const esc = (s) =>
+					String(s).replace(
+						/[&<>"']/g,
+						(c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+					);
+				function card(g) {
+					const title = esc(g.name),
+						url = esc(window.STEAM_COVERS[g.appid] || "");
+					const poster = url
+						? `<img class="cover" src="${url}" alt="${title}" loading="lazy">`
+						: `<div class="fallback">${title}</div>`;
+					return `<article class="game" tabindex="-1" aria-label="${title}"><div class="wrap"><div class="glow" style="background-image:url(&quot;${url}&quot;)"></div><div class="clip">${poster}</div></div></article>`;
+				}
+				// PSNProfiles h_uxtable. Gold = verified story completion, not gold trophy count.
+				const psPlatinum = new Set([
+						"007 First Light",
+						"Alan Wake 2",
+						"Assassin's Creed Mirage",
+						"Cyberpunk 2077",
+						"Dispatch",
+						"Elden Ring",
+						"Ghost of Yōtei",
+						"God of War Ragnarök",
+						"Grand Theft Auto V",
+						"Hogwarts Legacy",
+						"LEGO Star Wars: The Skywalker Saga",
+						"Marvel's Spider-Man 2",
+						"Marvel's Spider-Man Remastered",
+						"Resident Evil 2 Remake",
+						"Resident Evil 3 Remake",
+						"Resident Evil 4 Remake",
+						"Resident Evil Village",
+						"The Last of Us Part I",
+						"The Last of Us Part II Remastered",
+						"UNCHARTED: Kolekcja Dziedzictwo Złodziei",
+					]),
+					psStoryDone = new Set([
+						"Grand Theft Auto VI",
+						"Silent Hill 2",
+						"Baldur's Gate 3",
+						"Dead Island 2",
+						"Dead Space",
+						"Death Stranding 2: On the Beach",
+						"Marvel's Wolverine",
+						"Mortal Kombat 1",
+						"Red Dead Redemption 2",
+						"Resident Evil 7: Biohazard Gold Edition",
+						"Resident Evil Requiem",
+						"Stellar Blade",
+						"Wiedźmin 3: Dziki Gon",
+					]);
+				const trophyKind = (g) => (psPlatinum.has(g.name) ? "platinum" : psStoryDone.has(g.name) ? "gold" : "");
+				const awardImages = {
+					platinum:
+						"data:image/png;base64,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",
+					gold:
+						"data:image/png;base64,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",
+				};
+				function awardMarkup(kind) {
+					return kind
+						? '<span aria-hidden="true" class="psrim"></span><img class="psmedal" alt="" src="' +
+								awardImages[kind] +
+								'">'
+						: "";
+				}
+				function unfinished(g) {
+					const release = window.STEAM_RELEASE_DATES[g.appid];
+					if (release ? Date.now() < Date.parse(release) : g.status === "upcoming") return false;
+					return (window.STEAM_STATUSES[g.appid] ?? g.status) !== "done";
+				}
+				let unfinishedOnly = false;
+				clock.onclick = () => {
+					unfinishedOnly = !unfinishedOnly;
+					clock.setAttribute("aria-pressed", String(unfinishedOnly));
+					render();
+					scrollTo(0, 0);
+				};
+				function list() {
+					const q = search.value.trim().toLocaleLowerCase("pl");
+					return games.filter(
+						(g) => (!unfinishedOnly || unfinished(g)) && g.name.toLocaleLowerCase("pl").includes(q),
+					);
+				}
+				const steamGlyph =
+					'<circle cx="12" cy="12" r="11"/><g fill="#313942"><circle cx="15.8" cy="8" r="4.3"/><path d="M12 6 8 13 0 10v3l8 4 10-6Z"/><circle cx="8" cy="16" r="3.3" stroke="white"/></g><circle cx="15.8" cy="8" r="2.8" fill="none" stroke="white"/><path stroke="#313942" stroke-width="2.8" d="M1 13 8 16"/>';
+				const psGlyph =
+					' <path d="M9 2v18l4 1.4V6c0-1.6 1.6-1.2 1.6.2v6.2c2.8 1.4 5.2.1 5.2-3.1C19.8 5.1 17.4 4 9 2ZM8 12l-6 2.2c-4.8 1.9 1.2 4.2 6 4v-2l-3-.3L8 14.7zm6 2.8v2l4.6-1.6c1.8-.4 2 .3.8.7l-5.4 2v2.2l8.4-3.2c4.5-2.2-2.8-4.4-8.4-2.1Z"/>';
+				tabs.innerHTML = [psGlyph, steamGlyph]
+					.map(
+						(s, i) =>
+							'<button aria-label="' +
+							(i ? "Steam" : "PlayStation") +
+							'"><svg viewBox="0 0 24 24">' +
+							s +
+							"</svg></button>",
+					)
+					.join("");
+				Array.from(tabs.children).forEach(
+					(b, i) =>
+						(b.onclick = () => {
+							active = i ? "all" : "playstation";
+							render();
+							scrollTo(0, 0);
+							if (i) grid.querySelector(".chosen")?.focus({ preventScroll: true });
+						}),
+				);
+				function renderTabs() {
+					Array.from(tabs.children).forEach((b, i) =>
+						b.setAttribute("aria-pressed", i === Number(active === "all")),
+					);
+				}
+				let lastSteam = "";
+				function markSteam(b, focus = false) {
+					if (!b) return;
+					const old = grid.querySelector(".chosen");
+					if (old !== b) {
+						if (old) {
+							old.classList.remove("chosen");
+							old.tabIndex = -1;
+						}
+						b.classList.add("chosen");
+						b.tabIndex = 0;
+						lastSteam = b.getAttribute("aria-label");
+					}
+					if (focus) {
+						b.focus({ preventScroll: true });
+						b.scrollIntoView({
+							block: "nearest",
+							behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth",
+						});
+					}
+				}
+				grid.onpointermove = (e) => {
+					if (e.pointerType === "mouse") markSteam(e.target.closest(".game"));
+				};
+				grid.onfocusin = (e) => markSteam(e.target.closest(".game"));
+				document.addEventListener("keydown", (e) => {
+					if (active !== "all" || e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input:not(#search)"))
+						return;
+					if (e.target === search) {
+						if (e.key === "Escape") {
+							search.value = "";
+							render();
+						} else if (!["ArrowDown", "Enter"].includes(e.key)) return;
+						e.preventDefault();
+						markSteam(grid.querySelector(".chosen"), true);
+						return;
+					}
+					if (e.key === "/") {
+						e.preventDefault();
+						search.focus();
+						return;
+					}
+					if (!e.key.startsWith("Arrow")) return;
+					e.preventDefault();
+					const n = +getComputedStyle(grid).getPropertyValue("--n"),
+						arr = [...grid.querySelectorAll(".game")],
+						i = arr.indexOf(grid.querySelector(".chosen"));
+					if (i < 0) return;
+					if (e.key === "ArrowUp" && i < n) {
+						search.focus();
+						return;
+					}
+					const d = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: n, ArrowUp: -n }[e.key];
+					markSteam(arr[Math.min(arr.length - 1, i + d)], true);
+				});
+				grid.addEventListener(
+					"error",
+					(e) => {
+						if (!e.target.matches("img.cover")) return;
+						const fallback = document.createElement("div");
+						fallback.className = "fallback";
+						fallback.textContent = e.target.alt;
+						e.target.replaceWith(fallback);
+					},
+					true,
+				);
+				const ps = document.createElement("main");
+				ps.id = "pslib";
+				ps.hidden = true;
+				document.body.append(ps);
+				const glyph = (d) => '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">' + d + "</svg>";
+				ps.innerHTML = `<canvas aria-hidden="true" width="1920" height="1080"></canvas>
+<header>Biblioteka gier<time id="psClock"></time></header>
 <nav class="psnav" aria-label="Kolekcja PlayStation"></nav>
 <aside class="pstools">
 <button title="Szukaj" aria-label="Szukaj">${glyph('<g fill="none" stroke="currentColor" stroke-width="3.3"><circle cx="13" cy="13" r="9"/><path d="M20 20l9 9"/></g>')}</button>
 <button title="Sortuj" aria-label="Sortuj">${glyph('<path d="M6 4h4v15h5L8 30 1 19h5zm8 1h16v3H14zm0 7h16v3H14zm3 7h12v3H17z"/>')}</button>
 </aside>
 <div class="psmeta"><button id="pscount" aria-live="polite"></button><button id="pssort"></button></div>
-<section class="pslist" aria-label="Gry"></section><dialog aria-label="Opcje biblioteki"></dialog>`
-const findPS=s=>ps.querySelector(s), shelf=findPS('.pslist'), panel=findPS('dialog'), tools=ps.querySelectorAll('aside button')
-const ctx=findPS('canvas').getContext('2d')
-let seed=17
-function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-for(let j=0;j<175;j++){
- const t=j/175
- ctx.fillStyle=j%3?'#d8d0eb13':'#d99c7320'
- for(let i=0;i<1500;i++){
-  const u=i/1500,y=28+1050*u+145*t+145*Math.sin(8*u-1.6*t)+rand()*8
-  const x=1330+470*u+230*Math.sin(7*u+t*2)*Math.sin(3*u)+100*t+rand()*12
-  ctx.fillRect(x,y,rand()*1.5,1)
- }
-}
-let group=0,order=0,query='',chosen='',current=[]
-const groups=['Moja kolekcja','Lista życzeń'],orders=['Nazwa A–Z','Nazwa Z–A']
-const nav=findPS('.psnav')
-nav.innerHTML=groups.map(s=>'<button>'+s+'</button>').join('')
-function choose(el,focus=false){
- if(!el)return
- const prev=shelf.querySelector('.selected')
- if(prev!==el){
-  if(prev){prev.classList.remove('selected');prev.tabIndex=-1}
-  el.classList.add('selected');el.tabIndex=0;chosen=current[+el.dataset.i].name
- }
- if(focus){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
-}
-const psClock=findPS('#psClock')
-let psTrophyMode=false
-function updateAwards(){
- const show=psTrophyMode && group===0
- psClock.hidden=group!==0
- psClock.setAttribute('aria-pressed',String(show))
- shelf.classList.toggle('awards',show)
- shelf.querySelectorAll('[data-award]').forEach(el=>{
-  const label=current[+el.dataset.i].name+(show?(el.dataset.award==='platinum'?' — Platyna':' — Ukończona fabuła'):'')
-  el.setAttribute('aria-label',label)
- })
-}
-psClock.onclick=()=>{psTrophyMode=!psTrophyMode;updateAwards()}
-function renderPlaystation(){
- current=(group===1?playstationWishlist:playstationGames).filter(g=>g.name.toLocaleLowerCase('pl').includes(query.trim().toLocaleLowerCase('pl')))
- if(order===1)current.reverse()
- Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
- tools[0].setAttribute('aria-pressed',!!query)
- findPS('#pscount').textContent='Wszystkie'+': '+current.length+(query?' · „'+query.slice(0,18)+'” ×':'')
- findPS('#pssort').textContent='Sortuj: '+orders[order]
- shelf.innerHTML=current.map((g,i)=>{
- const kind=group===0?trophyKind(g):''
- return `<article class="psbox" ${kind?'data-award="'+kind+'"':''} data-i="${i}" tabindex="-1" aria-label="${esc(g.name)}">
- ${kind==='platinum'?'<span class="psface">':''}
- <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i<10?'eager':'lazy'}">
- ${kind==='platinum'?'<span class="psfoil" aria-hidden="true"></span>':''}
- <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind==='platinum'?'</span>':''}</article>`}).join('')||'<button id="clearPS" style="grid-column:1/-1">Brak wyników · Wyczyść filtry</button>'
- updateAwards()
- if(!current.length){findPS('#clearPS').onclick=resetPS;return}
- choose(shelf.children[Math.max(0,current.findIndex(g=>g.name===chosen))])
-}
-function resetPS(){query='';renderPlaystation()}
-function back(){if(panel.open)panel.close();active='all';render();scrollTo(0,0);tabs.lastElementChild.focus()}
-findPS('#backSteam').onclick=findPS('.return').onclick=back
-Array.from(nav.children).forEach((b,i)=>b.onclick=()=>{group=i;chosen='';resetPS()})
-function modal(html){
- panel.innerHTML=html+'<button id="psclose">Wróć</button>'
- findPS('#psclose').onclick=()=>panel.close()
- panel.showModal()
-}
-panel.onclick=e=>{if(e.target===panel)panel.close()}
-function menu(items,value,apply){
- modal(items.map((s,i)=>'<button data-opt="'+i+'">'+(value===i?'✓ ':'')+s+'</button>').join(''))
- panel.querySelectorAll('[data-opt]').forEach((b,i)=>b.onclick=()=>{panel.close();apply(i);renderPlaystation()})
- panel.children[value].focus()
-}
-tools[1].onclick=findPS('#pssort').onclick=()=>menu(orders,order,i=>order=i)
-findPS('#pscount').onclick=resetPS
-tools[0].onclick=()=>{
- modal('<form><input type="search" maxlength="70" placeholder="Szukaj gier…" aria-label="Szukaj gier"><button>Gotowe</button></form>')
- const input=findPS('input')
- input.value=query;input.focus();input.select()
- input.oninput=()=>{query=input.value;renderPlaystation()}
- findPS('form').onsubmit=e=>{e.preventDefault();panel.close();choose(findPS('.selected'),true)}
-}
-// Touch selection uses click so scrolling over a cover never selects it.
-shelf.onclick=e=>choose(e.target.closest('.psbox'))
-grid.onclick=e=>markSteam(e.target.closest('.game'))
-const foilMotion=matchMedia('(any-hover:hover) and (prefers-reduced-motion:no-preference)')
-shelf.onpointermove=e=>{
- if(e.pointerType!=='mouse')return
- const card=e.target.closest('.psbox')
- choose(card)
- if(!psTrophyMode||card?.dataset.award!=='platinum'||!foilMotion.matches)return
- const rect=card.getBoundingClientRect(),face=card.querySelector('.psface')
- const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5
- face.style.setProperty('--tiltX',-y*16+'deg')
- face.style.setProperty('--tiltY',x*18+'deg')
- face.style.setProperty('--fx',x*40+'%')
- face.style.setProperty('--fy',y*36+'%')
-}
-shelf.onfocusin=e=>choose(e.target.closest('.psbox'))
-document.addEventListener('keydown',e=>{
- if(ps.hidden||e.altKey||e.ctrlKey||e.metaKey)return
- const k=e.key
- if(panel.open){
-  if(['ArrowUp','ArrowDown'].includes(k)&&e.target.tagName==='BUTTON'){
-   e.preventDefault();const opts=[...panel.querySelectorAll('button')]
-   opts[(opts.indexOf(e.target)+(k==='ArrowUp'?-1:1)+opts.length)%opts.length].focus()
-  }
-  return
- }
- if(k==='Escape'){if(query)resetPS();else back();return}
- if(k==='/'){e.preventDefault();tools[0].click();return}
- if(!k.startsWith('Arrow'))return
- e.preventDefault()
- const delta=k==='ArrowLeft'||k==='ArrowUp'?-1:1
- if(nav.contains(e.target)){
-  if(k==='ArrowDown')choose(findPS('.selected'),true)
-  else if(k==='ArrowUp')(psClock.hidden?tabs.firstElementChild:psClock).focus()
-  else nav.children[([...nav.children].indexOf(e.target)+delta+groups.length)%groups.length].focus()
-  return
- }
- if([...tools].includes(e.target)){
-  if(k==='ArrowRight')choose(findPS('.selected'),true)
-  else if(k==='ArrowUp'&&e.target===tools[0])nav.children[group].focus()
-  else tools[Math.max(0,Math.min(tools.length-1,[...tools].indexOf(e.target)+delta))].focus()
-  return
- }
- if(!shelf.contains(e.target)){nav.children[group].focus();return}
- const cols=+getComputedStyle(shelf).getPropertyValue('--cols'),i=+findPS('.selected')?.dataset.i||0
- if(k==='ArrowUp'&&i<cols)return nav.children[group].focus()
- if(k==='ArrowLeft'&&i%cols===0)return tools[0].focus()
- if(k==='ArrowRight'&&i%cols===cols-1)return
- choose(shelf.children[Math.min(current.length-1,i+delta*(k==='ArrowUp'||k==='ArrowDown'?cols:1))],true)
-})
-shelf.addEventListener('error',e=>{
- const img=e.target
- if(img.classList.contains('psposter')){
-  const name=document.createElement('span')
-  name.className='psmissing'
-  name.textContent=img.alt
-  img.replaceWith(name)
+<section class="pslist" aria-label="Gry"></section><dialog aria-label="Opcje biblioteki"></dialog>`;
+				const findPS = (s) => ps.querySelector(s),
+					shelf = findPS(".pslist"),
+					panel = findPS("dialog"),
+					tools = ps.querySelectorAll("aside button");
+				const ctx = findPS("canvas").getContext("2d");
+				let seed = 17;
+				function rand() {
+					seed = (seed * 16807) % 2147483647;
+					return seed / 2147483647;
+				}
+				for (let j = 0; j < 175; j++) {
+					const t = j / 175;
+					ctx.fillStyle = j % 3 ? "#d8d0eb13" : "#d99c7320";
+					for (let i = 0; i < 1500; i++) {
+						const u = i / 1500,
+							y = 28 + 1050 * u + 145 * t + 145 * Math.sin(8 * u - 1.6 * t) + rand() * 8;
+						const x = 1330 + 470 * u + 230 * Math.sin(7 * u + t * 2) * Math.sin(3 * u) + 100 * t + rand() * 12;
+						ctx.fillRect(x, y, rand() * 1.5, 1);
+					}
+				}
+				let group = 0,
+					order = 0,
+					query = "",
+					chosen = "",
+					current = [];
+				const groups = ["Moja kolekcja", "Lista życzeń"],
+					orders = ["Nazwa A–Z", "Nazwa Z–A"];
+				const nav = findPS(".psnav");
+				nav.innerHTML = groups.map((s) => "<button>" + s + "</button>").join("");
+				function choose(el, focus = false) {
+					if (!el) return;
+					const prev = shelf.querySelector(".selected");
+					if (prev !== el) {
+						if (prev) {
+							prev.classList.remove("selected");
+							prev.tabIndex = -1;
+						}
+						el.classList.add("selected");
+						el.tabIndex = 0;
+						chosen = current[+el.dataset.i].name;
+					}
+					if (focus) {
+						el.focus({ preventScroll: true });
+						el.scrollIntoView({
+							block: "nearest",
+							behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+						});
+					}
+				}
+				const psClock = findPS("#psClock");
+				function renderPlaystation() {
+					current = (group === 1 ? playstationWishlist : playstationGames).filter((g) =>
+						g.name.toLocaleLowerCase("pl").includes(query.trim().toLocaleLowerCase("pl")),
+					);
+					if (order === 1) current.reverse();
+					psClock.hidden = group !== 0;
+					Array.from(nav.children).forEach((b, i) => b.setAttribute("aria-pressed", i === group));
+					tools[0].setAttribute("aria-pressed", !!query);
+					findPS("#pscount").textContent =
+						"Wszystkie" + ": " + current.length + (query ? " · „" + query.slice(0, 18) + "” ×" : "");
+					findPS("#pssort").textContent = "Sortuj: " + orders[order];
+					shelf.innerHTML =
+						current
+							.map((g, i) => {
+								const kind = group === 0 ? trophyKind(g) : "";
+								const label =
+									g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
+								return `<article class="psbox" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}">
+ ${kind === "platinum" ? '<span class="psface">' : ""}
+ <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i < 10 ? "eager" : "lazy"}">
+ ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
+ <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind === "platinum" ? "</span>" : ""}</article>`;
+							})
+							.join("") || '<button id="clearPS" style="grid-column:1/-1">Brak wyników · Wyczyść filtry</button>';
+					if (!current.length) {
+						findPS("#clearPS").onclick = resetPS;
+						return;
+					}
+					choose(
+						shelf.children[
+							Math.max(
+								0,
+								current.findIndex((g) => g.name === chosen),
+							)
+						],
+					);
+				}
+				function resetPS() {
+					query = "";
+					renderPlaystation();
+				}
+				function back() {
+					if (panel.open) panel.close();
+					active = "all";
+					render();
+					scrollTo(0, 0);
+					tabs.lastElementChild.focus();
+				}
+				Array.from(nav.children).forEach(
+					(b, i) =>
+						(b.onclick = () => {
+							group = i;
+							chosen = "";
+							resetPS();
+						}),
+				);
+				function modal(html) {
+					panel.innerHTML = html + '<button id="psclose">Wróć</button>';
+					findPS("#psclose").onclick = () => panel.close();
+					panel.showModal();
+				}
+				panel.onclick = (e) => {
+					if (e.target === panel) panel.close();
+				};
+				function menu(items, value, apply) {
+					modal(
+						items
+							.map((s, i) => '<button data-opt="' + i + '">' + (value === i ? "✓ " : "") + s + "</button>")
+							.join(""),
+					);
+					panel.querySelectorAll("[data-opt]").forEach(
+						(b, i) =>
+							(b.onclick = () => {
+								panel.close();
+								apply(i);
+								renderPlaystation();
+							}),
+					);
+					panel.children[value].focus();
+				}
+				tools[1].onclick = findPS("#pssort").onclick = () => menu(orders, order, (i) => (order = i));
+				findPS("#pscount").onclick = resetPS;
+				tools[0].onclick = () => {
+					modal(
+						'<form><input type="search" maxlength="70" placeholder="Szukaj gier…" aria-label="Szukaj gier"><button>Gotowe</button></form>',
+					);
+					const input = findPS("input");
+					input.value = query;
+					input.focus();
+					input.select();
+					input.oninput = () => {
+						query = input.value;
+						renderPlaystation();
+					};
+					findPS("form").onsubmit = (e) => {
+						e.preventDefault();
+						panel.close();
+						choose(findPS(".selected"), true);
+					};
+				};
+				// Touch selection uses click so scrolling over a cover never selects it.
+				shelf.onclick = (e) => choose(e.target.closest(".psbox"));
+				grid.onclick = (e) => markSteam(e.target.closest(".game"));
+				const foilMotion = matchMedia("(any-hover:hover) and (prefers-reduced-motion:no-preference)");
+				shelf.onpointermove = (e) => {
+					if (e.pointerType !== "mouse") return;
+					const card = e.target.closest(".psbox");
+					choose(card);
+					if (card?.dataset.award !== "platinum" || !foilMotion.matches) return;
+					const rect = card.getBoundingClientRect(),
+						face = card.querySelector(".psface");
+					const x = (e.clientX - rect.left) / rect.width - 0.5,
+						y = (e.clientY - rect.top) / rect.height - 0.5;
+					face.style.setProperty("--tiltX", -y * 16 + "deg");
+					face.style.setProperty("--tiltY", x * 18 + "deg");
+					face.style.setProperty("--fx", x * 40 + "%");
+					face.style.setProperty("--fy", y * 36 + "%");
+				};
+				shelf.onfocusin = (e) => choose(e.target.closest(".psbox"));
+				document.addEventListener("keydown", (e) => {
+					if (ps.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+					const k = e.key;
+					if (panel.open) {
+						if (["ArrowUp", "ArrowDown"].includes(k) && e.target.tagName === "BUTTON") {
+							e.preventDefault();
+							const opts = [...panel.querySelectorAll("button")];
+							opts[(opts.indexOf(e.target) + (k === "ArrowUp" ? -1 : 1) + opts.length) % opts.length].focus();
+						}
+						return;
+					}
+					if (k === "Escape") {
+						if (query) resetPS();
+						else back();
+						return;
+					}
+					if (k === "/") {
+						e.preventDefault();
+						tools[0].click();
+						return;
+					}
+					if (!k.startsWith("Arrow")) return;
+					e.preventDefault();
+					const delta = k === "ArrowLeft" || k === "ArrowUp" ? -1 : 1;
+					if (nav.contains(e.target)) {
+						if (k === "ArrowDown") choose(findPS(".selected"), true);
+						else if (k === "ArrowUp") tabs.firstElementChild.focus();
+						else
+							nav.children[([...nav.children].indexOf(e.target) + delta + groups.length) % groups.length].focus();
+						return;
+					}
+					if ([...tools].includes(e.target)) {
+						if (k === "ArrowRight") choose(findPS(".selected"), true);
+						else if (k === "ArrowUp" && e.target === tools[0]) nav.children[group].focus();
+						else tools[Math.max(0, Math.min(tools.length - 1, [...tools].indexOf(e.target) + delta))].focus();
+						return;
+					}
+					if (!shelf.contains(e.target)) {
+						nav.children[group].focus();
+						return;
+					}
+					const cols = +getComputedStyle(shelf).getPropertyValue("--cols"),
+						i = +findPS(".selected")?.dataset.i || 0;
+					if (k === "ArrowUp" && i < cols) return nav.children[group].focus();
+					if (k === "ArrowLeft" && i % cols === 0) return tools[0].focus();
+					if (k === "ArrowRight" && i % cols === cols - 1) return;
+					choose(
+						shelf.children[
+							Math.min(current.length - 1, i + delta * (k === "ArrowUp" || k === "ArrowDown" ? cols : 1))
+						],
+						true,
+					);
+				});
+				shelf.addEventListener(
+					"error",
+					(e) => {
+						const img = e.target;
+						if (img.classList.contains("psposter")) {
+							const name = document.createElement("span");
+							name.className = "psmissing";
+							name.textContent = img.alt;
+							img.replaceWith(name);
+						}
+					},
+					true,
+				);
+				function render() {
+					renderTabs();
+					const isPlaystation = active === "playstation";
+					ps.hidden = !isPlaystation;
+					document.body.classList.toggle("console", isPlaystation);
+					if (isPlaystation) {
+						renderPlaystation();
+						window.scrollTo(0, 0);
+						findPS(".selected")?.focus({ preventScroll: true });
+						return;
+					}
+					search.placeholder = unfinishedOnly ? "Szukaj w nieukończonych…" : "Szukaj gier…";
 
- }
-},true)
-function render(){renderTabs();renderCompletionProgress();const isPlaystation=active==='playstation';grid.classList.toggle('playstation-mode',isPlaystation);document.querySelector('.controls').style.display=isPlaystation?'none':'flex';search.placeholder=isPlaystation?'Szukaj gier PlayStation...':unfinishedOnly?'Szukaj w nieukończonych…':'Szukaj gier…';ps.hidden=!isPlaystation;document.body.classList.toggle("console",isPlaystation);
-if(isPlaystation){renderPlaystation();window.scrollTo(0,0);findPS('.selected')?.focus({preventScroll:true});return;}section.textContent='STEAM';const all=list();grid.innerHTML=all.map(card).join('')||'<div class="empty">Brak gier pasujących do wyszukiwania.</div>';wire();markSteam([...grid.querySelectorAll('.game')].find(b=>b.getAttribute('aria-label')===lastSteam)||grid.querySelector('.game'))}search.oninput=render;greenCovers.onchange=render;function tick(){psClock.textContent=clock.textContent=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);render()})();
-</script></body></html>
-
+					const all = list();
+					grid.innerHTML =
+						all.map(card).join("") || '<div class="empty">Brak gier pasujących do wyszukiwania.</div>';
+					markSteam(
+						[...grid.querySelectorAll(".game")].find((b) => b.getAttribute("aria-label") === lastSteam) ||
+							grid.querySelector(".game"),
+					);
+				}
+				search.oninput = render;
+				function tick() {
+					psClock.textContent = clock.textContent = new Date().toLocaleTimeString("pl-PL", {
+						hour: "2-digit",
+						minute: "2-digit",
+					});
+				}
+				tick();
+				setInterval(tick, 30000);
+				render();
+			})();
+		</script>
+	</body>
+</html>
