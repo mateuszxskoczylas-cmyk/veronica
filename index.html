@@ -223,6 +223,16 @@ body:not(.console) #tabs:before{transform:translateX(40px)}
  #pslib dialog{width:85vw;font-size:3.5vw}
  #pslib dialog button,#pslib dialog input{font-size:inherit}
 }
+.psfoil{display:none}
+@media (any-hover:hover) and (prefers-reduced-motion:no-preference){
+ .psbox[data-award="platinum"]{isolation:isolate}
+ .psfoil{display:block;position:absolute;inset:1px;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .28s ease}
+ .awards .psbox:hover .psfoil{opacity:.23;transition-duration:.18s}
+ .psfoil::before{content:"";position:absolute;inset:-50%;
+  background:radial-gradient(ellipse 20% 18% at center,#f4fbff96,transparent),
+   linear-gradient(119deg,transparent 30%,#487aff35 37%,#7df6ffab 43%,#e0fff8a6 46%,#fff5ce80 48%,#ffb6e780 51%,#ac92ff99 54%,#60dbff80 58%,transparent 68%);
+  transform:translate3d(var(--fx,0%),var(--fy,0%),0);transition:transform .17s ease-out}
+}
 </style></head><body><div class="shell"><header class="topbar"><label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2.6"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg><input id="search" aria-label="Szukaj gier Steam" type="search" placeholder="Szukaj gier..." autocomplete="off"></label><nav class="tabs" id="tabs"></nav><div class="user"><div class="completion-summary" id="completion-summary" aria-label="Postęp ukończenia biblioteki" title="Postęp ukończenia biblioteki"><div class="completion-heading"><span id="completion-count">—</span><strong id="completion-percent">0%</strong></div><div class="completion-track" id="completion-track" role="progressbar" aria-label="Ukończone gry" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="completion-fill" id="completion-fill"></div></div></div><span class="dot">●</span><button type="button" class="clock" id="clock" aria-pressed="false" aria-label="Tylko nieukończone gry Steam">--:--</button><a href="https://steamcommunity.com/profiles/76561198132808696/" target="_blank" rel="noopener"><div class="profile"><img id="avatar" alt="Avatar Steam" src="https://avatars.fastly.steamstatic.com/35e183cf98925fabbd610f1e014c60219f359641_full.jpg"><span id="avatarFallback" hidden>S</span></div></a></div></header><div class="line"><div><h1 id="section">STEAM</h1><p id="sub">Domyślne sortowanie: nazwa A–Z.</p></div><div class="controls"><label class="green-switch"><span>ZIELONE OKŁADKI</span><input id="greenCovers" type="checkbox" aria-label="Pokaż zielone nakładki ukończonych gier"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></label></div></div><main class="grid" id="grid"></main></div><script src="games.js"></script><script src="library-data.js"></script><script src="playstation-games.js"></script><script src="library-config.js?v=psfirst1"></script><script>
 (()=>{const hidden=new Set((window.STEAM_HIDDEN_APPIDS||[]).map(Number)),games=(Array.isArray(window.STEAM_GAMES)?window.STEAM_GAMES:[]).filter(g=>!hidden.has(g.appid)),grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),search=document.getElementById('search'),greenCovers=document.getElementById('greenCovers'),section=document.getElementById('section'),sub=document.getElementById('sub');let active='playstation';const playstationGames=(Array.isArray(window.PLAYSTATION_GAMES)?window.PLAYSTATION_GAMES:[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'pl',{sensitivity:'base'}));const playstationWishlist=(Array.isArray(window.PLAYSTATION_WISHLIST)?window.PLAYSTATION_WISHLIST:[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'pl',{sensitivity:'base'}));const name=g=>g.name;const status=g=>{if(Number(g.appid)===2638890||Number(g.appid)===1636440||Number(g.appid)===1817190)return 'done';const d=window.STEAM_RELEASE_DATES&&window.STEAM_RELEASE_DATES[g.appid];if(d&&Date.now()<Date.parse(d))return 'up';return(window.STEAM_STATUSES&&window.STEAM_STATUSES[g.appid])||(g.status==='done'?'done':g.status==='upcoming'?'up':'todo')};const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const covers=g=>(window.STEAM_COVERS&&window.STEAM_COVERS[g.appid])?[window.STEAM_COVERS[g.appid]]:[];function img(g){const a=covers(g),f=a.shift();return `<img class="cover" src="${f}" alt="${esc(name(g))}" loading="lazy" data-f='${esc(JSON.stringify(a))}'>`}function tint(g){return greenCovers.checked&&status(g)==='done'?'<span class="status-tint done" aria-hidden="true"></span>':''}
 function card(g){const glow=covers(g)[0];return `<article class="game" tabindex="-1" aria-label="${esc(name(g))}"><div class="wrap"><div class="glow" style="background-image:url('${glow}')"></div><div class="clip">${img(g)}</div></div></article>`}
@@ -331,6 +341,7 @@ function renderPlaystation(){
  const kind=group===0?trophyKind(g):''
  return `<article class="psbox" ${kind?'data-award="'+kind+'"':''} data-i="${i}" tabindex="-1" aria-label="${esc(g.name)}">
  <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i<10?'eager':'lazy'}">
+ ${kind==='platinum'?'<span class="psfoil" aria-hidden="true"></span>':''}
  <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}</article>`}).join('')||'<button id="clearPS" style="grid-column:1/-1">Brak wyników · Wyczyść filtry</button>'
  updateAwards()
  if(!current.length){findPS('#clearPS').onclick=resetPS;return}
@@ -363,7 +374,16 @@ tools[0].onclick=()=>{
 // Touch selection uses click so scrolling over a cover never selects it.
 shelf.onclick=e=>choose(e.target.closest('.psbox'))
 grid.onclick=e=>markSteam(e.target.closest('.game'))
-shelf.onpointermove=e=>{if(e.pointerType==='mouse')choose(e.target.closest('.psbox'))}
+const foilMotion=matchMedia('(any-hover:hover) and (prefers-reduced-motion:no-preference)')
+shelf.onpointermove=e=>{
+ if(e.pointerType!=='mouse')return
+ const card=e.target.closest('.psbox')
+ choose(card)
+ if(!psTrophyMode||card?.dataset.award!=='platinum'||!foilMotion.matches)return
+ const rect=card.getBoundingClientRect(),foil=card.querySelector('.psfoil')
+ foil.style.setProperty('--fx',((e.clientX-rect.left)/rect.width-.5)*38+'%')
+ foil.style.setProperty('--fy',((e.clientY-rect.top)/rect.height-.5)*34+'%')
+}
 shelf.onfocusin=e=>choose(e.target.closest('.psbox'))
 document.addEventListener('keydown',e=>{
  if(ps.hidden||e.altKey||e.ctrlKey||e.metaKey)return
