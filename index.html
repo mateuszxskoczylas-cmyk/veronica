@@ -215,13 +215,6 @@
 				display: grid;
 				grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
 				gap: var(--gap);
-				animation: psin 0.32s var(--motion);
-			}
-			@keyframes psin {
-				from {
-					opacity: 0;
-					transform: translateY(0.6vw);
-				}
 			}
 			#pslib .psbox {
 				cursor: default;
@@ -792,6 +785,185 @@
 					filter: drop-shadow(0 4px 3px #000b) drop-shadow(0 0 5px #8dfaff);
 				}
 			}
+			#pslib .psbox {
+				cursor: pointer;
+				background: transparent;
+				perspective: 900px;
+				container-type: inline-size;
+			}
+			.psbox[data-award="gold"] {
+				--rim: linear-gradient(
+					125deg,
+					#925018,
+					#ffe494 16%,
+					#c88a37 35%,
+					#fff5ba 54%,
+					#b47421 68%,
+					#ffda75 89%,
+					#b37222
+				);
+			}
+			.psbox.selected::after {
+				opacity: 0;
+			}
+			.psbox:focus-visible::after {
+				opacity: 1;
+			}
+			.psbox[aria-pressed="true"] {
+				z-index: 3;
+			}
+			.turn,
+			.front,
+			.reverse {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+			}
+			.turn {
+				transform-style: preserve-3d;
+				transition: transform 0.64s cubic-bezier(0.36, 0.03, 0.13, 1);
+			}
+			.psbox[aria-pressed="true"] .turn {
+				transform: rotateY(180deg);
+			}
+			.front,
+			.reverse {
+				-webkit-backface-visibility: hidden;
+				backface-visibility: hidden;
+			}
+			.front {
+				transform: rotateY(0deg);
+				background: #10141c;
+			}
+			.reverse {
+				transform: rotateY(180deg);
+				background: #101625;
+				color: white;
+				overflow: hidden;
+				isolation: isolate;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				padding: 8%;
+				text-shadow: 0 1px 5px #0009;
+				box-shadow: inset 0 0 0 1px #ffffff38;
+			}
+			.reverse .art {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				z-index: -2;
+				transform: scale(1.15);
+			}
+			.reverse:before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background:
+					linear-gradient(#05091299, #05091255 27%, #060b15ee 69%, #040810),
+					radial-gradient(at top left, var(--halo, #66779944), transparent 74%);
+			}
+			.backtop,
+			.backfoot {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 3%;
+				font: 600 5cqw/1.25 system-ui;
+				font-variant-numeric: tabular-nums;
+			}
+			.backtop {
+				font-size: 4.7cqw;
+				text-transform: uppercase;
+				letter-spacing: 0.09em;
+				color: #dce7ff;
+			}
+			[data-award="platinum"] .backtop {
+				color: #abedff;
+			}
+			[data-award="gold"] .backtop {
+				color: #ffe09a;
+			}
+			.backtop img {
+				height: 16cqw;
+			}
+			.backtitle {
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+				font: 600 8cqw/1.09 system-ui;
+				letter-spacing: -0.03em;
+				overflow-wrap: anywhere;
+			}
+			.backfoot {
+				border-top: 1px solid #ffffff47;
+				padding-top: 5%;
+				margin-top: 7%;
+				color: #dfebff;
+			}
+			@media (max-width: 510px) {
+				.backfoot {
+					font-size: 7.6cqw;
+				}
+				.backtop {
+					font-size: 6cqw;
+					letter-spacing: 0;
+				}
+				.backtitle {
+					font-size: 9.6cqw;
+				}
+				.backfoot .unit {
+					display: none;
+				}
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				.pslist.entering .psbox {
+					animation: deal 0.45s cubic-bezier(0.2, 0.72, 0.23, 1) var(--delay) backwards;
+				}
+				@keyframes deal {
+					from {
+						opacity: 0;
+						transform: translateY(16px) scale(0.96);
+					}
+					to {
+						opacity: 1;
+						transform: none;
+					}
+				}
+				.psbox[data-award="gold"] .front:after {
+					content: "";
+					position: absolute;
+					inset: 1px;
+					opacity: 0;
+					transition: opacity 0.32s;
+					background: linear-gradient(
+						120deg,
+						transparent 24%,
+						#ffcb6315 39%,
+						#ffedb856 48%,
+						#ffcd6d23 54%,
+						transparent 71%
+					);
+					background-size: 230% 100%;
+				}
+				.psbox[data-award="gold"]:hover .front:after {
+					animation: gilt 0.85s ease-out;
+					opacity: 1;
+					background-position: 100% 0;
+				}
+				@keyframes gilt {
+					from {
+						background-position: 0 0;
+					}
+					to {
+						background-position: 100% 0;
+					}
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -830,7 +1002,7 @@
 		<script src="games.js"></script>
 		<script src="library-data.js"></script>
 		<script src="playstation-games.js"></script>
-		<script src="library-config.js?v=always-awards"></script>
+		<script src="library-config.js?v=foil-flip"></script>
 		<script>
 			(() => {
 				const grid = document.getElementById("grid"),
@@ -1062,17 +1234,66 @@
 						});
 					}
 				}
+				const records = {
+					"007 First Light": ["38/38", "15.12.2026"],
+					"Alan Wake 2": ["70/89", "27.01.2024"],
+					"Assassin's Creed Mirage": ["51/62", "07.10.2023"],
+					"Baldur's Gate 3": ["34/55"],
+					"Clair Obscur: Expedition 33": ["0/56"],
+					"Cyberpunk 2077": ["58/58", "21.02.2024"],
+					"Dead Island 2": ["46/60"],
+					"Dead Space": ["33/48"],
+					"Death Stranding": ["22/63"],
+					"Death Stranding 2: On the Beach": ["47/55"],
+					"Elden Ring": ["42/42", "07.08.2024"],
+					"Ghost of Yōtei": ["54/85", "07.10.2025"],
+					"God of War Ragnarök": ["48/48", "11.12.2022"],
+					"Grand Theft Auto V": ["78/78", "30.12.2023"],
+					"Grand Theft Auto VI": ["47/55"],
+					"Hogwarts Legacy": ["46/46", "27.10.2023"],
+					"Kingdom Come: Deliverance II Royal Edition": ["0/84"],
+					"LEGO Star Wars: The Skywalker Saga": ["46/46", "24.06.2022"],
+					"Marvel's Spider-Man 2": ["43/43", "24.10.2023"],
+					"Marvel's Wolverine": ["32/42"],
+					"Mortal Kombat 1": ["39/51"],
+					"Red Dead Redemption 2": ["33/52"],
+					"Resident Evil 2 Remake": ["45/45", "07.06.2024"],
+					"Resident Evil 3 Remake": ["33/33", "10.06.2024"],
+					"Resident Evil 4 Remake": ["47/47", "18.06.2024"],
+					"Resident Evil 7: Biohazard Gold Edition": ["29/59"],
+					"Resident Evil Requiem": ["38/50"],
+					"Resident Evil Village": ["57/57", "20.01.2024"],
+					"Silent Hill 2": ["23/44"],
+					"STAR WARS Jedi: Ocalały": ["11/54"],
+					"Stellar Blade": ["39/45"],
+					"The Last of Us Part I": ["29/29", "11.09.2022"],
+					"The Last of Us Part II Remastered": ["41/45", "19.01.2024"],
+					"UNCHARTED: Kolekcja Dziedzictwo Złodziei": ["101/101", "30.06.2022"],
+					"Wiedźmin 3: Dziki Gon": ["76/79"],
+				};
+
+				function reverse(g, kind, i) {
+					const [count, date] = records[g.name] || [];
+					const badge = kind === "platinum" ? "Platyna" : kind === "gold" ? "Fabuła ukończona" : "PlayStation";
+					const number = "#" + String(i + 1).padStart(3, "0");
+					return `<span class="reverse" aria-hidden="true">
+ <img class="art" alt="" loading="lazy" src="${esc(g.cover)}">
+ <span class="backtop">${badge}${kind ? '<img alt="" src="' + awardImages[kind] + '">' : ""}</span>
+ <span><span class="backtitle">${esc(g.name)}</span>
+ <span class="backfoot"><span>${count ? '<span class="unit">Trofea </span>' + count : "PlayStation"}</span><span>${date || number}</span></span></span>
+ ${kind ? '<span class="psrim"></span>' : ""}</span>`;
+				}
 				function renderPlaystation() {
 					shelf.innerHTML = playstationGames
 						.map((g, i) => {
 							const kind = trophyKind(g);
 							const label =
 								g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
-							return `<article class="psbox" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}">
+							return `<article class="psbox" role="button" aria-pressed="false" style="--delay:${Math.min(i, 14) * 15 + 80}ms" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}"><span class="turn"><span class="front">
  ${kind === "platinum" ? '<span class="psface">' : ""}
  <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i < 10 ? "eager" : "lazy"}">
  ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
- <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind === "platinum" ? "</span>" : ""}</article>`;
+ <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind === "platinum" ? "</span>" : ""}</span>${reverse(g, kind, i)}</span></article>`;
 						})
 						.join("");
 					choose(shelf.firstElementChild);
@@ -1084,7 +1305,38 @@
 					tabs.lastElementChild.focus();
 				}
 				// Touch selection uses click so scrolling over a cover never selects it.
-				shelf.onclick = (e) => choose(e.target.closest(".psbox"));
+				function flip(card) {
+					if (!card) return;
+					choose(card);
+					const open = card.getAttribute("aria-pressed") !== "true";
+					card.setAttribute("aria-pressed", String(open));
+					const game = playstationGames[Number(card.dataset.i)];
+					const [count, date] = records[game.name] || [];
+					card.setAttribute(
+						"aria-label",
+						[
+							game.name,
+							card.dataset.award === "platinum"
+								? "Platyna"
+								: card.dataset.award === "gold"
+									? "Ukończona fabuła"
+									: "",
+							open && count ? "Trofea " + count : "",
+							open && date,
+						]
+							.filter(Boolean)
+							.join(" — "),
+					);
+				}
+				shelf.onclick = (e) => flip(e.target.closest(".psbox"));
+				document.addEventListener(
+					"library:unlock",
+					() => {
+						shelf.classList.add("entering");
+						setTimeout(() => shelf.classList.remove("entering"), 850);
+					},
+					{ once: true },
+				);
 				grid.onclick = (e) => markSteam(e.target.closest(".game"));
 				const foilMotion = matchMedia("(any-hover:hover) and (prefers-reduced-motion:no-preference)");
 				shelf.onpointermove = (e) => {
@@ -1105,7 +1357,17 @@
 				document.addEventListener("keydown", (e) => {
 					if (ps.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
 					const k = e.key;
-					if (k === "Escape") return back();
+					if (shelf.contains(e.target) && (k === "Enter" || k === " ")) {
+						e.preventDefault();
+						if (!e.repeat) flip(e.target);
+						return;
+					}
+					if (k === "Escape") {
+						const flipped = shelf.querySelectorAll("[aria-pressed=true]");
+						if (!flipped.length) return back();
+						flipped.forEach(flip);
+						return;
+					}
 					if (!k.startsWith("Arrow")) return;
 					e.preventDefault();
 					if (tabs.contains(e.target)) {
