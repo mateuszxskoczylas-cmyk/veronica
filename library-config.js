@@ -63,19 +63,15 @@ window.STEAM_COVERS[393080] = "https://cdn2.steamgriddb.com/grid/a3116fcb0ff7858
   const style = document.createElement('style')
   style.textContent = `
     html:has(#pinGate[open]){overflow:hidden}
-    #pinGate{position:fixed;inset:0;margin:0;padding:0;border:none;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;color:#f6faff;background:radial-gradient(ellipse at 50% 115%,#186eae 0%,#103561 29%,transparent 62%),radial-gradient(ellipse at 75% 0%,#162842,transparent 58%),#040913;font:400 16px "Segoe UI",system-ui,sans-serif;transition:opacity .32s ease}
+    #pinGate{position:fixed;inset:0;margin:0;padding:0;border:none;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;color:#f6faff;background:#070a10;font:400 16px "Segoe UI",system-ui,sans-serif;transition:opacity .32s ease}
     #pinGate::backdrop{background:transparent}
     #pinGate .stage{position:relative;min-height:100%;display:grid;place-items:center;overflow:hidden;padding:32px 0;isolation:isolate}
-    #pinGate .stage:before,#pinGate .stage:after{content:"";position:absolute;z-index:-1;width:165%;height:84%;top:78%;left:-24%;border-radius:50%;border-top:1px solid #a6eaff55;box-shadow:0 -8px 55px #39aaff22,inset 0 16px 70px #74cbff22;transform:rotate(-9deg)}
-    #pinGate .stage:after{transform:rotate(11deg);left:-47%;top:76%;border-color:#dbeaff38}
     #pinGate .entry{text-align:center;animation:pinIn .45s ease-out;transition:transform .32s ease}
-    #pinGate .brand{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.24em;font-size:clamp(12px,1vw,20px);font-weight:700}
-    #pinGate svg{width:2.6em;filter:drop-shadow(0 0 14px #72cfff50)}
-    #pinGate h1{font-size:clamp(26px,2.4vw,48px);font-weight:400;letter-spacing:-.03em;margin:clamp(24px,5vh,64px) 0 26px}
+    #pinGate h1{font:400 clamp(18px,1.4vw,27px) system-ui;letter-spacing:.04em;margin:0 0 22px;color:#e2e8f4}
     #pinGate .code{position:relative;display:flex;gap:clamp(8px,1vw,18px)}
     #pinGate input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:20px;z-index:1}
-    #pinGate i{width:min(17vw,clamp(58px,4.7vw,100px));aspect-ratio: .88;border-radius:20%;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff18,#ffffff06);box-shadow:inset 0 0 0 1px #ffffff30;transition:transform .2s,box-shadow .2s,background .2s}
-    #pinGate .code:focus-within i.next{transform:translateY(-3px);background:#69baff23;box-shadow:inset 0 0 0 2px #adf1ff,0 0 24px #48baff40}
+    #pinGate i{width:min(17vw,clamp(58px,4.7vw,100px));aspect-ratio: .88;border-radius:14px;display:grid;place-items:center;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff30;transition:transform .2s,box-shadow .2s,background .2s}
+    #pinGate .code:focus-within i.next{background:#69baff23;box-shadow:inset 0 0 0 2px #adf1ff,0 0 16px #48baff16}
     #pinGate i:before{content:"";width:10%;aspect-ratio:1;border-radius:50%;background:#c2d6fa55;transition:transform .18s ease-out,background .18s}
     #pinGate i.filled:before{transform:scale(2.5);background:white;box-shadow:0 0 6px #93e8ff77}
     #pinGate .notice{height:24px;margin-top:20px;color:#ffb6bf;font-size:15px}
@@ -92,7 +88,6 @@ window.STEAM_COVERS[393080] = "https://cdn2.steamgriddb.com/grid/a3116fcb0ff7858
   gate.id='pinGate'
   gate.setAttribute('aria-labelledby','pinTitle')
   gate.innerHTML=`<div class="stage"><div class="entry">
-    <div class="brand"><svg viewBox="0 0 48 40" aria-hidden="true"><path fill="#f3faff" d="M0 2h13l11 20L35 2h13L27 39h-6Z"/><path fill="#69dcff" d="M17 2h14l-7 12Z"/></svg>VERONICA</div>
     <h1 id="pinTitle">Wpisz PIN</h1>
     <div class="code">
       <input type="password" inputmode="numeric" autocomplete="off" aria-label="Czterocyfrowy PIN" autofocus>
@@ -122,6 +117,7 @@ window.STEAM_COVERS[393080] = "https://cdn2.steamgriddb.com/grid/a3116fcb0ff7858
     input.value=''
     if(ok){
       gate.classList.add('done')
+      document.dispatchEvent(new Event("library:unlock"))
       setTimeout(()=>{
         gate.close()
         gate.remove()
