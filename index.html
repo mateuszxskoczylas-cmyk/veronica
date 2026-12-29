@@ -142,16 +142,6 @@
 				object-fit: cover;
 				display: block;
 			}
-
-			#pslib #psClock {
-				margin-left: auto;
-				color: #a7eaff;
-				font:
-					500 clamp(15px, 1.35vw, 32px)/1.4 "Segoe UI",
-					sans-serif;
-				font-variant-numeric: tabular-nums;
-				padding: 6px 0;
-			}
 			.psbox[data-award="platinum"] {
 				--rim: linear-gradient(130deg, #5b9aff, #cdfbff 22%, #318afb 49%, #74edff 74%, #3775ef);
 				--halo: #349aff66;
@@ -207,28 +197,11 @@
 					sans-serif;
 				position: relative;
 				min-height: 100vh;
-				padding: 1vw 8.15vw 7vw;
+				padding: max(66px, 4.4vw) 3.08vw 5vw;
 				isolation: isolate;
 				--gap: 1.12vw;
 				--cols: 6;
 				--motion: cubic-bezier(0.2, 0.72, 0.24, 1);
-			}
-			#pslib button {
-				background: none;
-				border: none;
-				padding: 0;
-				cursor: pointer;
-				font: inherit;
-				color: inherit;
-			}
-			#pslib button:focus-visible {
-				outline: 2px solid white;
-				outline-offset: 3px;
-			}
-			#pslib svg {
-				display: block;
-				width: 100%;
-				height: 100%;
 			}
 			#pslib canvas {
 				position: fixed;
@@ -237,58 +210,6 @@
 				height: 100%;
 				z-index: -1;
 				pointer-events: none;
-			}
-			#pslib header,
-			.psnav,
-			.psmeta,
-			.pstools {
-				display: flex;
-				align-items: center;
-			}
-			#pslib header {
-				height: 4.16vw;
-				font-size: 1.58vw;
-			}
-			.psnav {
-				margin-top: 0.62vw;
-				gap: 3.3vw;
-				height: 2.35vw;
-				font-size: 1.56vw;
-				color: #74747d;
-			}
-			#pslib .psnav button {
-				transition: color 0.22s;
-			}
-			#pslib button:is([aria-pressed="true"], :hover, :focus-visible) {
-				color: #fff;
-			}
-			.psmeta {
-				margin: 3.75vw 0 1.3vw;
-				justify-content: space-between;
-				color: #c5c5ce;
-				height: 1.6vw;
-			}
-			.pstools {
-				position: absolute;
-				top: 14.78vw;
-				left: 2.68vw;
-				flex-direction: column;
-				gap: 1.62vw;
-			}
-			#pslib .pstools button {
-				background: #111216;
-				border-radius: 50%;
-				width: 3.78vw;
-				height: 3.78vw;
-				padding: 0.82vw;
-				transition:
-					background 0.16s,
-					transform 0.16s;
-			}
-			#pslib .pstools button:is(:hover, :focus-visible, [aria-pressed="true"]) {
-				background: #e8e8ed;
-				color: #111;
-				transform: scale(1.05);
 			}
 			.pslist {
 				display: grid;
@@ -372,39 +293,6 @@
 			}
 			.psbox.selected {
 				z-index: 2;
-			}
-			#pslib dialog {
-				margin: auto;
-				background: #18191ff7;
-				color: white;
-				border: 1px solid #ffffff20;
-				border-radius: 12px;
-				padding: 1.5em;
-				width: min(90vw, 28em);
-				font-size: max(16px, 1.3vw);
-				box-shadow: 0 20px 70px #0009;
-				animation: psin 0.2s var(--motion);
-			}
-			#pslib dialog::backdrop {
-				background: #0009;
-				backdrop-filter: blur(8px);
-			}
-			#pslib dialog button,
-			#pslib input {
-				display: block;
-				width: 100%;
-				padding: 0.65em;
-				text-align: left;
-				border-radius: 5px;
-			}
-			#pslib dialog button:hover,
-			#pslib dialog button:focus {
-				background: #ffffff21;
-			}
-			#pslib input {
-				background: #090a0e;
-				border: 1px solid #888;
-				color: white;
 			}
 			@media (prefers-reduced-motion: reduce) {
 				#pslib *,
@@ -525,8 +413,9 @@
 				height: 21px;
 				fill: white;
 			}
-			#pslib header {
-				padding-left: max(0px, 112px - 8.15vw);
+			.console #tabs {
+				left: 3.08vw;
+				position: absolute;
 			}
 			#grid.grid {
 				--n: 9;
@@ -541,7 +430,6 @@
 				z-index: 1;
 				scroll-margin: calc(65px + 2vw) 0 4vw;
 			}
-
 			#grid .glow {
 				opacity: 0;
 				filter: blur(1.75vw) saturate(1.35);
@@ -628,6 +516,9 @@
 					background: #171c25;
 					overflow: visible;
 				}
+				.console #tabs {
+					left: var(--left);
+				}
 				#tabs button,
 				#tabs:before {
 					width: 45px;
@@ -641,6 +532,7 @@
 					padding: 0 var(--right) var(--bottom) var(--left);
 				}
 				#pslib {
+					padding-top: calc(70px + var(--top));
 					--cols: 5;
 					--gap: 16px;
 					font:
@@ -649,7 +541,6 @@
 						sans-serif;
 					min-height: 100dvh;
 				}
-				#pslib header,
 				.shell .topbar {
 					position: sticky;
 					top: 0;
@@ -663,7 +554,6 @@
 						500 clamp(15px, 3.8vw, 20px)/1.2 system-ui,
 						sans-serif;
 				}
-				#pslib #psClock,
 				.shell #clock {
 					font:
 						500 17px/1.2 system-ui,
@@ -672,86 +562,12 @@
 					min-height: 44px;
 					font-variant-numeric: tabular-nums;
 				}
-				#pslib .psnav {
-					height: 48px;
-					margin: 0;
-					gap: 24px;
-					padding: 0;
-					overflow: visible;
-					font-size: 16px;
-					color: #a1a5b2;
-					border-bottom: 1px solid #ffffff1a;
-				}
-				#pslib .psnav button {
-					height: 100%;
-					position: relative;
-				}
-				.psnav button[aria-pressed="true"]:after {
-					content: "";
-					position: absolute;
-					inset: auto 0 -1px;
-					height: 2px;
-					background: #a0dbff;
-					border-radius: 4px;
-				}
-				#pslib .pstools {
-					position: static;
-					float: right;
-					flex-direction: row;
-					gap: 6px;
-					margin: 6px 0;
-				}
-				#pslib .pstools button {
-					height: 44px;
-					width: 44px;
-					padding: 11px;
-					background: #141922;
-				}
-				#pslib .psmeta {
-					margin: 0 100px 0 0;
-					height: 56px;
-					gap: 12px;
-					font-size: 14px;
-					color: #c3cad6;
-				}
-				#pscount {
-					overflow: hidden;
-					text-overflow: ellipsis;
-					white-space: nowrap;
-					min-width: 0;
-					text-align: left;
-					height: 44px;
-				}
-				#pssort {
-					flex: none;
-					height: 44px;
-				}
-				.pslist {
-					clear: both;
-				}
-				#pslib .psbox {
-					scroll-margin: calc(76px + var(--top)) 0 18px;
-				}
 				.psbox:after {
 					inset: -4px;
 					border-radius: 4px;
 				}
 				.pscaption span {
 					overflow-wrap: anywhere;
-				}
-				#pslib dialog {
-					padding: 16px;
-					width: min(92vw, 400px);
-					background: #121822;
-				}
-				#pslib dialog button,
-				#pslib dialog input {
-					min-height: 48px;
-					font-size: 16px;
-				}
-				#pslib dialog #psclose {
-					border-top: 1px solid #ffffff20;
-					color: #aedcff;
 				}
 				.shell .topbar {
 					display: flex;
@@ -806,12 +622,6 @@
 					--cols: 3;
 					--gap: 14px;
 				}
-				#pslib header {
-					padding-left: calc(var(--left) + 108px);
-				}
-				#pslib .psmeta {
-					justify-content: flex-start;
-				}
 				.shell .topbar {
 					display: grid;
 					grid-template-columns: 1fr auto;
@@ -856,26 +666,8 @@
 				#grid.grid {
 					--n: 3;
 				}
-				#pslib .psnav {
-					font-size: 15px;
-					gap: 20px;
-				}
-				#pssort {
-					display: none;
-				}
-			}
-			@media (max-width: 355px) {
-				#pslib header {
-					font-size: 13px;
-					padding-left: calc(var(--left) + 101px);
-				}
-				#pslib #psClock {
-					font-size: 15px;
-					min-width: 44px;
-				}
 			}
 			@media (max-height: 500px) and (orientation: landscape) and (max-width: 1024px) {
-				#pslib header,
 				.shell .topbar {
 					position: relative;
 				}
@@ -895,52 +687,13 @@
 				#pslib {
 					font-size: 2.9vw;
 				}
-				#pslib header {
-					height: calc(13vw + var(--top));
-					font-size: 3.6vw;
-					padding-left: 28vw;
+				#pslib {
+					padding-top: calc(14vw + var(--top));
 				}
 				.console #tabs {
 					top: calc(6.5vw + var(--top));
 					transform: translateY(-50%) scale(1.55);
 					transform-origin: left center;
-				}
-				#pslib #psClock {
-					font-size: 3.5vw;
-					height: 9vw;
-				}
-				#pslib .psnav {
-					font-size: 3.3vw;
-					height: 10vw;
-					gap: 5vw;
-				}
-				#pslib .psmeta {
-					font-size: 3vw;
-					height: 12vw;
-					margin-right: 22vw;
-				}
-				#pslib .pstools {
-					gap: 1vw;
-					margin: 1.5vw 0;
-				}
-				#pslib .pstools button {
-					height: 9vw;
-					width: 9vw;
-					padding: 2.25vw;
-				}
-				#pslib #pssort {
-					display: none;
-				}
-				#pslib .psbox {
-					scroll-margin-top: calc(15vw + var(--top));
-				}
-				#pslib dialog {
-					width: 85vw;
-					font-size: 3.5vw;
-				}
-				#pslib dialog button,
-				#pslib dialog input {
-					font-size: inherit;
 				}
 			}
 			.psfoil {
@@ -1089,7 +842,6 @@
 				const byName = (a, b) => a.name.localeCompare(b.name, "pl", { sensitivity: "base" });
 				const games = window.STEAM_GAMES.filter((g) => !hidden.has(g.appid)).sort(byName);
 				const playstationGames = window.PLAYSTATION_GAMES.slice().sort(byName);
-				const playstationWishlist = window.PLAYSTATION_WISHLIST.slice().sort(byName);
 				const esc = (s) =>
 					String(s).replace(
 						/[&<>"']/g,
@@ -1271,20 +1023,10 @@
 				ps.id = "pslib";
 				ps.hidden = true;
 				document.body.append(ps);
-				const glyph = (d) => '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">' + d + "</svg>";
 				ps.innerHTML = `<canvas aria-hidden="true" width="1920" height="1080"></canvas>
-<header>Biblioteka gier<time id="psClock"></time></header>
-<nav class="psnav" aria-label="Kolekcja PlayStation"></nav>
-<aside class="pstools">
-<button title="Szukaj" aria-label="Szukaj">${glyph('<g fill="none" stroke="currentColor" stroke-width="3.3"><circle cx="13" cy="13" r="9"/><path d="M20 20l9 9"/></g>')}</button>
-<button title="Sortuj" aria-label="Sortuj">${glyph('<path d="M6 4h4v15h5L8 30 1 19h5zm8 1h16v3H14zm0 7h16v3H14zm3 7h12v3H17z"/>')}</button>
-</aside>
-<div class="psmeta"><button id="pscount" aria-live="polite"></button><button id="pssort"></button></div>
-<section class="pslist" aria-label="Gry"></section><dialog aria-label="Opcje biblioteki"></dialog>`;
+<section class="pslist" aria-label="Gry PlayStation"></section>`;
 				const findPS = (s) => ps.querySelector(s),
-					shelf = findPS(".pslist"),
-					panel = findPS("dialog"),
-					tools = ps.querySelectorAll("aside button");
+					shelf = findPS(".pslist");
 				const ctx = findPS("canvas").getContext("2d");
 				let seed = 17;
 				function rand() {
@@ -1301,15 +1043,6 @@
 						ctx.fillRect(x, y, rand() * 1.5, 1);
 					}
 				}
-				let group = 0,
-					order = 0,
-					query = "",
-					chosen = "",
-					current = [];
-				const groups = ["Moja kolekcja", "Lista życzeń"],
-					orders = ["Nazwa A–Z", "Nazwa Z–A"];
-				const nav = findPS(".psnav");
-				nav.innerHTML = groups.map((s) => "<button>" + s + "</button>").join("");
 				function choose(el, focus = false) {
 					if (!el) return;
 					const prev = shelf.querySelector(".selected");
@@ -1320,7 +1053,6 @@
 						}
 						el.classList.add("selected");
 						el.tabIndex = 0;
-						chosen = current[+el.dataset.i].name;
 					}
 					if (focus) {
 						el.focus({ preventScroll: true });
@@ -1330,107 +1062,27 @@
 						});
 					}
 				}
-				const psClock = findPS("#psClock");
 				function renderPlaystation() {
-					current = (group === 1 ? playstationWishlist : playstationGames).filter((g) =>
-						g.name.toLocaleLowerCase("pl").includes(query.trim().toLocaleLowerCase("pl")),
-					);
-					if (order === 1) current.reverse();
-					psClock.hidden = group !== 0;
-					Array.from(nav.children).forEach((b, i) => b.setAttribute("aria-pressed", i === group));
-					tools[0].setAttribute("aria-pressed", !!query);
-					findPS("#pscount").textContent =
-						"Wszystkie" + ": " + current.length + (query ? " · „" + query.slice(0, 18) + "” ×" : "");
-					findPS("#pssort").textContent = "Sortuj: " + orders[order];
-					shelf.innerHTML =
-						current
-							.map((g, i) => {
-								const kind = group === 0 ? trophyKind(g) : "";
-								const label =
-									g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
-								return `<article class="psbox" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}">
+					shelf.innerHTML = playstationGames
+						.map((g, i) => {
+							const kind = trophyKind(g);
+							const label =
+								g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
+							return `<article class="psbox" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}">
  ${kind === "platinum" ? '<span class="psface">' : ""}
  <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i < 10 ? "eager" : "lazy"}">
  ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
  <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind === "platinum" ? "</span>" : ""}</article>`;
-							})
-							.join("") || '<button id="clearPS" style="grid-column:1/-1">Brak wyników · Wyczyść filtry</button>';
-					if (!current.length) {
-						findPS("#clearPS").onclick = resetPS;
-						return;
-					}
-					choose(
-						shelf.children[
-							Math.max(
-								0,
-								current.findIndex((g) => g.name === chosen),
-							)
-						],
-					);
-				}
-				function resetPS() {
-					query = "";
-					renderPlaystation();
+						})
+						.join("");
+					choose(shelf.firstElementChild);
 				}
 				function back() {
-					if (panel.open) panel.close();
 					active = "all";
 					render();
 					scrollTo(0, 0);
 					tabs.lastElementChild.focus();
 				}
-				Array.from(nav.children).forEach(
-					(b, i) =>
-						(b.onclick = () => {
-							group = i;
-							chosen = "";
-							resetPS();
-						}),
-				);
-				function modal(html) {
-					panel.innerHTML = html + '<button id="psclose">Wróć</button>';
-					findPS("#psclose").onclick = () => panel.close();
-					panel.showModal();
-				}
-				panel.onclick = (e) => {
-					if (e.target === panel) panel.close();
-				};
-				function menu(items, value, apply) {
-					modal(
-						items
-							.map((s, i) => '<button data-opt="' + i + '">' + (value === i ? "✓ " : "") + s + "</button>")
-							.join(""),
-					);
-					panel.querySelectorAll("[data-opt]").forEach(
-						(b, i) =>
-							(b.onclick = () => {
-								panel.close();
-								apply(i);
-								renderPlaystation();
-							}),
-					);
-					panel.children[value].focus();
-				}
-				tools[1].onclick = findPS("#pssort").onclick = () => menu(orders, order, (i) => (order = i));
-				findPS("#pscount").onclick = resetPS;
-				tools[0].onclick = () => {
-					modal(
-						'<form><input type="search" maxlength="70" placeholder="Szukaj gier…" aria-label="Szukaj gier"><button>Gotowe</button></form>',
-					);
-					const input = findPS("input");
-					input.value = query;
-					input.focus();
-					input.select();
-					input.oninput = () => {
-						query = input.value;
-						renderPlaystation();
-					};
-					findPS("form").onsubmit = (e) => {
-						e.preventDefault();
-						panel.close();
-						choose(findPS(".selected"), true);
-					};
-				};
 				// Touch selection uses click so scrolling over a cover never selects it.
 				shelf.onclick = (e) => choose(e.target.closest(".psbox"));
 				grid.onclick = (e) => markSteam(e.target.closest(".game"));
@@ -1453,52 +1105,24 @@
 				document.addEventListener("keydown", (e) => {
 					if (ps.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
 					const k = e.key;
-					if (panel.open) {
-						if (["ArrowUp", "ArrowDown"].includes(k) && e.target.tagName === "BUTTON") {
-							e.preventDefault();
-							const opts = [...panel.querySelectorAll("button")];
-							opts[(opts.indexOf(e.target) + (k === "ArrowUp" ? -1 : 1) + opts.length) % opts.length].focus();
-						}
-						return;
-					}
-					if (k === "Escape") {
-						if (query) resetPS();
-						else back();
-						return;
-					}
-					if (k === "/") {
-						e.preventDefault();
-						tools[0].click();
-						return;
-					}
+					if (k === "Escape") return back();
 					if (!k.startsWith("Arrow")) return;
 					e.preventDefault();
-					const delta = k === "ArrowLeft" || k === "ArrowUp" ? -1 : 1;
-					if (nav.contains(e.target)) {
+					if (tabs.contains(e.target)) {
 						if (k === "ArrowDown") choose(findPS(".selected"), true);
-						else if (k === "ArrowUp") tabs.firstElementChild.focus();
-						else
-							nav.children[([...nav.children].indexOf(e.target) + delta + groups.length) % groups.length].focus();
+						if (k === "ArrowLeft") tabs.firstElementChild.focus();
+						if (k === "ArrowRight") tabs.lastElementChild.focus();
 						return;
 					}
-					if ([...tools].includes(e.target)) {
-						if (k === "ArrowRight") choose(findPS(".selected"), true);
-						else if (k === "ArrowUp" && e.target === tools[0]) nav.children[group].focus();
-						else tools[Math.max(0, Math.min(tools.length - 1, [...tools].indexOf(e.target) + delta))].focus();
-						return;
-					}
-					if (!shelf.contains(e.target)) {
-						nav.children[group].focus();
-						return;
-					}
+					const delta = k === "ArrowLeft" || k === "ArrowUp" ? -1 : 1;
 					const cols = +getComputedStyle(shelf).getPropertyValue("--cols"),
 						i = +findPS(".selected")?.dataset.i || 0;
-					if (k === "ArrowUp" && i < cols) return nav.children[group].focus();
-					if (k === "ArrowLeft" && i % cols === 0) return tools[0].focus();
+					if (k === "ArrowUp" && i < cols) return tabs.firstElementChild.focus();
+					if (k === "ArrowLeft" && i % cols === 0) return;
 					if (k === "ArrowRight" && i % cols === cols - 1) return;
 					choose(
 						shelf.children[
-							Math.min(current.length - 1, i + delta * (k === "ArrowUp" || k === "ArrowDown" ? cols : 1))
+							Math.min(playstationGames.length - 1, i + delta * (k === "ArrowUp" || k === "ArrowDown" ? cols : 1))
 						],
 						true,
 					);
@@ -1522,13 +1146,11 @@
 					ps.hidden = !isPlaystation;
 					document.body.classList.toggle("console", isPlaystation);
 					if (isPlaystation) {
-						renderPlaystation();
 						window.scrollTo(0, 0);
 						findPS(".selected")?.focus({ preventScroll: true });
 						return;
 					}
 					search.placeholder = unfinishedOnly ? "Szukaj w nieukończonych…" : "Szukaj gier…";
-
 					const all = list();
 					grid.innerHTML =
 						all.map(card).join("") || '<div class="empty">Brak gier pasujących do wyszukiwania.</div>';
@@ -1539,13 +1161,14 @@
 				}
 				search.oninput = render;
 				function tick() {
-					psClock.textContent = clock.textContent = new Date().toLocaleTimeString("pl-PL", {
+					clock.textContent = new Date().toLocaleTimeString("pl-PL", {
 						hour: "2-digit",
 						minute: "2-digit",
 					});
 				}
 				tick();
 				setInterval(tick, 30000);
+				renderPlaystation();
 				render();
 			})();
 		</script>
