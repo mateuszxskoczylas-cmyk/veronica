@@ -2,8 +2,7 @@
 // Statusy: done = ukonczona, todo = do ukonczenia.
 window.STEAM_HIDDEN_APPIDS = [271590, 739630, 1144200, 377160, 2101960, 2668510, 1259420];
 
-// Wszystkie pozostale gry sa ukonczone (zielona nakladka).
-// Gry ponizej sa do ukonczenia i maja czysta okladke bez kolorowej nakladki.
+// Indywidualne statusy dla filtra Steam.
 window.STEAM_STATUSES = Object.assign(window.STEAM_STATUSES || {}, {
   "4115450": "done",
   "582160": "done",
@@ -18,12 +17,12 @@ window.STEAM_STATUSES = Object.assign(window.STEAM_STATUSES || {}, {
   "3240220": "done",
   "920210": "done",
   "1817070": "done",
-  "1817190": "todo",
+  "1817190": "done",
   "2651280": "done",
   "1174180": "todo",
-  "2638890": "todo",
+  "2638890": "done",
   "1196590": "todo",
-  "1636440": "todo",
+  "1636440": "done",
   "1888930": "done",
   "2531310": "done",
   "3558670": "todo",
@@ -48,32 +47,13 @@ window.STEAM_COVERS[393080] = "https://cdn2.steamgriddb.com/grid/a3116fcb0ff7858
   const profileUrl = "https://steamcommunity.com/id/shinhati4/";
   const avatarUrl = "https://avatars.fastly.steamstatic.com/695c832b5e2b02942a76eff9c17af8d607d51879_full.jpg";
 
-  function applySteamProfile() {
-    const profile = document.querySelector(".profile");
-    const link = profile?.closest("a");
-    const avatar = document.getElementById("avatar");
-    const fallback = document.getElementById("avatarFallback");
-
-    if (link) link.href = profileUrl;
-    if (fallback) fallback.textContent = "S";
-    if (avatar) {
-      if (avatar.getAttribute("src") !== avatarUrl) avatar.src = avatarUrl;
-      avatar.hidden = false;
-      if (fallback) fallback.hidden = true;
-    }
-  }
-
-  applySteamProfile();
-  requestAnimationFrame(applySteamProfile);
-  setTimeout(applySteamProfile, 250);
-  setTimeout(applySteamProfile, 1000);
-
   const avatar = document.getElementById("avatar");
-  if (avatar) {
-    new MutationObserver(() => {
-      if (avatar.getAttribute("src") !== avatarUrl) applySteamProfile();
-    }).observe(avatar, { attributes: true, attributeFilter: ["src"] });
-  }
+  avatar.closest("a").href = profileUrl;
+  avatar.onerror = () => {
+    avatar.remove();
+    document.getElementById("avatarFallback").hidden = false;
+  };
+  avatar.src = avatarUrl;
 })();
 
 // Prosty 4-cyfrowy PIN dostepowy. Po wpisaniu czwartej cyfry sprawdza sie automatycznie.
@@ -160,3 +140,4 @@ window.STEAM_COVERS[393080] = "https://cdn2.steamgriddb.com/grid/a3116fcb0ff7858
   }
   gate.showModal()
 })()
+
