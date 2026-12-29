@@ -918,7 +918,7 @@
 						transform: none;
 					}
 				}
-				.psbox[data-award="gold"] .front:after {
+				.psbox[data-award="gold"] :is(.front, .reverse):after {
 					content: "";
 					position: absolute;
 					inset: 1px;
@@ -934,7 +934,7 @@
 					);
 					background-size: 230% 100%;
 				}
-				.psbox[data-award="gold"]:hover .front:after {
+				.psbox[data-award="gold"]:hover :is(.front, .reverse):after {
 					animation: gilt 0.85s ease-out;
 					opacity: 1;
 					background-position: 100% 0;
@@ -1378,6 +1378,7 @@
 					return `<span class="reverse" aria-hidden="true">
  ${url ? `<img class="art" alt="" loading="lazy" decoding="async" style="object-position:${x}% center" src="${esc(url)}">` : ""}
  ${kind ? `<span class="crest"><img alt="" src="${awardImages[kind]}"></span><span class="psrim"></span>` : ""}
+ ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
  <span class="backtitle">${esc(title)}</span></span>`;
 				}
 				function renderPlaystation() {
@@ -1386,11 +1387,10 @@
 							const kind = trophyKind(g);
 							const label =
 								g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
-							return `<article class="psbox" role="button" aria-pressed="false" style="--delay:${Math.min(i, 14) * 15 + 80}ms" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}"><span class="turn"><span class="front">
- ${kind === "platinum" ? '<span class="psface">' : ""}
+							return `<article class="psbox" role="button" aria-pressed="false" style="--delay:${Math.min(i, 14) * 15 + 80}ms" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}">${kind === "platinum" ? '<span class="psface">' : ""}<span class="turn"><span class="front">
  <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i < 10 ? "eager" : "lazy"}">
  ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
- <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind === "platinum" ? "</span>" : ""}</span>${reverse(g, kind)}</span></article>`;
+ <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}</span>${reverse(g, kind)}</span>${kind === "platinum" ? "</span>" : ""}</article>`;
 						})
 						.join("");
 					choose(shelf.firstElementChild);
