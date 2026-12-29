@@ -714,11 +714,6 @@
 				.psbox:hover .psface {
 					transform: perspective(740px) rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg)) scale(1.055);
 					transition-duration: 0.16s, 0.22s;
-					box-shadow:
-						0 2px 0 #b6dcff,
-						0 4px 0 #496ec2,
-						0 16px 27px #000b,
-						0 0 19px #4baaff77;
 					--rim: linear-gradient(
 						125deg,
 						#759bff,
@@ -729,6 +724,38 @@
 						#55cfff 85%,
 						#afacff
 					);
+				}
+				.psbox[data-award="platinum"]:hover :is(.front, .reverse) {
+					box-shadow: 0 0 16px #4baaff44;
+				}
+			}
+			#holoToggle {
+				position: absolute;
+				z-index: 140;
+				right: var(--right, 3vw);
+				top: calc(var(--top, 0px) + 32px);
+				transform: translateY(-50%);
+				border-radius: 24px;
+				padding: 0 15px;
+				height: 42px;
+				border: 1px solid #ffffff20;
+				background: #171c25;
+				color: #cad4e4;
+				font: 500 14px system-ui;
+			}
+			#holoToggle[aria-pressed="true"] {
+				color: #ccfaff;
+				border-color: #85ddff88;
+				background: linear-gradient(115deg, #18374d, #332e58);
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				.motion .psfoil {
+					opacity: var(--shine);
+					transition: opacity 0.15s;
+				}
+				.motion .psfoil::before,
+				.motion .psfoil::after {
+					transition-duration: 80ms;
 				}
 				.psfoil {
 					display: block;
@@ -1418,6 +1445,84 @@
 					{ once: true },
 				);
 				grid.onclick = (e) => markSteam(e.target.closest(".game"));
+				if (
+					navigator.maxTouchPoints &&
+					window.DeviceOrientationEvent &&
+					!matchMedia("(prefers-reduced-motion: reduce)").matches
+				) {
+					const toggle = document.createElement("button");
+					toggle.id = "holoToggle";
+					toggle.type = "button";
+					toggle.textContent = "✧ Holo";
+					toggle.setAttribute("aria-label", "Steruj hologramem przechyłem telefonu");
+					toggle.setAttribute("aria-pressed", "false");
+					ps.append(toggle);
+					let origin,
+						frame,
+						timeout,
+						active = false,
+						x = 0,
+						y = 0;
+					function stop(message) {
+						active = false;
+						window.removeEventListener("deviceorientation", move);
+						cancelAnimationFrame(frame);
+						frame = 0;
+						clearTimeout(timeout);
+						origin = null;
+						shelf.classList.remove("motion");
+						toggle.setAttribute("aria-pressed", "false");
+						toggle.textContent = message || "✧ Holo";
+					}
+					function move(e) {
+						if (!active || document.hidden || ps.hidden || !Number.isFinite(e.beta) || !Number.isFinite(e.gamma))
+							return;
+						clearTimeout(timeout);
+						const angle = window.screen.orientation?.angle ?? window.orientation ?? 0;
+						if (!origin || origin.angle !== angle) origin = { angle, b: e.beta, g: e.gamma };
+						const dx = e.gamma - origin.g,
+							dy = e.beta - origin.b;
+						if (Math.abs(dx) > 100 || Math.abs(dy) > 180) {
+							origin = null;
+							return;
+						}
+						const a = (angle * Math.PI) / 180;
+						const limit = (v) => Math.max(-1, Math.min(1, v / 22));
+						x = limit(dx * Math.cos(a) + dy * Math.sin(a));
+						y = limit(dy * Math.cos(a) - dx * Math.sin(a));
+						if (!frame)
+							frame = requestAnimationFrame(() => {
+								frame = 0;
+								shelf.style.setProperty("--fx", x * 28 + "%");
+								shelf.style.setProperty("--fy", y * 24 + "%");
+								shelf.style.setProperty("--shine", 0.17 + 0.24 * Math.min(1, Math.hypot(x, y)));
+								shelf.classList.add("motion");
+							});
+					}
+					toggle.onclick = async () => {
+						if (active) return stop();
+						try {
+							if (
+								typeof DeviceOrientationEvent.requestPermission === "function" &&
+								(await DeviceOrientationEvent.requestPermission()) !== "granted"
+							)
+								return stop("Brak zgody");
+							active = true;
+							toggle.textContent = "✦ Holo";
+							toggle.setAttribute("aria-pressed", "true");
+							timeout = setTimeout(() => stop("Brak sygnału"), 5000);
+							window.addEventListener("deviceorientation", move);
+						} catch {
+							stop("Brak dostępu");
+						}
+					};
+					document.addEventListener("visibilitychange", () => {
+						origin = null;
+					});
+					new MutationObserver(() => {
+						if (ps.hidden && active) stop();
+					}).observe(ps, { attributes: true, attributeFilter: ["hidden"] });
+				}
 				const foilMotion = matchMedia("(any-hover:hover) and (prefers-reduced-motion:no-preference)");
 				shelf.onpointermove = (e) => {
 					if (e.pointerType !== "mouse") return;
