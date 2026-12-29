@@ -835,90 +835,74 @@
 				transform: rotateY(0deg);
 				background: #10141c;
 			}
+
 			.reverse {
 				transform: rotateY(180deg);
-				background: #101625;
-				color: white;
 				overflow: hidden;
 				isolation: isolate;
+				color: #fff;
+				background: radial-gradient(ellipse at top, var(--halo, #405069), transparent 90%), #080c15;
 				display: flex;
 				flex-direction: column;
-				justify-content: space-between;
-				padding: 8%;
-				text-shadow: 0 1px 5px #0009;
-				box-shadow: inset 0 0 0 1px #ffffff38;
+				justify-content: flex-end;
+				align-items: center;
+				padding: 7%;
+				text-align: center;
+				text-shadow: 0 1px 5px #000;
 			}
-			.reverse .art {
+			.reverse .art,
+			.reverse:before {
 				position: absolute;
 				inset: 0;
 				width: 100%;
 				height: 100%;
 				object-fit: cover;
 				z-index: -2;
-				transform: scale(1.15);
 			}
 			.reverse:before {
 				content: "";
-				position: absolute;
-				inset: 0;
 				z-index: -1;
 				background:
-					linear-gradient(#05091299, #05091255 27%, #060b15ee 69%, #040810),
-					radial-gradient(at top left, var(--halo, #66779944), transparent 74%);
+					linear-gradient(transparent 32%, #03081440 49%, #040913db 83%, #020611fa),
+					radial-gradient(ellipse at 50% 28%, transparent 42%, #01081777);
 			}
-			.backtop,
-			.backfoot {
+			.crest {
 				display: flex;
 				align-items: center;
-				justify-content: space-between;
-				gap: 3%;
-				font: 600 5cqw/1.25 system-ui;
-				font-variant-numeric: tabular-nums;
+				justify-content: center;
+				gap: 4cqw;
+				width: 100%;
+				margin-bottom: 3cqw;
 			}
-			.backtop {
-				font-size: 4.7cqw;
-				text-transform: uppercase;
-				letter-spacing: 0.09em;
-				color: #dce7ff;
+			.crest:before,
+			.crest:after {
+				content: "";
+				width: 24%;
+				height: 1px;
+				background: linear-gradient(90deg, transparent, #defaffd9);
 			}
-			[data-award="platinum"] .backtop {
-				color: #abedff;
+			.crest:after {
+				transform: scaleX(-1);
 			}
-			[data-award="gold"] .backtop {
-				color: #ffe09a;
+			[data-award="gold"] .crest {
+				filter: drop-shadow(0 1px 3px #442000);
 			}
-			.backtop img {
+			[data-award="gold"] .crest:before,
+			[data-award="gold"] .crest:after {
+				background: linear-gradient(90deg, transparent, #ffe7a4);
+			}
+			.crest img {
 				height: 16cqw;
+				width: auto;
+				filter: drop-shadow(0 0 4px var(--halo));
 			}
 			.backtitle {
-				display: -webkit-box;
-				-webkit-line-clamp: 3;
-				-webkit-box-orient: vertical;
-				overflow: hidden;
-				font: 600 8cqw/1.09 system-ui;
+				font: 600 8cqw/1.1 system-ui;
 				letter-spacing: -0.03em;
-				overflow-wrap: anywhere;
+				text-wrap: balance;
 			}
-			.backfoot {
-				border-top: 1px solid #ffffff47;
-				padding-top: 5%;
-				margin-top: 7%;
-				color: #dfebff;
-			}
-			@media (max-width: 510px) {
-				.backfoot {
-					font-size: 7.6cqw;
-				}
-				.backtop {
-					font-size: 6cqw;
-					letter-spacing: 0;
-				}
-				.backtitle {
-					font-size: 9.6cqw;
-				}
-				.backfoot .unit {
-					display: none;
-				}
+			.backtitle:only-child {
+				margin-bottom: 2%;
 			}
 			@media (prefers-reduced-motion: no-preference) {
 				.pslist.entering .psbox {
@@ -1234,54 +1218,167 @@
 						});
 					}
 				}
-				const records = {
-					"007 First Light": ["38/38", "15.12.2026"],
-					"Alan Wake 2": ["70/89", "27.01.2024"],
-					"Assassin's Creed Mirage": ["51/62", "07.10.2023"],
-					"Baldur's Gate 3": ["34/55"],
-					"Clair Obscur: Expedition 33": ["0/56"],
-					"Cyberpunk 2077": ["58/58", "21.02.2024"],
-					"Dead Island 2": ["46/60"],
-					"Dead Space": ["33/48"],
-					"Death Stranding": ["22/63"],
-					"Death Stranding 2: On the Beach": ["47/55"],
-					"Elden Ring": ["42/42", "07.08.2024"],
-					"Ghost of Yōtei": ["54/85", "07.10.2025"],
-					"God of War Ragnarök": ["48/48", "11.12.2022"],
-					"Grand Theft Auto V": ["78/78", "30.12.2023"],
-					"Grand Theft Auto VI": ["47/55"],
-					"Hogwarts Legacy": ["46/46", "27.10.2023"],
-					"Kingdom Come: Deliverance II Royal Edition": ["0/84"],
-					"LEGO Star Wars: The Skywalker Saga": ["46/46", "24.06.2022"],
-					"Marvel's Spider-Man 2": ["43/43", "24.10.2023"],
-					"Marvel's Wolverine": ["32/42"],
-					"Mortal Kombat 1": ["39/51"],
-					"Red Dead Redemption 2": ["33/52"],
-					"Resident Evil 2 Remake": ["45/45", "07.06.2024"],
-					"Resident Evil 3 Remake": ["33/33", "10.06.2024"],
-					"Resident Evil 4 Remake": ["47/47", "18.06.2024"],
-					"Resident Evil 7: Biohazard Gold Edition": ["29/59"],
-					"Resident Evil Requiem": ["38/50"],
-					"Resident Evil Village": ["57/57", "20.01.2024"],
-					"Silent Hill 2": ["23/44"],
-					"STAR WARS Jedi: Ocalały": ["11/54"],
-					"Stellar Blade": ["39/45"],
-					"The Last of Us Part I": ["29/29", "11.09.2022"],
-					"The Last of Us Part II Remastered": ["41/45", "19.01.2024"],
-					"UNCHARTED: Kolekcja Dziedzictwo Złodziei": ["101/101", "30.06.2022"],
-					"Wiedźmin 3: Dziki Gon": ["76/79"],
+				const scenes = {
+					"007 First Light": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/7683959b09f7863c5eb23bfdbcf039269765b5d6/ss_7683959b09f7863c5eb23bfdbcf039269765b5d6.600x338.jpg?t=1796919836",
+						50,
+					],
+					"Alan Wake 2": [
+						"https://gmedia.playstation.com/is/image/SIEPDC/alan_wake_2_06072023_08-ps5-en-07jun23?$1200px$",
+						50,
+					],
+					"Assassin's Creed Mirage": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/7333a21ec2f874f5b5a09064b1770852bb269b86/ss_7333a21ec2f874f5b5a09064b1770852bb269b86.600x338.jpg?t=1792777978",
+						80,
+					],
+					"Baldur's Gate 3": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/ss_73d93bea842b93914d966622104dcb8c0f42972b.600x338.jpg?t=1797422384",
+						56,
+					],
+					"Clair Obscur: Expedition 33": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/ss_483a27df5072beb3a4650634a764bda750fbcb82.600x338.jpg?t=1797521634",
+						50,
+					],
+					"Cyberpunk 2077": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_2f649b68d579bf87011487d29bc4ccbfdd97d34f.600x338.jpg?t=1794474878",
+						60,
+					],
+					"Dead Island 2": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/934700/ss_d0ac6f8e16e69a331d848b879f6a2384f4cd8acd.600x338.jpg?t=1790170542",
+						50,
+					],
+					"Dead Space": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_179cb4f80343d464ea2d7712b5982555271ad707.600x338.jpg?t=1777396576",
+						50,
+					],
+					"Death Stranding": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/ss_4b6d7d010d1701b2b57bf8ef1b4975a04b3d632f.600x338.jpg?t=1793287496",
+						50,
+					],
+					"Death Stranding 2: On the Beach": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3280350/702c9ed8dc25f26be07539cd5cfb9f08046d210a/ss_702c9ed8dc25f26be07539cd5cfb9f08046d210a.600x338.jpg?t=1797959695",
+						50,
+					],
+					Dispatch: [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2592160/ss_63fae45adf446403f79e87bd910a108b5738d21e.600x338.jpg?t=1796288533",
+						15,
+					],
+					"Elden Ring": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/ss_943bf6fe62352757d9070c1d33e50b92fe8539f1.600x338.jpg?t=1790290043",
+						50,
+					],
+					"Ghost of Yōtei": [
+						"https://gmedia.playstation.com/is/image/SIEPDC/ghost-of-yotei-screenshot-04-en-04sep26?$1200px$",
+						50,
+					],
+					"God of War Ragnarök": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/ss_05f27139b15c5410d07cd59b7b52adbdf73e13da.600x338.jpg?t=1776465233",
+						50,
+					],
+					"Grand Theft Auto V": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/ss_66daaa8e0416b805ffb9a853235e21468d6b85bc.600x338.jpg?t=1765387725",
+						50,
+					],
+					"Grand Theft Auto VI": [
+						"https://gmedia.playstation.com/is/image/SIEPDC/grand-theft-auto-vi-screenshot-09-en-06may25?$1200px$",
+						50,
+					],
+					"Hogwarts Legacy": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/ss_df93b5e8a183f7232d68be94ae78920a90de1443.600x338.jpg?t=1790708992",
+						50,
+					],
+					"Kingdom Come: Deliverance II Royal Edition": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/ss_709f3329562cd2cfe6db70bac908b3e72eaef83b.600x338.jpg?t=1797938913",
+						50,
+					],
+					"LEGO Star Wars: The Skywalker Saga": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920210/ss_7b54bb64490ba1ad69881ae6779bf45cba01d31b.600x338.jpg?t=1793839537",
+						50,
+					],
+					"Marvel's Spider-Man 2": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/ss_b4be948946130b7e140be82f24f1f9ccefae9117.600x338.jpg?t=1763569811",
+						50,
+					],
+					"Marvel's Spider-Man Remastered": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/ss_dfe778bf6d66e952e4acd4e1f926f7615b609ddf.600x338.jpg?t=1787838689",
+						50,
+					],
+					"Marvel's Wolverine": [
+						"https://gmedia.playstation.com/is/image/SIEPDC/marvels-wolverine-deathstrikefight-screenshot-02-en-15sept26?$1200px$",
+						50,
+					],
+					"Mortal Kombat 1": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/ss_7eb14734a264570367c607698371e492415f48a4.600x338.jpg?t=1778795130",
+						50,
+					],
+					"Red Dead Redemption 2": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_bac60bacbf5da8945103648c08d27d5e202444ca.600x338.jpg?t=1759502961",
+						50,
+					],
+					"Resident Evil 2 Remake": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/ss_1392581cd29817e44099cf05416b70ffb159c58b.600x338.jpg?t=1779433152",
+						50,
+					],
+					"Resident Evil 3 Remake": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952060/ss_77eda710487b89293f109cf7dcf96b4ffab0d1a1.600x338.jpg?t=1790215956",
+						35,
+					],
+					"Resident Evil 4 Remake": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_ab807f8ad9e968a620777caf483cb6020367b9ee.600x338.jpg?t=1772502922",
+						50,
+					],
+					"Resident Evil 7: Biohazard Gold Edition": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/ss_d07fd9fca3644350782356667ce78d436c574680.600x338.jpg?t=1778464947",
+						50,
+					],
+					"Resident Evil Requiem": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/4921eb5fb45f6b7a3b62195e47c6d7b4175935a8/ss_4921eb5fb45f6b7a3b62195e47c6d7b4175935a8.600x338.jpg?t=1798076642",
+						50,
+					],
+					"Resident Evil Village": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/ss_8113ec993ec474055c4cdce5ee86f91f7cf6663f.600x338.jpg?t=1776927117",
+						50,
+					],
+					"Silent Hill 2": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/ss_1fdda21610fa23d0ce20b5c44fab8aebd509c5cb.600x338.jpg?t=1744248682",
+						50,
+					],
+					"STAR WARS Jedi: Ocalały": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1774580/ss_6f2e72d773e4280f3a4860c7fb1d62e72932a9b0.600x338.jpg?t=1788257050",
+						50,
+					],
+					"Stellar Blade": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/ss_9d4d62e118a167333d53db94354671e10416b25d.600x338.jpg?t=1776466244",
+						37,
+					],
+					"The Last of Us Part I": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/ss_89fffc2857dcae29dee2a09f1be33d745610e19d.600x338.jpg?t=1750959031",
+						50,
+					],
+					"The Last of Us Part II Remastered": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2531310/0597b93e5e3d50cf6bd64bc8814386cd65f03410/ss_0597b93e5e3d50cf6bd64bc8814386cd65f03410.600x338.jpg?t=1750959180",
+						65,
+					],
+					"UNCHARTED: Kolekcja Dziedzictwo Złodziei": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/e59420593825cddd6c5718561b1ffa44d4086f4d/ss_e59420593825cddd6c5718561b1ffa44d4086f4d.600x338.jpg?t=1779309472",
+						65,
+					],
+					"Until Dawn 2": [
+						"https://gmedia.playstation.com/is/image/SIEPDC/until-dawn-2-screenshot-27-en-02dec26?$1200px$",
+						50,
+					],
+					"Wiedźmin 3: Dziki Gon": [
+						"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/f7f564ecedd09b3e503b071a637aeefdedbeedd8/ss_f7f564ecedd09b3e503b071a637aeefdedbeedd8.600x338.jpg?t=1797005586",
+						50,
+					],
 				};
-
-				function reverse(g, kind, i) {
-					const [count, date] = records[g.name] || [];
-					const badge = kind === "platinum" ? "Platyna" : kind === "gold" ? "Fabuła ukończona" : "PlayStation";
-					const number = "#" + String(i + 1).padStart(3, "0");
+				function reverse(g, kind) {
+					const [url, x] = scenes[g.name] || [];
+					const title = g.name.replace(/ (Royal|Gold) Edition$/, "");
 					return `<span class="reverse" aria-hidden="true">
- <img class="art" alt="" loading="lazy" src="${esc(g.cover)}">
- <span class="backtop">${badge}${kind ? '<img alt="" src="' + awardImages[kind] + '">' : ""}</span>
- <span><span class="backtitle">${esc(g.name)}</span>
- <span class="backfoot"><span>${count ? '<span class="unit">Trofea </span>' + count : "PlayStation"}</span><span>${date || number}</span></span></span>
- ${kind ? '<span class="psrim"></span>' : ""}</span>`;
+ ${url ? `<img class="art" alt="" loading="lazy" decoding="async" style="object-position:${x}% center" src="${esc(url)}">` : ""}
+ ${kind ? `<span class="crest"><img alt="" src="${awardImages[kind]}"></span><span class="psrim"></span>` : ""}
+ <span class="backtitle">${esc(title)}</span></span>`;
 				}
 				function renderPlaystation() {
 					shelf.innerHTML = playstationGames
@@ -1293,7 +1390,7 @@
  ${kind === "platinum" ? '<span class="psface">' : ""}
  <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i < 10 ? "eager" : "lazy"}">
  ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
- <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind === "platinum" ? "</span>" : ""}</span>${reverse(g, kind, i)}</span></article>`;
+ <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}${kind === "platinum" ? "</span>" : ""}</span>${reverse(g, kind)}</span></article>`;
 						})
 						.join("");
 					choose(shelf.firstElementChild);
@@ -1310,23 +1407,6 @@
 					choose(card);
 					const open = card.getAttribute("aria-pressed") !== "true";
 					card.setAttribute("aria-pressed", String(open));
-					const game = playstationGames[Number(card.dataset.i)];
-					const [count, date] = records[game.name] || [];
-					card.setAttribute(
-						"aria-label",
-						[
-							game.name,
-							card.dataset.award === "platinum"
-								? "Platyna"
-								: card.dataset.award === "gold"
-									? "Ukończona fabuła"
-									: "",
-							open && count ? "Trofea " + count : "",
-							open && date,
-						]
-							.filter(Boolean)
-							.join(" — "),
-					);
 				}
 				shelf.onclick = (e) => flip(e.target.closest(".psbox"));
 				document.addEventListener(
