@@ -315,7 +315,7 @@
 				margin: 0 -3.08vw;
 				display: flex;
 				justify-content: space-between;
-				padding: 0 1.15vw 0 116px;
+				padding: 0 1.15vw 0 158px;
 				height: max(54px, 3.8vw);
 				min-height: 0;
 				background: #080d12f5;
@@ -541,7 +541,7 @@
 					background: #06090ff7;
 					margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left));
 					height: calc(64px + var(--top));
-					padding: var(--top) var(--right) 0 calc(var(--left) + 112px);
+					padding: var(--top) var(--right) 0 calc(var(--left) + 154px);
 					gap: 6px;
 					font:
 						500 clamp(15px, 3.8vw, 20px)/1.2 system-ui,
@@ -1023,7 +1023,25 @@
 				}
 			}
 		</style>
-	</head>
+	<style>
+body.mix #tabs:before{transform:translateX(200%);background:linear-gradient(120deg,#3252a4,#28797e)}
+#tabs:before{transition:transform .39s cubic-bezier(.22,.85,.26,1)}
+.mixbar{display:none}
+.mix .mixbar{display:flex;align-items:center;gap:6px;margin:6px 0 clamp(16px,1.8vw,32px);font:500 13px system-ui}
+.mixbar button{font:inherit;color:#b8c5da;background:#ffffff09;border:1px solid #ffffff15;padding:8px 14px;border-radius:22px;cursor:pointer;transition:background .3s}
+.mixbar button[aria-pressed=true]{color:white;background:#34537a70;border-color:#95dcff65}
+.mixbar small{margin-left:auto;color:#afc3df;font-size:12px}
+.mix .pscaption{padding:6% 6% 25%;align-items:center;text-align:center}
+.stamps{position:absolute;right:5%;bottom:5%;display:flex;gap:2cqw;padding:2cqw 3cqw;border-radius:20cqw;background:#080e1de6;box-shadow:0 2px 9px #0006;z-index:6;pointer-events:none}
+.stamps svg{width:11cqw;height:11cqw;fill:#9dbfff}
+.stamps svg:last-child:not(:first-child),.pc .stamps svg{fill:#81f1dc}
+.pc .front{overflow:hidden}
+.pc .psposter{object-fit:contain;filter:drop-shadow(0 0 7cqw #0009)}
+.pc .mist{width:100%;height:100%;object-fit:cover;filter:blur(5cqw) brightness(.65);transform:scale(1.25)}
+.pc .reverse{background:radial-gradient(ellipse at top,#205563,#091421 74%);color:#affff1}
+@media(max-width:480px){.mixbar button{padding:7px 10px}.mixbar small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#tabs:before{transition:none}}
+</style></head>
 	<body>
 		<nav id="tabs" aria-label="Platforma"></nav>
 		<div class="shell">
@@ -1159,11 +1177,11 @@
 					'<circle cx="12" cy="12" r="11"/><g fill="#313942"><circle cx="15.8" cy="8" r="4.3"/><path d="M12 6 8 13 0 10v3l8 4 10-6Z"/><circle cx="8" cy="16" r="3.3" stroke="white"/></g><circle cx="15.8" cy="8" r="2.8" fill="none" stroke="white"/><path stroke="#313942" stroke-width="2.8" d="M1 13 8 16"/>';
 				const psGlyph =
 					' <path d="M9 2v18l4 1.4V6c0-1.6 1.6-1.2 1.6.2v6.2c2.8 1.4 5.2.1 5.2-3.1C19.8 5.1 17.4 4 9 2ZM8 12l-6 2.2c-4.8 1.9 1.2 4.2 6 4v-2l-3-.3L8 14.7zm6 2.8v2l4.6-1.6c1.8-.4 2 .3.8.7l-5.4 2v2.2l8.4-3.2c4.5-2.2-2.8-4.4-8.4-2.1Z"/>';
-				tabs.innerHTML = [psGlyph, steamGlyph]
+				tabs.innerHTML = [psGlyph, steamGlyph,'<path d="M12 1 1 7l11 6 11-6ZM1 12l11 6 11-6-2-1.2-9 4.9-9-4.9ZM1 17l11 6 11-6-2-1.2-9 4.9-9-4.9Z"/>']
 					.map(
 						(s, i) =>
 							'<button aria-label="' +
-							(i ? "Steam" : "PlayStation") +
+							["PlayStation","Steam","Razem"][i] +
 							'"><svg viewBox="0 0 24 24">' +
 							s +
 							"</svg></button>",
@@ -1172,15 +1190,15 @@
 				Array.from(tabs.children).forEach(
 					(b, i) =>
 						(b.onclick = () => {
-							active = i ? "all" : "playstation";
+							active = ["playstation","all","mix"][i];
 							render();
 							scrollTo(0, 0);
-							if (i) grid.querySelector(".chosen")?.focus({ preventScroll: true });
+							if (i===1) grid.querySelector(".chosen")?.focus({ preventScroll: true });
 						}),
 				);
 				function renderTabs() {
 					Array.from(tabs.children).forEach((b, i) =>
-						b.setAttribute("aria-pressed", i === Number(active === "all")),
+						b.setAttribute("aria-pressed", i === ["playstation","all","mix"].indexOf(active)),
 					);
 				}
 				let lastSteam = "";
@@ -1294,7 +1312,7 @@
 				}
 				function reverse(g, kind) {
 					const title = g.name.replace(/ (Royal|Gold) Edition$/, "");
-					const logo = `<svg viewBox="0 0 24 24">${psGlyph}</svg>`;
+					const logo = `<svg viewBox="0 0 24 24">${g.pc&&!g.ps?steamGlyph:psGlyph}</svg>`;
 					return `<span class="reverse" aria-hidden="true">
 <span class="decklogo">${logo}</span><span class="decklogo second">${logo}</span>
 <span class="crest">${kind ? `<img alt="" src="${awardImages[kind]}">` : logo}</span>
@@ -1303,25 +1321,50 @@
 ${kind ? '<span class="psrim"></span>' : ""}
 ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}</span>`;
 				}
-				function renderPlaystation() {
-					shelf.innerHTML = playstationGames
+				const key=n=>n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")
+.replace(/^(residentevil[234])remake$/,"$1").replace(/^residentevil7biohazardgoldedition$/,"residentevil7biohazard")
+.replace(/^kingdomcomedeliveranceiiroyaledition$/,"kingdomcomedeliveranceii").replace(/^grandtheftautovenhanced$/,"grandtheftautov")
+.replace(/^deathstrandingdirectorscut$/,"deathstranding").replace(/^starwarsjediocalay$/,"starwarsjedisurvivor")
+.replace(/^wiedzmin3dzikigon$/,"thewitcher3wildhuntcompleteedition").replace(/^unchartedkolekcjadziedzictwozodziei$/,"unchartedlegacyofthievescollection");
+const merged=new Map(playstationGames.map(g=>[key(g.name),{...g,ps:true}]));
+for(const g of games){
+ const k=key(g.name), row=merged.get(k)||{name:g.name,cover:window.STEAM_COVERS[g.appid]};
+ row.pc=true;merged.set(k,row);
+}
+const union=[...merged.values()].sort(byName), twins=union.filter(g=>g.pc&&g.ps);
+let cards=playstationGames, both=false;
+const bar=document.createElement("div");bar.className="mixbar";
+bar.innerHTML='<button>Razem · '+union.length+'</button><button>Na obu · '+twins.length+'</button><small>PS '+playstationGames.length+'　Steam '+games.length+'</small>';
+shelf.before(bar);
+bar.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{both=!!i;renderPlaystation()});
+function stamps(g){
+ if(!g.pc&&!g.ps)return "";
+ return '<span class="stamps" aria-hidden="true">'+[g.ps&&psGlyph,g.pc&&steamGlyph].filter(Boolean).map(icon=>'<svg viewBox="0 0 24 24">'+icon+'</svg>').join("")+'</span>'
+}
+function renderPlaystation() {
+ cards=active==="mix"?(both?twins:union):playstationGames;
+ bar.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===Number(both)));
+ shelf.setAttribute("aria-label",active==="mix"?"Wspólna biblioteka":"Gry PlayStation");
+					shelf.innerHTML = cards
 						.map((g, i) => {
-							const kind = trophyKind(g);
+							const kind = g.pc&&!g.ps?"":trophyKind(g);
 							const label =
 								g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
-							return `<article class="psbox" role="button" aria-pressed="false" style="--delay:${Math.min(i, 14) * 15 + 80}ms" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label)}">${kind === "platinum" ? '<span class="psface">' : ""}<span class="turn"><span class="front">
- <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover)}" loading="${i < 10 ? "eager" : "lazy"}">
+							return `<article class="psbox${g.pc&&!g.ps?" pc":""}" role="button" aria-pressed="false" style="--delay:${Math.min(i, 14) * 15 + 80}ms" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label+(g.pc?(g.ps?" • PlayStation i Steam":" • Steam"):g.ps?" • PlayStation":""))}">${kind === "platinum" ? '<span class="psface">' : ""}<span class="turn"><span class="front">
+ ${stamps(g)}${g.pc&&!g.ps?'<img loading="lazy" alt="" class="mist" src="'+esc(g.cover||"")+'">':""} <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover||"")}" loading="${i < 10 ? "eager" : "lazy"}">
  ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
  <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}</span>${reverse(g, kind)}</span>${kind === "platinum" ? "</span>" : ""}</article>`;
 						})
 						.join("");
 					choose(shelf.firstElementChild);
+ if(active==="mix"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+ [...shelf.children].slice(0,30).forEach((el,i)=>el.animate([{opacity:0,translate:"0 18px",scale:".96"},{opacity:1,translate:"0 0",scale:"1"}],{duration:470,delay:Math.min(i,14)*19,easing:"cubic-bezier(.18,.8,.24,1)",fill:"backwards"}));
 				}
 				function back() {
 					active = "all";
 					render();
 					scrollTo(0, 0);
-					tabs.lastElementChild.focus();
+					tabs.children[1].focus();
 				}
 				// Touch selection uses click so scrolling over a cover never selects it.
 				function flip(card) {
@@ -1452,8 +1495,8 @@ ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}<
 					e.preventDefault();
 					if (tabs.contains(e.target)) {
 						if (k === "ArrowDown") choose(findPS(".selected"), true);
-						if (k === "ArrowLeft") tabs.firstElementChild.focus();
-						if (k === "ArrowRight") tabs.lastElementChild.focus();
+						if (k === "ArrowLeft") e.target.previousElementSibling?.focus();
+                        if(k==="ArrowRight")e.target.nextElementSibling?.focus();
 						return;
 					}
 					const delta = k === "ArrowLeft" || k === "ArrowUp" ? -1 : 1;
@@ -1464,7 +1507,7 @@ ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}<
 					if (k === "ArrowRight" && i % cols === cols - 1) return;
 					choose(
 						shelf.children[
-							Math.min(playstationGames.length - 1, i + delta * (k === "ArrowUp" || k === "ArrowDown" ? cols : 1))
+							Math.min(cards.length - 1, i + delta * (k === "ArrowUp" || k === "ArrowDown" ? cols : 1))
 						],
 						true,
 					);
@@ -1484,12 +1527,14 @@ ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}<
 				);
 				function render() {
 					renderTabs();
-					const isPlaystation = active === "playstation";
+					const isPlaystation = active !== "all";
+ document.body.classList.toggle("mix",active==="mix");
+ if(isPlaystation)renderPlaystation();
 					ps.hidden = !isPlaystation;
 					document.body.classList.toggle("console", isPlaystation);
 					if (isPlaystation) {
 						window.scrollTo(0, 0);
-						findPS(".selected")?.focus({ preventScroll: true });
+                        findPS(".selected")?.focus({ preventScroll: true });
 						return;
 					}
 					search.placeholder = unfinishedOnly ? "Szukaj w nieukończonych…" : "Szukaj gier…";
@@ -1510,9 +1555,9 @@ ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}<
 				}
 				tick();
 				setInterval(tick, 30000);
-				renderPlaystation();
 				render();
 			})();
 		</script>
 	</body>
 </html>
+
