@@ -1034,14 +1034,22 @@ body.mix #tabs:before{transform:translateX(200%);background:linear-gradient(120d
  .mix #pslib .psbox{aspect-ratio:2/3;margin-bottom:clamp(25px,2.4vw,40px)}
 .mix .pscaption{padding:6% 6% 29%;align-items:center;text-align:center}
 .mix .psmedal{height:16%;bottom:-1%}
-.stamps{position:absolute;top:calc(100% + 6px);left:0;width:100%;display:flex;justify-content:center;gap:3cqw;pointer-events:none}
-.stamps b{display:flex;align-items:center;justify-content:center;gap:3cqw;border-radius:5px;padding:2cqw 4cqw;font:600 clamp(9px,8cqw,14px)/1.1 system-ui;color:#c2dcff;background:#11294e;box-shadow:inset 0 0 0 1px #91baff32}
-.stamps .steamTag{color:#aff4ed;background:#103032;box-shadow:inset 0 0 0 1px #87ffeb26}
-.stamps svg{width:clamp(11px,10cqw,18px);height:clamp(11px,10cqw,18px);fill:currentColor}
-@container(max-width:110px){.stamps b{padding:3px 4px;gap:2px}.stamps{gap:3px}}
-@container(max-width:84px){.stamps b{padding:3px 2px;font-size:8px}}
+ .stamps{position:absolute;top:100%;inset-inline:0;height:clamp(24px,2.25vw,38px);display:flex;align-items:center;justify-content:center;gap:7%;pointer-events:none;color:#d4deed}
+.stamps svg{width:clamp(15px,13cqw,24px);height:auto;fill:currentColor;opacity:.87}
+.stamps svg+svg{color:#b4ebed}
+.stamps:has(svg+svg):before{content:"";position:absolute;width:1px;height:34%;background:#c9e2ff47}
+.stamps svg:first-child:has(+svg){color:#accaff}
+.mix .psbox.selected .stamps svg{opacity:1;filter:drop-shadow(0 0 5px #92caff88)}
+.mix .psbox.selected .stamps{transform:translateY(2px)}
 .mix .soloArt{position:absolute;inset:0;overflow:hidden}
-.mix .soloArt img{width:100%;height:100%;object-fit:cover;filter:blur(7cqw) brightness(.56);transform:scale(1.3)}
+.mix .soloArt img{width:100%;height:100%;object-fit:fill}
+.mix .soloArt:after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,transparent 9%,transparent 91%,#0003)}
+.mix .soloArt+.psposter{mask-image:linear-gradient(transparent 5%,black 8%,black 92%,transparent 95%)}
+@media(prefers-reduced-motion:no-preference){
+ .mix .stamps,.mix .stamps svg,.mix .pscaption{transition:opacity .32s,filter .35s,transform .4s cubic-bezier(.2,.8,.2,1)}
+ .mix .psbox:not([data-award="platinum"]) .turn{transition:transform .44s cubic-bezier(.2,.8,.2,1),filter .36s}
+ .mix .psbox.selected:not([data-award="platinum"]) .turn{transform:translateY(-1.6%) scale(1.026);filter:brightness(1.07)}
+}
  .mix #pslib{--cols:9;--gap:1vw}
 @media(min-width:1800px){.mix #pslib{--cols:10}}
 @media(max-width:1250px){.mix #pslib{--cols:8}}
@@ -1052,10 +1060,6 @@ body.mix #tabs:before{transform:translateX(200%);background:linear-gradient(120d
 .mix .pscaption span{font:500 9cqw/1.14 system-ui}
 .mix .psposter{object-fit:contain;object-position:center}
 .mix .psbox.selected{z-index:5}
-@media(prefers-reduced-motion:no-preference){
-.mix .psbox:not([data-award="platinum"]) .turn{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.mix .psbox.selected:not([data-award="platinum"]) .turn{transform:translateY(-2%) scale(1.045)}
-}
 @media(max-width:480px){.mixbar button{padding:7px 10px}.mixbar small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#tabs:before{transition:none}}
 </style></head>
@@ -1349,6 +1353,11 @@ for(const g of games){
  row.cover=window.STEAM_COVERS[g.appid]||row.cover;
  row.pc=true;merged.set(k,row);
 }
+const portraits={"Alan Wake 2":"co6jar","Ghost of Yōtei":"co9coo","Grand Theft Auto VI":"cocv1v","Marvel's Wolverine":"cob5mk","Until Dawn 2":"cocvjf"};
+for(const row of merged.values())if(!row.pc&&portraits[row.name]){
+ row.fallback=row.cover;
+ row.cover="https://images.igdb.com/igdb/image/upload/t_cover_big/"+portraits[row.name]+".jpg";
+}
 const union=[...merged.values()].sort(byName), twins=union.filter(g=>g.pc&&g.ps);
 let cards=playstationGames, both=false;
 const bar=document.createElement("div");bar.className="mixbar";
@@ -1357,7 +1366,8 @@ shelf.before(bar);
 bar.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{both=!!i;renderPlaystation()});
 function stamps(g){
  if(!g.pc&&!g.ps)return "";
- return `<span class="stamps" aria-hidden="true">${g.ps?'<b><svg viewBox="0 0 24 24">'+psGlyph+'</svg>PS</b>':''}${g.pc?'<b class="steamTag"><svg viewBox="0 0 24 24">'+steamGlyph+'</svg>Steam</b>':''}</span>`
+ const logo=icon=>'<svg viewBox="0 0 24 24">'+icon+'</svg>';
+ return '<span class="stamps" aria-hidden="true">'+(g.ps?logo(psGlyph):'')+(g.pc?logo(steamGlyph):'')+'</span>';
 }
 function renderPlaystation() {
  cards=active==="mix"?(both?twins:union):playstationGames;
@@ -1369,7 +1379,7 @@ function renderPlaystation() {
 							const label =
 								g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
 							return `<article class="psbox${g.pc&&!g.ps?" pc":""}" ${active==="mix"?'role="group"':'role="button" aria-pressed="false"'} style="--delay:${Math.min(i, 14) * 15 + 80}ms" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label+(g.pc?(g.ps?" • PlayStation i Steam":" • Steam"):g.ps?" • PlayStation":""))}">${kind === "platinum" ? '<span class="psface">' : ""}<span class="turn"><span class="front">
- ${g.ps&&!g.pc?'<span class="soloArt"><img alt="" loading="lazy" src="'+esc(g.cover)+'"></span>':""} <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover||"")}" loading="${i < 10 ? "eager" : "lazy"}">
+ ${g.ps&&!g.pc?'<span class="soloArt"><img alt="" loading="lazy" src="'+esc(g.cover)+'"></span>':""} <img class="psposter" ${g.fallback?'data-original="'+esc(g.fallback)+'"':""} alt="${esc(g.name)}" src="${esc(g.cover||"")}" loading="${i < 10 ? "eager" : "lazy"}">
  ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
  <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}</span>${active==="mix"?"":reverse(g, kind)}</span>${kind === "platinum" ? "</span>" : ""}${stamps(g)}</article>`;
 						})
@@ -1535,6 +1545,8 @@ function renderPlaystation() {
 					(e) => {
 						const img = e.target;
 						if (img.classList.contains("psposter")) {
+ const original=img.dataset.original;
+ if(original){delete img.dataset.original;img.src=original;const bg=img.previousElementSibling?.querySelector("img");if(bg)bg.src=original;return;}
 							const name = document.createElement("span");
 							name.className = "psmissing";
 							name.textContent = img.alt;
