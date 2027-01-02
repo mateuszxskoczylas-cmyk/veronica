@@ -1031,11 +1031,17 @@ body.mix #tabs:before{transform:translateX(200%);background:linear-gradient(120d
 .mixbar button{font:inherit;color:#b8c5da;background:#ffffff09;border:1px solid #ffffff15;padding:8px 14px;border-radius:22px;cursor:pointer;transition:background .3s}
 .mixbar button[aria-pressed=true]{color:white;background:#34537a70;border-color:#95dcff65}
 .mixbar small{margin-left:auto;color:#afc3df;font-size:12px}
-.mix .pscaption{padding:6% 6% 25%;align-items:center;text-align:center}
-.stamps{position:absolute;right:5%;bottom:5%;display:flex;gap:2cqw;padding:2cqw 3cqw;border-radius:20cqw;background:#080e1de6;box-shadow:0 2px 9px #0006;z-index:6;pointer-events:none}
-.stamps svg{width:11cqw;height:11cqw;fill:#9dbfff}
-.stamps svg:last-child:not(:first-child),.pc .stamps svg{fill:#81f1dc}
-.pc .front{overflow:hidden}
+ .mix #pslib .psbox{aspect-ratio:2/3;margin-bottom:clamp(25px,2.4vw,40px)}
+.mix .pscaption{padding:6% 6% 29%;align-items:center;text-align:center}
+.mix .psmedal{height:16%;bottom:-1%}
+.stamps{position:absolute;top:calc(100% + 6px);left:0;width:100%;display:flex;justify-content:center;gap:3cqw;pointer-events:none}
+.stamps b{display:flex;align-items:center;justify-content:center;gap:3cqw;border-radius:5px;padding:2cqw 4cqw;font:600 clamp(9px,8cqw,14px)/1.1 system-ui;color:#c2dcff;background:#11294e;box-shadow:inset 0 0 0 1px #91baff32}
+.stamps .steamTag{color:#aff4ed;background:#103032;box-shadow:inset 0 0 0 1px #87ffeb26}
+.stamps svg{width:clamp(11px,10cqw,18px);height:clamp(11px,10cqw,18px);fill:currentColor}
+@container(max-width:110px){.stamps b{padding:3px 4px;gap:2px}.stamps{gap:3px}}
+@container(max-width:84px){.stamps b{padding:3px 2px;font-size:8px}}
+.mix .soloArt{position:absolute;inset:0;overflow:hidden}
+.mix .soloArt img{width:100%;height:100%;object-fit:cover;filter:blur(7cqw) brightness(.56);transform:scale(1.3)}
  .mix #pslib{--cols:9;--gap:1vw}
 @media(min-width:1800px){.mix #pslib{--cols:10}}
 @media(max-width:1250px){.mix #pslib{--cols:8}}
@@ -1044,7 +1050,7 @@ body.mix #tabs:before{transform:translateX(200%);background:linear-gradient(120d
 @media(max-width:640px){.mix #pslib{--cols:5}}
 @media(max-width:490px){.mix #pslib{--cols:4;--gap:2vw}}
 .mix .pscaption span{font:500 9cqw/1.14 system-ui}
-.mix .psposter{object-fit:cover;object-position:50% var(--crop,50%)}
+.mix .psposter{object-fit:contain;object-position:center}
 .mix .psbox.selected{z-index:5}
 @media(prefers-reduced-motion:no-preference){
 .mix .psbox:not([data-award="platinum"]) .turn{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
@@ -1337,11 +1343,10 @@ ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}<
 .replace(/^kingdomcomedeliveranceiiroyaledition$/,"kingdomcomedeliveranceii").replace(/^grandtheftautovenhanced$/,"grandtheftautov")
 .replace(/^deathstrandingdirectorscut$/,"deathstranding").replace(/^starwarsjediocalay$/,"starwarsjedisurvivor")
 .replace(/^wiedzmin3dzikigon$/,"thewitcher3wildhuntcompleteedition").replace(/^unchartedkolekcjadziedzictwozodziei$/,"unchartedlegacyofthievescollection");
-const topIds=new Set([4435490,3169330,3761950,2483190,3595230,552520,3321460,3357650,2713000,4354570,3558670,1636440,750920,812140,289650,1808500,1462040,2909400,2369390,1593500,2172010,1551360,1577120,2677660,447040,1817190,2011120,368500,1895880,2947440,1222140,1941540,1172380,222480,939960,209650,209160,202970,1985810,2208920,582160,870780,1551980]),lowIds=new Set([2767030,2807960,1145360,3751260,3108130,2638890,2358720,208650,1627720,21690,476600,311210,1985820,2658450,221040,601150]);
 const merged=new Map(playstationGames.map(g=>[key(g.name),{...g,ps:true}]));
 for(const g of games){
  const k=key(g.name), row=merged.get(k)||{name:g.name,cover:window.STEAM_COVERS[g.appid]};
- if(!row.ps)row.crop=topIds.has(g.appid)?0:lowIds.has(g.appid)?90:50;
+ row.cover=window.STEAM_COVERS[g.appid]||row.cover;
  row.pc=true;merged.set(k,row);
 }
 const union=[...merged.values()].sort(byName), twins=union.filter(g=>g.pc&&g.ps);
@@ -1352,7 +1357,7 @@ shelf.before(bar);
 bar.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{both=!!i;renderPlaystation()});
 function stamps(g){
  if(!g.pc&&!g.ps)return "";
- return '<span class="stamps" aria-hidden="true">'+[g.ps&&psGlyph,g.pc&&steamGlyph].filter(Boolean).map(icon=>'<svg viewBox="0 0 24 24">'+icon+'</svg>').join("")+'</span>'
+ return `<span class="stamps" aria-hidden="true">${g.ps?'<b><svg viewBox="0 0 24 24">'+psGlyph+'</svg>PS</b>':''}${g.pc?'<b class="steamTag"><svg viewBox="0 0 24 24">'+steamGlyph+'</svg>Steam</b>':''}</span>`
 }
 function renderPlaystation() {
  cards=active==="mix"?(both?twins:union):playstationGames;
@@ -1364,9 +1369,9 @@ function renderPlaystation() {
 							const label =
 								g.name + (kind === "platinum" ? " — Platyna" : kind === "gold" ? " — Ukończona fabuła" : "");
 							return `<article class="psbox${g.pc&&!g.ps?" pc":""}" ${active==="mix"?'role="group"':'role="button" aria-pressed="false"'} style="--delay:${Math.min(i, 14) * 15 + 80}ms" ${kind ? 'data-award="' + kind + '"' : ""} data-i="${i}" tabindex="-1" aria-label="${esc(label+(g.pc?(g.ps?" • PlayStation i Steam":" • Steam"):g.ps?" • PlayStation":""))}">${kind === "platinum" ? '<span class="psface">' : ""}<span class="turn"><span class="front">
- ${stamps(g)} <img class="psposter" style="--crop:${g.crop??50}%" alt="${esc(g.name)}" src="${esc(g.cover||"")}" loading="${i < 10 ? "eager" : "lazy"}">
+ ${g.ps&&!g.pc?'<span class="soloArt"><img alt="" loading="lazy" src="'+esc(g.cover)+'"></span>':""} <img class="psposter" alt="${esc(g.name)}" src="${esc(g.cover||"")}" loading="${i < 10 ? "eager" : "lazy"}">
  ${kind === "platinum" ? '<span class="psfoil" aria-hidden="true"></span>' : ""}
- <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}</span>${active==="mix"?"":reverse(g, kind)}</span>${kind === "platinum" ? "</span>" : ""}</article>`;
+ <span class="pscaption"><span>${esc(g.name)}</span></span>${awardMarkup(kind)}</span>${active==="mix"?"":reverse(g, kind)}</span>${kind === "platinum" ? "</span>" : ""}${stamps(g)}</article>`;
 						})
 						.join("");
 					choose(shelf.firstElementChild);
